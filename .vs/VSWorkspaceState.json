@@ -1,6 +1,11 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\assets",
+    "\\docs",
+    "\\planning",
+    "\\src"
   ],
+  "SelectedNode": "\\src\\.gitkeep",
   "PreviewInSolutionExplorer": false
 }
