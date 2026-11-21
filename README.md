@@ -7,14 +7,6 @@ Dies ist das offizielle Repository für das Schulprojekt zur Entwicklung eines I
 
 Das Projekt befindet sich derzeit in der Planungs- und Konzeptionsphase. Es wird als schulinternes Projekt verwaltet.
 
-## Ordnerstruktur
-
-	- docs/			Konzepte, Pflichtenhefte, Präsentationen, Anträge und Dokumentationen
-	- src/			Quellcode des infotainment-Systems
-	- planning/		Projektmanagement-Dokumente, Zeitpläne und Aufgabenlisten
-	- assets/		Medien wie Bilder, Logos, Icons und Schriftarten
-	- README.md		Diese Datei mit Projektinformationen
-
 ## Mitwirkende
 
 - Emma Paulus
