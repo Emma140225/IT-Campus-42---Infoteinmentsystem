@@ -24,7 +24,7 @@ services:
     networks:
       - terminal-net
     healthcheck:
-      test: ["CMD-Shell", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -39,7 +39,7 @@ services:
       - terminal-net
     depends_on:
       db:
-        condition: service-healthy
+        condition: service_healthy
   
   # Container 4: NGINX Proxy (Einzige Schnittstelle nach außen)
   nginx:
@@ -53,7 +53,8 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - terminal-net
-    depends_on: frontend
+    depends_on: 
+      - frontend
 
 volumes:
   postgres_data:
