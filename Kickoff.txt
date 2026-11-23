@@ -1,0 +1,8 @@
+NGINX (Container 4) - Portfreigabe auf 6969/9696
+
+/ (Monitor)
+/admin (Dashboard)
+/events (SSE-Stream)
+
+PostgreSQL (Container 2) - Portfreigabe auf 5432
+
