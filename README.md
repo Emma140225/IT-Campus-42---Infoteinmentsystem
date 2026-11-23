@@ -10,7 +10,7 @@ Das Projekt befindet sich derzeit in der Planungs- und Konzeptionsphase. Es wird
 ## Mitwirkende
 
 - Emma Paulus
-- Michael Volkmer
+- Mike
 - Sven Semmler
 - Kira Tschürtz
 - Emily Dietrich
