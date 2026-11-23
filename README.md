@@ -1,4 +1,4 @@
-# IT-Campus-42---Infoteinmentsystem
+# IT-Campus-42---Infotainmentsystem
 Dieses Repository dient der Entwicklung und Verwaltung des zukünftigen Infotainment-Systems für den Info-Monitor am Etageneingang des IT-Campus 42.
 
 Dies ist das offizielle Repository für das Schulprojekt zur Entwicklung eines Infotainment-Systems für dn Info-Monitor des IT-Campus 42.
