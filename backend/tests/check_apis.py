@@ -1,8 +1,9 @@
+from datetime import datetime
 import requests
 
-# ==========================================
+
 # 1. BBK NINA-API PRÜFEN (Nürnberg ARS: 095640000000)
-# ==========================================
+#-----------------------------------------------------
 ARS_NUERNBERG = "095640000000"
 nina_url = f"https://warnung.bund.de/api31/dashboard/{ARS_NUERNBERG}.json"
 
@@ -30,12 +31,12 @@ except Exception as e:
     print(f"Fehler bei NINA-Abfrage: {e}")
 
 
-# ==========================================
+
 # 2. VGN / VAG OPEN-DATA-API PRÜFEN
-# ==========================================
+#-----------------------------------------------------
 print("\n=== 2. VGN HALTESTELLEN- & ABFAHRTSTEST ===")
 try:
-    # Schritt A: Haltestelle suchen (z. B. "Frankenstraße" für BFW Nürnberg)
+    # Schritt A: Haltestelle suchen
     suchbegriff = "Berufsförderungswerk"
     stop_url = f"https://start.vag.de/dm/api/v1/haltestellen/VGN?name={suchbegriff}"
     resp_stops = requests.get(stop_url, timeout=10)
@@ -56,10 +57,25 @@ try:
         for a in abfahrten[:5]:
             linie = a.get("Linienname")
             richtung = a.get("Richtungstext")
-            ist_zeit = a.get("AbfahrtszeitIst")
             produkt = a.get("Produkt")
-            print(f"  -> [{produkt}] Linie {linie} -> {richtung} | Abfahrt: {ist_zeit}")
+
+            # Soll- und Ist-Zeit aus der API holen
+            soll_str = a.get("AbfahrtszeitSoll")
+            ist_str = a.get("AbfahrtszeitIst")
+
+            soll_dt = datetime.fromisoformat(soll_str)
+            ist_dt = datetime.fromisoformat(ist_str)
+
+            # Uhrzeit als HH:MM formatieren
+            uhrzeit = ist_dt.strftime("%H:%M")
+
+            # Verspätung in vollen Minuten berechnen
+            verspaetung = round((ist_dt - soll_dt).total_seconds() / 60)
+            verspaetung_info = f" (+{verspaetung})" if verspaetung > 0 else " (+0)"
+
+            print(f"  -> [{produkt}] Linie {linie} -> {richtung} | Abfahrt: {uhrzeit}{verspaetung_info}")
     else:
         print(f"Keine Haltestelle für '{suchbegriff}' gefunden.")
 except Exception as e:
     print(f"Fehler bei VGN-Abfrage: {e}")
+            
