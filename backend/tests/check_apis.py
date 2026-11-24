@@ -2,35 +2,47 @@ from datetime import datetime
 import requests
 
 
-# 1. BBK NINA-API PRÜFEN (Nürnberg ARS: 095640000000)
-#-----------------------------------------------------
-ARS_NUERNBERG = "095640000000"
-nina_url = f"https://warnung.bund.de/api31/dashboard/{ARS_NUERNBERG}.json"
+REGIONEN = {
+    "095640000000": "Stadt Nürnberg",
+    "095630000000": "Stadt Fürth",
+    "095620000000": "Stadt Erlangen",
+    "095650000000": "Stadt Schwabach",
+    "095740000000": "Lkr. Nürnberger Land",
+    "095730000000": "Lkr. Fürth",
+    "095720000000": "Lkr. Erlangen-Höchstadt",
+    "095760000000": "Lkr. Roth",
+}
 
-print("=== 1. BBK NINA DASHBOARD TEST ===")
-try:
-    resp_nina = requests.get(nina_url, timeout=10)
-    print(f"HTTP-Status: {resp_nina.status_code}")
-    warnings = resp_nina.json()
-    print(f"Anzahl aktiver Meldungen: {len(warnings)}")
+print("=== BBK NINA TEST: NÜRNBERG & UMGEBUNG ===")
+eindeutige_warnungen = {}  # Key = warn_id (verhindert Duplikate)
 
-    for w in warnings:
-        warn_id = w.get("id")
-        severity = w.get("severity")  # CAP-Stufen: Minor, Moderate, Severe, Extreme
-        title = w.get("i18nTitle", {}).get("de", "Kein Titel")
-        print(f"  -> ID: {warn_id} | Severity: {severity} | Titel: {title}")
+for ars, region_name in REGIONEN.items():
+    url = f"https://warnung.bund.de/api31/dashboard/{ars}.json"
+    try:
+        resp = requests.get(url, timeout=10)
+        if not resp.ok:
+            print(f"[Fehler] {region_name} ({ars}): HTTP {resp.status_code}")
+            continue
 
-        # Detail-Endpunkt für die Meldung testen
-        detail_url = f"https://warnung.bund.de/api31/warnings/{warn_id}.json"
-        detail_resp = requests.get(detail_url, timeout=10)
-        if detail_resp.ok:
-            info = detail_resp.json().get("info", [{}])[0]
-            print(f"     Headline: {info.get('headline')}")
-            print(f"     Description (gekürzt): {str(info.get('description', ''))[:100]}...")
-except Exception as e:
-    print(f"Fehler bei NINA-Abfrage: {e}")
+        for w in resp.json():
+            warn_id = w.get("id")
+            if warn_id not in eindeutige_warnungen:
+                eindeutige_warnungen[warn_id] = {
+                    "id": warn_id,
+                    "severity": w.get("severity"),
+                    "title": w.get("i18nTitle", {}).get("de", "Kein Titel"),
+                    "regionen": [region_name],
+                }
+            else:
+                # Warnung existiert schon -> Region zur Liste hinzufügen
+                eindeutige_warnungen[warn_id]["regionen"].append(region_name)
+    except Exception as e:
+        print(f"[Exception] {region_name}: {e}")
 
-
+print(f"Aktive eindeutige Meldungen im Großraum: {len(eindeutige_warnungen)}")
+for warn in eindeutige_warnungen.values():
+    betroffene_gebiete = ", ".join(warn["regionen"])
+    print(f"  -> [{warn['severity']}] {warn['title']} (Betrifft: {betroffene_gebiete})")
 
 # 2. VGN / VAG OPEN-DATA-API PRÜFEN
 #-----------------------------------------------------
