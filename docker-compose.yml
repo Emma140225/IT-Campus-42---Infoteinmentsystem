@@ -21,6 +21,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./db/roles.sh:/docker-entrypoint-initdb.d/03-roles.sh:ro
     networks:
       - terminal-net
     healthcheck:
