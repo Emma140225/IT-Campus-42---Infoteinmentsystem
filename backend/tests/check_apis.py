@@ -1,3 +1,6 @@
+# check_apis.py
+# @M.Volkmer
+
 from datetime import datetime
 import requests
 

@@ -1,3 +1,6 @@
+# base_api_module.py
+# @M.Volkmer
+
 from abc import ABC, abstractmethod
 from .models import ModulePayload
 
