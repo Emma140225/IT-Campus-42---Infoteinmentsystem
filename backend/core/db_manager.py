@@ -65,10 +65,10 @@ class DBManager:
         '''
         Schließt alle offenen Verbindungen beim Beenden des Containers
         '''
-        if self._pool is None:
-            self.connect()
-        assert self._pool is not None
-        return self._pool
+        if self._pool is not None:
+            self._pool.close()
+            self._pool = None
+            logger.info("PostgreSQL ConnectionPool sauber geschlossen.")
     
     def _ensure_pool(self) -> ConnectionPool:
         '''
@@ -132,10 +132,12 @@ class DBManager:
         pool = self._ensure_pool()
         with pool.connection() as conn:
             with conn.cursor() as cur:
-                cur.execute("SELECT module_name, display_title, poll_interval_sec, display_order, current_slot, updated_at\
-                        FROM modules\
-                        WHERE is_active = TRUE\
-                        ORDER BY display_order ASC, module_name ASC;")
+                cur.execute("SELECT id, category, title, content, valid_from, valid_until, created_at\
+                    FROM static_entries\
+                    WHERE is_active = TRUE\
+                      AND valid_from <= CURRENT_DATE\
+                      AND (valid_until IS NULL OR valid_until >= CURRENT_DATE)\
+                    ORDER BY created_at DESC;")
                 return list(cur.fetchall())
 
     
