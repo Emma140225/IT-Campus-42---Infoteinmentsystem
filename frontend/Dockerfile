@@ -17,4 +17,4 @@ EXPOSE 8000
 
 # Platzhalter-Webserver auf Port 8000, damit NGINX sofort routet,
 # bis die FastAPI-App (main.py) angebunden ist
-CMD ["python", "-m", "http.server", "8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

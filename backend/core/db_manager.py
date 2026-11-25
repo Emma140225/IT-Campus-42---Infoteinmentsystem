@@ -51,7 +51,7 @@ class DBManager:
         if self._pool is not None:
             return
 
-        self._pool = ConnectionPool(    # Erstellt den Verbindungspool
+        self._pool = ConnectionPool(        # Erstellt den Verbindungspool
             conninfo = self.dsn,
             min_size = self.min_size,
             max_size = self.max_size,
