@@ -132,12 +132,16 @@ class DBManager:
         pool = self._ensure_pool()
         with pool.connection() as conn:
             with conn.cursor() as cur:
-                cur.execute("SELECT id, category, title, content, valid_from, valid_until, created_at\
-                    FROM static_entries\
+                cur.execute("SELECT\
+                        module_name,\
+                        display_title,\
+                        poll_interval_sec,\
+                        display_order,\
+                        current_slot,\
+                        updated_at\
+                    FROM modules\
                     WHERE is_active = TRUE\
-                      AND valid_from <= CURRENT_DATE\
-                      AND (valid_until IS NULL OR valid_until >= CURRENT_DATE)\
-                    ORDER BY created_at DESC;")
+                    ORDER BY display_order ASC, module_name ASC;")
                 return list(cur.fetchall())
 
     
@@ -153,7 +157,7 @@ class DBManager:
                     FROM static_entries\
                     WHERE is_active = TRUE\
                     AND valid_from <= CURRENT_DATE\
-                    AND 8valid-until IS NULL OR valid-until >= CURRENT_DATE)\
+                    AND (valid_until IS NULL OR valid_until >= CURRENT_DATE)\
                     ORDER BY created_at DESC;")
                 return list(cur.fetchall())
     #endregion
