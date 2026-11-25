@@ -11,13 +11,14 @@ class BaseAPIModule(ABC):
     Jedes konkrete Modul erbt von dieser Klasse und implementiert fetch_data().
     """
 
-    def __init__(self, module_name: str, display_title: str, interval_sec: int):
+    def __init__(self, module_name: str, display_title: str, interval_sec: int = 60, daily_time: str | None = None):
         if interval_sec < 10:
             raise ValueError("interval_sec muss mindestens 10 Sekunden betragen (DB-Constraint).")
 
         self.module_name = module_name        # Eindeutiger DB-Primärschlüssel, z. B. "VGN"
         self.display_title = display_title    # Anzeigename auf dem Flur-Monitor
         self.interval_sec = interval_sec      # Abrufintervall in Sekunden
+        self.daily_time = daily_time          # Spezifische Uhrzeit für tägliche Aktualisierungen
 
     @abstractmethod
     def fetch_data(self) -> ModulePayload:

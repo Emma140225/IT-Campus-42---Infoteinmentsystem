@@ -10,6 +10,9 @@ from typing import Callable
 from core.job_manager import JobManager
 from modules.nina_module import BundeswarndienstModule
 from modules.vgn_module import VGNModule
+from modules.joke_module import JokeModule
+from modules.quote_module import QuoteModule
+
 
 # Zentrales Logging-Format für Docker-Logs & Terminal
 logging.basicConfig(
@@ -75,6 +78,20 @@ def main() -> None:
             module_name="NINA",
             display_title="Warnmeldungen Großraum Nürnberg",
             interval_sec=60,
+        )
+    )
+    manager.register_module(
+        JokeModule(
+            module_name="WITZ",
+            display_title="Witz des Tages",
+            daily_time="06:00",
+        )
+    )
+    manager.register_module(
+        QuoteModule(
+            module_name="ZITAT",
+            display_title="Spruch des Tages",
+            daily_time="06:00",
         )
     )
 

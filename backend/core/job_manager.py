@@ -28,22 +28,41 @@ class JobManager:
         self.modules: List[BaseAPIModule] = []
 
     def register_module(self, module: BaseAPIModule) -> None:
-        """Registriert ein API-Modul und plant dessen periodischen Abruf ein."""
+        """Registriert ein API-Modul (entweder täglich zur festen Uhrzeit oder im Sekunden-Intervall)."""
         self.modules.append(module)
-        self.scheduler.add_job(
-            func=self._execute_module,  # keinen runden Klammern, weil wir die Funktion selbst übergeben und nicht das Ergebnis eines Funktionsaufrufs
-            trigger="interval",         # Jedes Modul bringt sein eigenes Takt-Intervall aus seinem Konstruktor mit
-            seconds=module.interval_sec,
-            args=[module],              # sagt dem Scheduler, welches Modul-Objekt er beim späteren Aufruf als Parameter hineinreichen soll
-            id=f"job_{module.module_name}", # Falls ein Modul neu registriert wird, ersetzt der Scheduler den alten Job sauber,
-            replace_existing=True,          # statt zwei parallele Jobs für dasselbe Modul zu starten
-        )
-        logger.info(
-            "Modul '%s' (%s) mit Intervall %ss registriert.",
-            module.module_name,
-            module.display_title,
-            module.interval_sec,
-        )
+
+        if module.daily_time:
+            hour_str, minute_str = module.daily_time.split(":")
+            self.scheduler.add_job(
+                func=self._execute_module,       # keinen runden Klammern, weil wir die Funktion selbst übergeben und nicht das Ergebnis eines Funktionsaufrufs
+                trigger="cron",                  # Führt den Job täglich zur festgelegten Uhrzeit aus (statt eines Sekunden-Intervalls)
+                hour=int(hour_str),              # Stunde aus dem String "HH:MM" als Ganzzahl
+                minute=int(minute_str),          # Minute aus dem String "HH:MM" als Ganzzahl
+                args=[module],                   # sagt dem Scheduler, welches Modul-Objekt er beim späteren Aufruf als Parameter hineinreichen soll
+                id=f"job_{module.module_name}",  # Falls ein Modul neu registriert wird, ersetzt der Scheduler den alten Job sauber,
+                replace_existing=True,           # statt zwei parallele Jobs für dasselbe Modul zu starten
+            )
+            logger.info(
+                "Modul '%s' (%s) täglich um %s Uhr registriert.",
+                module.module_name,
+                module.display_title,
+                module.daily_time,
+            )
+        else:
+            self.scheduler.add_job(
+                func=self._execute_module,       
+                trigger="interval",              
+                seconds=module.interval_sec,
+                args=[module],                   
+                id=f"job_{module.module_name}",  
+                replace_existing=True,           
+            )
+            logger.info(
+                "Modul '%s' (%s) mit Intervall %ss registriert.",
+                module.module_name,
+                module.display_title,
+                module.interval_sec,
+            )
 
     def _execute_module(self, module: BaseAPIModule) -> None: # 
         """
