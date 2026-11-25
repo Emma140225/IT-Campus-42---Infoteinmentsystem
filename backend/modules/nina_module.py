@@ -25,8 +25,8 @@ class BundeswarndienstModule(BaseAPIModule):
         "095760000000": "Lkr. Roth",
     }
 
-    VALID_SEVERITIES = ("Minor", "Moderate", "Severe", "Extreme")
-    CRITICAL_SEVERITIES = ("Severe", "Extreme")
+    VALID_SEVERITIES = ("Minor", "Moderate", "Severe", "Extreme")       # Klassenattribute (nach PEP-8-Konventionen in Großbuchstaben) liegen einmalig auf der Klasse selbst, statt bei jedem Objekt neu im Speicher angelegt zu werden
+    CRITICAL_SEVERITIES = ("Severe", "Extreme")                         # definiert die Schwelle, ab der das Frontend den normalen Kachelwechsel unterbrechen MUSS
 
     def __init__(
         self,
@@ -35,7 +35,7 @@ class BundeswarndienstModule(BaseAPIModule):
         interval_sec: int = 60,
         regionen: dict[str, str] | None = None,
     ):
-        super().__init__(
+        super().__init__(               # warum super()? damit die __init__() der Elternklasse BaseAPIModule aufgerufen und nicht überschrieben wird
             module_name=module_name,
             display_title=display_title,
             interval_sec=interval_sec,
@@ -43,23 +43,23 @@ class BundeswarndienstModule(BaseAPIModule):
         self.regionen = regionen or self.DEFAULT_REGIONEN
         self.base_url = "https://warnung.bund.de/api31"
 
-    def _fetch_warning_description(self, warn_id: str) -> str:
+    def _fetch_warning_description(self, warn_id: str) -> str:      # Das ist eine interne Hilfsmethode dieser Klasse, gekennzeichnet mit einem führenden Unterstrich
         """Lädt den ausführlichen Beschreibungstext zu einer einzelnen Warn-ID."""
         detail_url = f"{self.base_url}/warnings/{warn_id}.json"
         try:
             resp = requests.get(detail_url, timeout=10)
             if resp.ok:
                 info_list = resp.json().get("info", [])
-                if info_list:
+                if info_list:               # prüft, ob die Liste nicht leer ist (verhindert einen IndexError)
                     raw_desc = info_list[0].get("description", "")
                     # <br/> und <br> durch saubere Zeilenumbrüche ersetzen
                     clean_desc = raw_desc.replace("<br/>", "\n").replace("<br>", "\n")
-                    return clean_desc.strip()
+                    return clean_desc.strip()       # entfernt führende und nachfolgende Leerzeichen und Zeilenumbrüche
         except Exception:
             pass
-        return ""
+        return ""       # gibt einen leeren String zurück, wenn die Beschreibung nicht abgerufen werden konnte (damit nicht die komplette Kachel ausfällt)
 
-    def fetch_data(self) -> AlertPayload:
+    def fetch_data(self) -> AlertPayload:       # kein TRY/EXCEPT hier, weil der JobManager die Fehlerbehandlung übernimmt
         eindeutige_warnungen: dict[str, dict] = {}
 
         for ars, region_name in self.regionen.items():
@@ -74,7 +74,7 @@ class BundeswarndienstModule(BaseAPIModule):
 
                 if warn_id not in eindeutige_warnungen:
                     raw_severity = w.get("severity", "Minor")
-                    severity = raw_severity if raw_severity in self.VALID_SEVERITIES else "Minor"
+                    severity = raw_severity if raw_severity in self.VALID_SEVERITIES else "Minor" # Abfangen von evtl. zukünftig auftretender Änderungen im Bereich Status
                     title = w.get("i18nTitle", {}).get("de", "Unbekannte Warnmeldung")
 
                     eindeutige_warnungen[warn_id] = {
@@ -84,15 +84,15 @@ class BundeswarndienstModule(BaseAPIModule):
                         "regionen": [region_name],
                     }
                 else:
-                    if region_name not in eindeutige_warnungen[warn_id]["regionen"]:
+                    if region_name not in eindeutige_warnungen[warn_id]["regionen"]:        # Verhindert, dass ein Regionsname doppelt in der Liste landet
                         eindeutige_warnungen[warn_id]["regionen"].append(region_name)
 
         alert_items: list[AlertItem] = []
         has_critical = False
 
         for warn_id, data in eindeutige_warnungen.items():
-            description = self._fetch_warning_description(warn_id)
-            area_text = ", ".join(data["regionen"])
+            description = self._fetch_warning_description(warn_id)  # erst in dieser Schleife abrufen, um unnötige API-Calls zu vermeiden
+            area_text = ", ".join(data["regionen"])                 # macht aus einer Python-Liste einen lesbaren String, z. B. "Stadt Nürnberg, Lkr. Nürnberger Land"
 
             if data["severity"] in self.CRITICAL_SEVERITIES:
                 has_critical = True
@@ -113,6 +113,7 @@ class BundeswarndienstModule(BaseAPIModule):
         )
 
 
+# Kleiner Direkt-Test beim Ausführen dieser Datei
 if __name__ == "__main__":
     import json
 
