@@ -14,9 +14,9 @@ class ListItem(BaseModel):
 
 
 class ListPayload(BaseModel):
-    layout: Literal["list"] = "list"
-    items: List[ListItem] = Field(default_factory=list)
-    updated_at: str = Field(default_factory=lambda: datetime.now().isoformat())
+    layout: Literal["list"] = "list"                                            # stellt sicher, dass das Feld niemals überschrieben wird
+    items: List[ListItem] = Field(default_factory=list)                         # jede Liste bekommt seinen eigenen Liste
+    updated_at: str = Field(default_factory=lambda: datetime.now().isoformat()) # macht aus dem Datumsobjekt einen sauberen Text-String für JSON
 
 
 class AlertItem(BaseModel):
@@ -28,13 +28,13 @@ class AlertItem(BaseModel):
     area: str = ""
 
 
-class AlertPayload(BaseModel):
+class AlertPayload(BaseModel):  # prüft beim Bauen des Payloads, ob mindestens eine Warnung Severe oder Extreme ist
     layout: Literal["alert"] = "alert"
     has_critical: bool = False  # True bei Severe/Extreme -> triggert Warn-Overlay
     alerts: List[AlertItem] = Field(default_factory=list)
     updated_at: str = Field(default_factory=lambda: datetime.now().isoformat())
 
-
+#Klasse kann auch für das Wetter Modul benutzt werden
 class MetricPayload(BaseModel):
     """Kennzahlen-Kachel (z. B. aktuelles Wetter in Nürnberg)."""
     layout: Literal["metric"] = "metric"
@@ -43,7 +43,7 @@ class MetricPayload(BaseModel):
     sub_metrics: dict[str, str] = Field(default_factory=dict)
     updated_at: str = Field(default_factory=lambda: datetime.now().isoformat())
 
-
+#Klasse kann auch für das Wetter Modul benutzt werden
 class KeyValuePayload(BaseModel):
     """Schlüssel-Wert-Kachel (z. B. Server-Status oder Etagen-Infos)."""
     layout: Literal["key_value"] = "key_value"
@@ -52,4 +52,4 @@ class KeyValuePayload(BaseModel):
 
 
 # Verbindlicher Rückgabetyp für alle API-Module
-ModulePayload = Union[ListPayload, AlertPayload, MetricPayload, KeyValuePayload]
+ModulePayload = Union[ListPayload, AlertPayload, MetricPayload, KeyValuePayload]    # Jedes Modul darf eines dieser vier Formate zurückgeben – aber nichts anderes

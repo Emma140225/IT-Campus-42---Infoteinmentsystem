@@ -1,7 +1,7 @@
 # base_api_module.py
 # @M.Volkmer
 
-from abc import ABC, abstractmethod
+from abc import ABC, abstractmethod     # ABC = Abstract Base Class (Abstrakte Basisklassen)
 from .models import ModulePayload
 
 
@@ -26,7 +26,7 @@ class BaseAPIModule(ABC):
         typsicheres Pydantic-Modell (ListPayload, AlertPayload, MetricPayload oder
         KeyValuePayload) zurück.
         """
-        pass
+        pass        # eigentliche Logik erst in den konkreten Unterklassen
 
     def to_payload_dict(self) -> dict:
         """
