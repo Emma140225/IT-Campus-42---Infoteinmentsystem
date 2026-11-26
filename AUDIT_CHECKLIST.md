@@ -17,9 +17,8 @@ Diese Checkliste fasst alle kritischen Fehler, Warnungen und offenen Team-Abstim
 ## 1. Infrastruktur, NGINX, Datenbank & Push-Engine (`@EPaulus`)
 
 ### Kritisch
-- [ ] **NGINX SSE-Konfiguration korrigieren** ([nginx/nginx.conf](nginx/nginx.conf#L15-L23)): `chunked_transfer_encoding off;` entfernen (stört HTTP/1.1-SSE-Streaming), `location /events` auf exaktes `location = /events` umstellen und die Proxy-Header (`Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`) aus `location /` übernehmen.
 - [ ] **NGINX Port `9696` klären/umsetzen** ([nginx/nginx.conf](nginx/nginx.conf#L1-L3), [docker-compose.yml](docker-compose.yml#L51-L53)): Entweder `listen 9696 ssl;` einrichten oder Port-Mapping `9696:9696` vorerst entfernen.
-- [ ] **DBManager-Methodenname mit Backend abstimmen** ([backend/core/db_manager.py](backend/core/db_manager.py#L84)): Entweder `backend/main.py` auf `db.save_module_data` umstellen oder optional einen Alias `upsert_module_data = save_module_data` im `DBManager` anbieten.
+
 
 ### Warnungen & Härtung
 - [x] **`.env.example` & DB-Dateinamen bereinigen** *(erledigt in `973faa3`, `7d87471`)*: `DB_BACKEND_USER`/`DB_FRONTEND_USER` korrigiert, `db/01-init.sql`, `db/02-seed.sql`, `db/03-roles.sh` einheitlich benannt und in [docker-compose.yml](docker-compose.yml#L23-L25) gemountet.
