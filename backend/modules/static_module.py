@@ -6,11 +6,12 @@ static_module.py
 
 from datetime import datetime, timezone
 
-from .base_api_module import BaseAPIModule
-from .models import ListItem, ListPayload
+from core.base_api_module import BaseAPIModule
+from core.models import ListItem, ListPayload
 
 class StaticModule(BaseAPIModule):
     """todo: auf kategorien einigen und einfügen: 
+    
     z.B, allgemeine infos wie besucher, events, warnungen, speiseplan, geburstage,prüfungstermine etc. 
     """
     def __init__(

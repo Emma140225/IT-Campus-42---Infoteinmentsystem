@@ -26,7 +26,13 @@ def discover_modules(package: ModuleType) -> list[BaseAPIModule]:
             continue
 
         full_module_name = f"{package.__name__}.{module_info.name}"
-        imported_module = importlib.import_module(full_module_name)
+
+        # 1. Schutz beim Importieren der Modul-Datei (z. B. bei Syntax-/Importfehlern)
+        try:
+            imported_module = importlib.import_module(full_module_name)
+        except Exception as exc:
+            logger.error("Fehler beim Importieren von %s: %s", full_module_name, exc)
+            continue
 
         for _, obj in inspect.getmembers(imported_module, inspect.isclass):
             if (
@@ -35,12 +41,16 @@ def discover_modules(package: ModuleType) -> list[BaseAPIModule]:
                 and obj.__module__ == imported_module.__name__
                 and getattr(obj, "enabled", True)
             ):
-                instance = obj()
-                discovered.append(instance)
-                logger.info(
-                    "Modul per Auto-Discovery geladen: %s (%s)",
-                    obj.__name__,
-                    instance.module_name,
-                )
+                # 2. Schutz beim Instanziieren der Modul-Klasse
+                try:
+                    instance = obj()
+                    discovered.append(instance)
+                    logger.info(
+                        "Modul per Auto-Discovery geladen: %s (%s)",
+                        obj.__name__,
+                        instance.module_name,
+                    )
+                except Exception as exc:
+                    logger.error("Fehler beim Initialisieren von %s: %s", obj.__name__, exc)
 
     return discovered

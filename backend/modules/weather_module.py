@@ -16,8 +16,8 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from ..base_api_module import BaseAPIModule
-from ..models import MetricPayload
+from core.base_api_module import BaseAPIModule
+from core.models import MetricPayload
 
 
 class WeatherModule(BaseAPIModule):
