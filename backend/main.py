@@ -8,10 +8,8 @@ import threading
 from typing import Callable
 
 from core.job_manager import JobManager
-from modules.nina_module import BundeswarndienstModule
-from modules.vgn_module import VGNModule
-from modules.joke_module import JokeModule
-from modules.quote_module import QuoteModule
+import modules
+from core.module_loader import discover_modules
 
 
 # Zentrales Logging-Format für Docker-Logs & Terminal
@@ -64,45 +62,9 @@ def main() -> None:
     # 2. JobManager instanziieren
     manager = JobManager(on_data_fetched=on_data_fetched)
 
-    # 3. Module registrieren (Person 3: VGN & NINA)
-    manager.register_module(
-        VGNModule(
-            module_name="VGN",
-            display_title="Abfahrten BFW Nürnberg",
-            interval_sec=60,
-            stop_id="1298",
-            limit=5,
-        )
-    )
-    manager.register_module(
-        BundeswarndienstModule(
-            module_name="NINA",
-            display_title="Warnmeldungen Großraum Nürnberg",
-            interval_sec=60,
-        )
-    )
-    manager.register_module(
-        JokeModule(
-            module_name="WITZ",
-            display_title="Witz des Tages",
-            daily_time="06:00",
-        )
-    )
-    manager.register_module(
-        QuoteModule(
-            module_name="ZITAT",
-            display_title="Spruch des Tages",
-            daily_time="06:00",
-        )
-    )
-
-    # ------------------------------------------------------------------
-    # PLATZHALTER FÜR PERSON 4 (Wetter & News Feeds):
-    # Sobald WeatherModule / NewsModule auf dev liegen, hier einkommentieren:
-    #
-    # from modules.weather_module import WeatherModule
-    # manager.register_module(WeatherModule(interval_sec=3600))
-    # ------------------------------------------------------------------
+    # 3. Alle Module im Paket `modules/` automatisch erkennen und registrieren (OCP)
+    for module in discover_modules(modules):
+        manager.register_module(module)
 
     # 4. Graceful Shutdown für Docker (SIGTERM) & Strg+C (SIGINT) einrichten
     stop_event = threading.Event()

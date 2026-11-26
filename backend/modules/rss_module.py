@@ -4,8 +4,8 @@ rss_module.py
 """
 
 
-from .base_api_module import BaseAPIModule
-from .models import ListItem, ListPayload
+from core.base_api_module import BaseAPIModule
+from core.models import ListItem, ListPayload
 
 
 class RssModule(BaseAPIModule):
