@@ -14,5 +14,4 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Backend Code kopieren
 COPY . .
 
-# Sobald der JobManager/main.py fertig ist Zeile mit CMD ["python", "main.py"] ersetzen
-CMD ["python", "-c", "import time; print('Backend container ready - waiting for Jobmanager'); time.sleep(3600)"]
+CMD ["python", "main.py"]
