@@ -14,7 +14,7 @@ SSE_HEARTBEAT_INTERVAL_SEC = 15
 class DataUpdatedEvent(TypedDict):
     event: Literal["data_updated"]
     modules: str                # Modulname
-    slot: str                   # Ringpuffernummer
+    slot: int                   # Ringpuffernummer
     timestamp: str              # Timestamp aus fetched_at
 
 class ConfigUpdatedEvent(TypedDict):

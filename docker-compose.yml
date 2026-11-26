@@ -11,6 +11,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      drivers: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
   
   # Container 2: PostgreSQL-Datenbank
   db:
@@ -30,6 +37,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      drivers: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
   
   # Container 3: Frontend und Push-Engine
   frontend:
@@ -42,6 +56,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      drivers: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
   
   # Container 4: NGINX Proxy (Einzige Schnittstelle nach außen)
   nginx:
@@ -57,6 +78,13 @@ services:
       - terminal-net
     depends_on: 
       - frontend
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      drivers: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
 
 volumes:
   postgres_data:
