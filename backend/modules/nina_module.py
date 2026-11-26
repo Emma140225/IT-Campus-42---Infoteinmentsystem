@@ -43,6 +43,24 @@ class BundeswarndienstModule(BaseAPIModule):
         self.regionen = regionen or self.DEFAULT_REGIONEN
         self.base_url = "https://warnung.bund.de/api31"
 
+    def _get_severity_icon(self, severity: str) -> str:
+        """Erzeugt ein farblich passendes Warn-Piktogramm und speichert es über save_media()."""
+        palette = {
+            "Extreme": ("#b91c1c", "warning_extreme.svg"),   # Dunkelrot
+            "Severe": ("#dc2626", "warning_severe.svg"),     # Rot
+            "Moderate": ("#d97706", "warning_moderate.svg"), # Orange
+            "Minor": ("#2563eb", "warning_minor.svg"),       # Blau
+        }
+        color, filename = palette.get(severity, ("#4b5563", "warning_info.svg"))
+
+        svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <polygon points="32,6 60,56 4,56" fill="{color}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="29" y="22" width="6" height="18" rx="3" fill="#ffffff"/>
+          <circle cx="32" cy="47" r="3.5" fill="#ffffff"/>
+        </svg>"""
+
+        return self.save_media(filename, svg_content.encode("utf-8"))
+
     def _fetch_warning_description(self, warn_id: str) -> str:      # Das ist eine interne Hilfsmethode dieser Klasse, gekennzeichnet mit einem führenden Unterstrich
         """Lädt den ausführlichen Beschreibungstext zu einer einzelnen Warn-ID."""
         detail_url = f"{self.base_url}/warnings/{warn_id}.json"
@@ -89,13 +107,18 @@ class BundeswarndienstModule(BaseAPIModule):
 
         alert_items: list[AlertItem] = []
         has_critical = False
+        severity_rank = {"Extreme": 4, "Severe": 3, "Moderate": 2, "Minor": 1}
+        highest_severity = "Minor"
 
         for warn_id, data in eindeutige_warnungen.items():
-            description = self._fetch_warning_description(warn_id)  # erst in dieser Schleife abrufen, um unnötige API-Calls zu vermeiden
-            area_text = ", ".join(data["regionen"])                 # macht aus einer Python-Liste einen lesbaren String, z. B. "Stadt Nürnberg, Lkr. Nürnberger Land"
+            description = self._fetch_warning_description(warn_id)  # erst in dieser Schleife abrufen, um unnötige Requests zu sparen
+            area_text = ", ".join(data["regionen"])                 # macht aus einer Python-Liste einen lesbaren String
 
             if data["severity"] in self.CRITICAL_SEVERITIES:
                 has_critical = True
+
+            if severity_rank.get(data["severity"], 0) > severity_rank.get(highest_severity, 0):
+                highest_severity = data["severity"]
 
             alert_items.append(
                 AlertItem(
@@ -104,12 +127,14 @@ class BundeswarndienstModule(BaseAPIModule):
                     description=description,
                     severity=data["severity"],
                     area=area_text,
+                    image_url=self._get_severity_icon(data["severity"]),
                 )
             )
 
         return AlertPayload(
             has_critical=has_critical,
             alerts=alert_items,
+            image_url=self._get_severity_icon(highest_severity),
         )
 
 

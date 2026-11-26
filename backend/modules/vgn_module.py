@@ -32,6 +32,26 @@ class VGNModule(BaseAPIModule):
         self.limit = limit
         self.api_url = f"https://start.vag.de/dm/api/v1/abfahrten/VGN/{self.stop_id}"
 
+    def _get_transport_icon(self, product: str) -> str:
+        """Erzeugt ein VGN-Verkehrsmittel-Icon (U-Bahn, S-Bahn, Tram, Bus) und speichert es über save_media()."""
+        prod_lower = product.lower()
+        if "u-bahn" in prod_lower or prod_lower == "u":
+            bg, label, filename = "#005aa0", "U", "icon_ubahn.svg"
+        elif "s-bahn" in prod_lower or prod_lower == "s":
+            bg, label, filename = "#008d36", "S", "icon_sbahn.svg"
+        elif "tram" in prod_lower or "straßenbahn" in prod_lower:
+            bg, label, filename = "#e30613", "T", "icon_tram.svg"
+        else:
+            bg, label, filename = "#951b81", "BUS", "icon_bus.svg"
+
+        font_size = "22" if len(label) > 1 else "34"
+        svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+          <rect x="4" y="4" width="56" height="56" rx="12" fill="{bg}"/>
+          <text x="32" y="42" font-family="Arial, sans-serif" font-size="{font_size}" font-weight="bold" fill="#ffffff" text-anchor="middle">{label}</text>
+        </svg>"""
+
+        return self.save_media(filename, svg_content.encode("utf-8"))
+
     def fetch_data(self) -> ListPayload:
         response = requests.get(self.api_url, timeout=10)
         response.raise_for_status()
@@ -64,6 +84,7 @@ class VGNModule(BaseAPIModule):
                     primary=f"[{produkt}] Linie {linie} -> {richtung}",
                     secondary=zeit_anzeige,
                     badge=linie,
+                    image_url=self._get_transport_icon(produkt),
                 )
             )
 
