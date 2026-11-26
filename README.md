@@ -13,12 +13,8 @@ Das Projekt befindet sich derzeit in der Planungs- und Konzeptionsphase. Es wird
 - Michael Volkmer
 - Sven Semmler
 - Kira Tschürtz
-- Emily Dietrich
 
 ## Lizenz
 
 
 Internes Schulprojekt. Alle Rechte vorbehalten.
-
-Nein das test bleibt stehen!
-Nein das test kommt weg!!
