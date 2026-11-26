@@ -34,8 +34,9 @@ def create_storage_callback() -> tuple[Callable[[str, str, dict], None], object 
             from core.db_manager import DBManager  # Schnittstelle von Person 1
 
             db = DBManager()
+            db.connect()  # Öffnet den ConnectionPool direkt beim Container-Start
             logger.info("PostgreSQL DBManager erfolgreich verbunden (Host: %s).", db_host)
-            return db.upsert_module_data, db
+            return db.save_module_data, db
         except Exception as exc:
             logger.warning(
                 "DBManager konnte nicht initialisiert werden (%s). Nutze Konsolen-Fallback.",
