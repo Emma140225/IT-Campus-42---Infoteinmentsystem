@@ -3,14 +3,15 @@ weather_module.py
 @K.Tschuertz
 
 aufgabe des moduls: Wetterdaten von Open Meteo abrufen und in MetricPayload umwandeln
+logger wurde hinzugefügt
 
 todo:
-- logger hinzufügen?
 - testen
 """
 
 from datetime import datetime
 import json
+import logging
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,6 +19,8 @@ from zoneinfo import ZoneInfo
 
 from core.base_api_module import BaseAPIModule
 from core.models import MetricPayload
+
+logger = logging.getLogger(__name__)
 
 
 class WeatherModule(BaseAPIModule):
@@ -69,11 +72,13 @@ class WeatherModule(BaseAPIModule):
 
     def _find_hour_index(self, times: list) -> int:
         if not times:
+            logger.warning("Leere Zeitliste von Open-Meteo erhalten, nutze Index 0.")
             return 0
         now_berlin = datetime.now(ZoneInfo(self.TIMEZONE)).strftime("%Y-%m-%dT%H:00")
         for idx, ts in enumerate(times):
             if str(ts).startswith(now_berlin):
                 return idx
+        logger.debug("Aktuelle Stunde %s nicht in Zeitliste gefunden, nutze Index 0.", now_berlin)
         return 0
 
     def _get_at_index(self, series: list | None, idx: int):
@@ -93,7 +98,8 @@ class WeatherModule(BaseAPIModule):
         try:
             with urllib.request.urlopen(url, timeout=10) as response:
                 data = json.loads(response.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError):
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+            logger.warning("Open-Meteo Abruf fehlgeschlagen: %s", exc)
             return self._fallback_payload("Wetterdaten nicht verfügbar")
 
         hourly = data.get("hourly") or {}
@@ -108,6 +114,7 @@ class WeatherModule(BaseAPIModule):
             code = self._get_at_index(hourly.get("weather_code"), idx)
 
             if temp is None:
+                logger.warning("Kein Temperaturwert für Index %s vorhanden.", idx)
                 return self._fallback_payload("Keine Daten")
 
             weather_label = (
@@ -122,10 +129,12 @@ class WeatherModule(BaseAPIModule):
             if precip is not None:
                 sub_metrics["Niederschlag"] = f"{round(float(precip), 1)} mm"
 
+            logger.debug("Wetterdaten für Nürnberg erfolgreich geladen (%s).", weather_label)
             return MetricPayload(
                 value=f"{round(float(temp), 1)} °C",
                 label=weather_label,
                 sub_metrics=sub_metrics,
             )
-        except (TypeError, ValueError):
+        except (TypeError, ValueError) as exc:
+            logger.warning("Ungültige Wetterdaten erhalten: %s", exc)
             return self._fallback_payload("Ungültige Wetterdaten")
