@@ -84,9 +84,9 @@ Diese Checkliste fasst alle kritischen Fehler, Warnungen und offenen Team-Abstim
 ## 5. Repo-Hygiene & End-to-End-Abnahme (Alle)
 
 - [x] **Unbenötigte `.gitkeep`-Dateien entfernen** *(erledigt in `7d87471`)*.
-- [ ] **`.gitignore` weiter vervollständigen** ([.gitignore](.gitignore)): `__pycache__/` ist bereits ergänzt (`7d87471`); zusätzlich noch `*.py[cod]`, `.pytest_cache/`, `.mypy_cache/`, `.DS_Store` aufnehmen.
-- [ ] **Bereits eingecheckte `.pyc`-Binärdateien aus Git entfernen:** Die 10 weiterhin getrackten Dateien unter `backend/**/__pycache__/*.cpython-313.pyc` per `git rm -r --cached backend/core/__pycache__ backend/modules/__pycache__ backend/tests/__pycache__` aus dem Index entfernen (`.gitignore` greift erst danach).
-- [ ] **Veraltete Kommentare & Testzeilen bereinigen:** [frontend/Dockerfile](frontend/Dockerfile#L18-L19), [backend/Dockerfile](backend/Dockerfile#L17) und Testzeilen in [README.md](README.md#L23-L24) aufräumen.
+- [x] **`.gitignore` weiter vervollständigen** ([.gitignore](.gitignore)): `__pycache__/` ist bereits ergänzt (`7d87471`); zusätzlich noch `*.py[cod]`, `.pytest_cache/`, `.mypy_cache/`, `.DS_Store` aufnehmen.
+- [x] **Bereits eingecheckte `.pyc`-Binärdateien aus Git entfernen:** Die 10 weiterhin getrackten Dateien unter `backend/**/__pycache__/*.cpython-313.pyc` per `git rm -r --cached backend/core/__pycache__ backend/modules/__pycache__ backend/tests/__pycache__` aus dem Index entfernen (`.gitignore` greift erst danach).
+- [x] **Veraltete Kommentare & Testzeilen bereinigen:** [frontend/Dockerfile](frontend/Dockerfile#L18-L19), [backend/Dockerfile](backend/Dockerfile#L17) und Testzeilen in [README.md](README.md#L23-L24) aufräumen.
 - [ ] **End-to-End-Test mit `docker compose up --build`:**
   - [ ] Backend schreibt reale Daten (`VGN`, `NINA`, `WITZ`, `ZITAT`) in PostgreSQL (kein `DRY-RUN`-Log mehr).
   - [ ] `http://localhost:6969/events` liefert Live-Events ohne NGINX-Buffering.
