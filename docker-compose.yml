@@ -14,7 +14,7 @@ services:
     environment:
       TZ: Europe/Berlin
     logging:
-      drivers: "json-file"
+      driver: "json-file"
       options:
         max-size: "10m"
         max-file: "2"
@@ -40,7 +40,7 @@ services:
     environment:
       TZ: Europe/Berlin
     logging:
-      drivers: "json-file"
+      driver: "json-file"
       options:
         max-size: "10m"
         max-file: "2"
@@ -59,7 +59,7 @@ services:
     environment:
       TZ: Europe/Berlin
     logging:
-      drivers: "json-file"
+      driver: "json-file"
       options:
         max-size: "10m"
         max-file: "2"
@@ -81,7 +81,7 @@ services:
     environment:
       TZ: Europe/Berlin
     logging:
-      drivers: "json-file"
+      driver: "json-file"
       options:
         max-size: "10m"
         max-file: "2"
