@@ -18,8 +18,6 @@ class DBManager:
     '''
     Zentrale Datenbankschicht für das Backend.
     Verwaltet den psycopg-ConnectionPool und kapselt alle SQL_Aufrufe für den JobManager und die API-Module
-
-    Noch nicht vollständig implementiert, nur ein Skelett
     '''
 
     def __init__(self, dsn: str | None=None, min_size: int = 1, max_size: int = 5) -> None: # Speichert die Pool-Größe, min_size = 1 Verbindung bleibt dauerhaft offen mit Max_size=5 Verbindungen gleichzeitig
