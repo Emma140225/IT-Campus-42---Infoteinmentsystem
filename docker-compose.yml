@@ -6,8 +6,6 @@ services:
     container_name: terminal-backend
     restart: unless-stopped
     env_file: .env
-    environment:
-      - TZ=Europe/Berlin
     networks:
       - terminal-net
     depends_on:
@@ -27,8 +25,6 @@ services:
     container_name: terminal-db
     restart: unless-stopped
     env_file: .env
-    environment:
-      - TZ=Europe/Berlin
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./db/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
