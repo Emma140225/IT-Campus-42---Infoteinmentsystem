@@ -36,7 +36,7 @@ Diese Checkliste fasst alle kritischen Fehler, Warnungen und offenen Team-Abstim
 ## 2. Backend Core, JobManager & API-Module (`@M.Volkmer`)
 
 ### Kritisch
-- [ ] **Backend-Speicher-Callback reparieren** ([backend/main.py](backend/main.py#L36-L38)): `db.connect()` aufrufen und `db.save_module_data` statt `db.upsert_module_data` zurückgeben (aktuell fällt das Backend wegen `AttributeError` still in den Dry-Run-Modus und schreibt nicht in PostgreSQL).
+- [x] **Backend-Speicher-Callback reparieren** ([backend/main.py](backend/main.py#L36-L38)): `db.connect()` aufrufen und `db.save_module_data` statt `db.upsert_module_data` zurückgeben (aktuell fällt das Backend wegen `AttributeError` still in den Dry-Run-Modus und schreibt nicht in PostgreSQL).
 
 ### Warnungen & Härtung
 - [ ] **Null- & Listen-Guards in `JokeModule`** ([backend/modules/joke_module.py](backend/modules/joke_module.py#L33-L38)): Leere Liste `[]` und `"text": null` abfangen, damit weder `AttributeError` noch `TypeError` in `html.unescape()` auftreten.

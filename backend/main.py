@@ -35,7 +35,7 @@ def create_storage_callback() -> tuple[Callable[[str, str, dict], None], object 
 
             db = DBManager()
             logger.info("PostgreSQL DBManager erfolgreich verbunden (Host: %s).", db_host)
-            return db.upsert_module_data, db
+            return db.save_module_data, db
         except Exception as exc:
             logger.warning(
                 "DBManager konnte nicht initialisiert werden (%s). Nutze Konsolen-Fallback.",
