@@ -3,15 +3,18 @@ weather_module.py
 @K.Tschuertz
 
 aufgabe des moduls: Wetterdaten von Open Meteo abrufen und in MetricPayload umwandeln
-logger wurde hinzugefügt
+- logger wurde hinzugefügt
+- wettericons können hochgeladen werden
 
 todo:
 - testen
+- ordner erstellen und wettericons hochladen
 """
 
 from datetime import datetime
 import json
 import logging
+from pathlib import Path
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -50,6 +53,30 @@ class WeatherModule(BaseAPIModule):
         95: "Gewitter",
     }
 
+    WMO_ICON_GROUPS = {
+        0: "sun",
+        1: "sun",
+        2: "cloud",
+        3: "cloud",
+        45: "cloud",
+        48: "cloud",
+        51: "rain",
+        53: "rain",
+        55: "rain",
+        61: "rain",
+        63: "rain",
+        65: "rain",
+        71: "snow",
+        73: "snow",
+        75: "snow",
+        80: "rain",
+        81: "rain",
+        82: "rain",
+        95: "rain",
+    }
+
+    ICON_DIR = Path(__file__).resolve().parent.parent / "assets" / "weather_icons"
+
     def __init__( #setzt startwerte und gibt sie an BaseAPIModule weiter
         self,
         module_name: str = "weather",
@@ -86,6 +113,22 @@ class WeatherModule(BaseAPIModule):
             return None
         return series[idx]
 
+    def _resolve_icon_url(self, code: int | None) -> str | None:
+        """Mappt den Wettercode auf ein Icon und legt es über save_media() als current.png ab."""
+        icon_group = self.WMO_ICON_GROUPS.get(code, "cloud") if code is not None else "cloud"
+        icon_file = self.ICON_DIR / f"{icon_group}.png"
+
+        if not icon_file.exists():
+            logger.warning("Wetter-Icon '%s' unter '%s' nicht gefunden.", icon_group, icon_file)
+            return None
+
+        try:
+            icon_bytes = icon_file.read_bytes()
+            return self.save_media("current.png", icon_bytes)
+        except OSError as exc:
+            logger.warning("Wetter-Icon '%s' konnte nicht gespeichert werden: %s", icon_file, exc)
+            return None
+
     def _fallback_payload(self, label: str = "Keine Daten") -> MetricPayload: #gibt ersatzwert bei fehler oder fehlenden wetterdaten aus
         return MetricPayload(
             value="—",
@@ -117,9 +160,11 @@ class WeatherModule(BaseAPIModule):
                 logger.warning("Kein Temperaturwert für Index %s vorhanden.", idx)
                 return self._fallback_payload("Keine Daten")
 
+            parsed_code = int(code) if code is not None else None
             weather_label = (
-                self.WMO_LABELS.get(int(code), "Wetter") if code is not None else "Wetter"
+                self.WMO_LABELS.get(parsed_code, "Wetter") if parsed_code is not None else "Wetter"
             )
+            image_url = self._resolve_icon_url(parsed_code)
 
             sub_metrics: dict[str, str] = {"Stadt": "Nürnberg"}
             if humidity is not None:
@@ -134,6 +179,7 @@ class WeatherModule(BaseAPIModule):
                 value=f"{round(float(temp), 1)} °C",
                 label=weather_label,
                 sub_metrics=sub_metrics,
+                image_url=image_url,
             )
         except (TypeError, ValueError) as exc:
             logger.warning("Ungültige Wetterdaten erhalten: %s", exc)
