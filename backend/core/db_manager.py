@@ -151,11 +151,11 @@ class DBManager:
         with pool.connection() as conn:
             with conn.cursor() as cur:
                 cur.execute(
-                    "SELECT id, category, title, content, valid_from, valid_until, created_at\
+                    "SELECT id, category, title, content, valid_from, valid_until, image_url, created_at\
                     FROM static_entries\
                     WHERE is_active = TRUE\
                     AND valid_from <= CURRENT_DATE\
                     AND (valid_until IS NULL OR valid_until >= CURRENT_DATE)\
-                    ORDER BY created_at DESC;")
+                    ORDER BY created_at ASC;")
                 return list(cur.fetchall())
     #endregion

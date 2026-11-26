@@ -39,6 +39,7 @@ CREATE TABLE static_entries (
     valid_from         DATE NOT NULL DEFAULT CURRENT_DATE,
     valid_until        DATE,                                 -- NULL = unbefristet sichtbar
     is_active          BOOLEAN NOT NULL DEFAULT TRUE,
+    image_url          VARCHAR(255) DEFAULT NULL,
     created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
