@@ -1078,5 +1078,401 @@
     "kategorie": "FiAE vs. FiSi",
     "schlagzeile": "Zukunftsstudie bestätigt klare Rollenverteilung im IT-Campus",
     "text": "FiAEs entwickeln die intelligente Software von morgen – und FiSis sorgen tapfer dafür, dass niemand über die losen Kabel stolpert."
+  },
+  {
+    "id": 181,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Datenbankmodell bringt FiSi-Server zum Weinen",
+    "text": "Eine einzige unindizierte JOIN-Abfrage über zwölf Tabellen sorgte im Serverraum für eine spontane Kernschmelze der Lüfter."
+  },
+  {
+    "id": 182,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis erklären „Das liegt am Code“ zum offiziellen Universal-Reflex",
+    "text": "Selbst bei einem komplett durchtrennten Glasfaserkabel prüfen Systemintegratoren zuerst, ob der FiAE ein Semikolon vergessen hat."
+  },
+  {
+    "id": 183,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs halten „DNS“ für eine veraltete Biologie-Abkürzung",
+    "text": "Anwendungsentwickler geben offen zu, dass alles unterhalb von Port 8080 für sie undurchsichtige Schwarzarbeit ist."
+  },
+  {
+    "id": 184,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Werkzeugkoffer besteht zu 80 Prozent aus Isolierband und Hoffnung",
+    "text": "Während FiAEs noch UML-Diagramme malen, haben Systemintegratoren das Problem längst mit Panzertapeband provisorisch für die nächsten zehn Jahre gelöst."
+  },
+  {
+    "id": 185,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neuer Friedensvertrag zwischen FiAE und FiSi gescheitert",
+    "text": "Die Verhandlungen brachen ab, als ein FiAE fragte, warum man für eine einfache Web-App nicht einfach überall Root-Rechte freischaltet."
+  },
+  {
+    "id": 186 ,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs verwechseln Serverschrank mit Kleiderschrank",
+    "text": "Entwickler hängten ihre Jacken in das 19-Zoll-Rack, weil sie das gleichmäßige Brummen für eine moderne Garderobenbelüftung hielten."
+  },
+  {
+    "id": 187,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis messen Code-Qualität in Lüfterdrehzahlen",
+    "text": "Ein Programm gilt bei Systemintegratoren erst dann als sauber geschrieben, wenn die CPU-Auslastung unter 95 Prozent bleibt."
+  },
+  {
+    "id": 188,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE baut komplettes Ticket-System, um einem FiSi keine E-Mail schreiben zu müssen",
+    "text": "Statt kurz über den Flur zu gehen, investierte der Entwickler drei Tage in eine REST-API für neue Netzwerkbuchsen."
+  },
+  {
+    "id": 189,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Notfallkoffer enthält jetzt auch Beruhigungstee für Entwickler",
+    "text": "Sobald das Test-WLAN für mehr als zehn Sekunden ausfällt, verteilen Systemintegratoren warme Getränke an orientierungslose FiAEs."
+  },
+  {
+    "id": 190,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "UML-Klassendiagramm löst allergische Reaktion bei FiSis aus",
+    "text": "Beim Anblick von Vererbungspfeilen und Kardinalitäten verlangen Systemintegratoren sofort nach einem übersichtlichen Netzplan mit bunten Kabeln."
+  },
+  {
+    "id": 191,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs entdecken, dass „Localhost“ nicht auf jedem Rechner derselbe Server ist",
+    "text": "Nach stundenlanger Fehlersuche erklärten FiSis geduldig, warum 127.0.0.1 beim Kunden nicht auf den Entwickler-Laptop zeigt."
+  },
+  {
+    "id": 192,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis richten Firewall-Regel speziell gegen JavaScript-Frameworks ein",
+    "text": "Sobald ein Projekt mehr als 500 MB Abhängigkeiten nachlädt, drosselt der Router die Leitung automatisch auf Modem-Geschwindigkeit."
+  },
+  {
+    "id": 193,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Release-Notes bestehen aus „Paar Kleinigkeiten gefixt“",
+    "text": "FiSis entdecken erst beim Einspielen, dass dafür drei neue Datenbank-Server und eine andere Python-Version benötigt werden."
+  },
+  {
+    "id": 194,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Dokumentation umfasst 40 Seiten über ein einziges Patchkabel",
+    "text": "Jede Biegung wurde zentimetergenau protokolliert – während der FiAE seinen gesamten Quellcode mit einem einzigen Kommentar erklärt."
+  },
+  {
+    "id": 195,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Kaffeemaschine im IT-Campus bekommt eigene IP-Adresse",
+    "text": "FiSis haben das Gerät ins Management-VLAN gehängt, während FiAEs bereits eine App zum Fernauslesen der Bohnenfüllmenge programmieren."
+  },
+  {
+    "id": 196,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Gemeinsames Projekt beweist: Ohne einander läuft gar nichts",
+    "text": "Während FiAEs die Software zum Leben erwecken, sorgen FiSis dafür, dass überhaupt Strom und Netzwerk an der Steckdose anliegen."
+  },
+  {
+    "id": 197,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer ITDM-KPI misst bunte Folien pro Stunde",
+    "text": "Digitalisierungsmanager erklären jedes Projekt offiziell für abgeschlossen, sobald die PowerPoint-Präsentation mindestens 40 Animationen enthält."
+  },
+  {
+    "id": 198,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Angebot rechnet Arbeitsspeicher jetzt in Metern ab",
+    "text": "Bei der Hardware-Beschaffung bestellte ein Systemkaufmann gestern versehentlich „16 Meter DDR5-RAM, am besten auf der Rolle“."
+  },
+  {
+    "id": 199,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Excel-Tabelle stürzt unter Last der IT-Kaufleute zusammen",
+    "text": "Nach dem Versuch, eine komplette relationale Datenbank in 48 verschachtelten SVERWEIS-Formeln nachzubauen, verlangte Excel nach einem FiAE."
+  },
+  {
+    "id": 200,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Abteilung verwechselt „Cloud-Migration“ mit Wetterbericht",
+    "text": "In der wöchentlichen Management-Runde fragten Digitalisierungsmanager besorgt, ob die Server bei Regen nass werden."
+  },
+  {
+    "id": 201,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Lizenzmodell benötigt eigenes Studium",
+    "text": "Systemkaufleute haben einen Softwarevertrag ausgehandelt, bei dem jeder Mausklick einzeln nach Mondphase und CPU-Kern abgerechnet wird."
+  },
+  {
+    "id": 202,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neues Buzzword-Bingo legt ITDM-Meeting lahm",
+    "text": "Nachdem ein Digitalisierungsmanager „Synergie“, „Blockchain“, „KI-gestützt“ und „agil“ in einem Satz unterbrachte, fiel die Kaffeemaschine vor Schreck aus."
+  },
+  {
+    "id": 203,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „Python“ für eine neue Schreibtischpflanze",
+    "text": "Auf die Frage nach dem Backend-Stack antwortete die kaufmännische Abteilung stolz, man habe bereits drei Gießkannen bestellt."
+  },
+  {
+    "id": 204,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM bestellt High-End-Server ohne Festplatten",
+    "text": "Laut Einkaufsabteilung ließen sich durch das Weglassen der SSDs glatte 12 Prozent beim Quartalsbudget einsparen."
+  },
+  {
+    "id": 205,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Prozessoptimierung: ITDM führt Formular für Formular-Anträge ein",
+    "text": "Um die Digitalisierung voranzutreiben, müssen Mitarbeiter ab sofort einen dreiseitigen PDF-Antrag ausdrucken, unterschreiben und einscannen."
+  },
+  {
+    "id": 206,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute messen Projektfortschritt in Ampelfarben",
+    "text": "Obwohl der Code noch nicht einmal kompiliert, steht das Management-Dashboard der ITDMs seit drei Wochen durchgehend auf „Smaragdgrün“."
+  },
+  {
+    "id": 207,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Systemkaufmann verkauft WLAN-Kabel als Premium-Zubehör",
+    "text": "Mit einem Aufpreis von 49 Euro pro Stück sicherte sich die Vertriebsabteilung den Titel „Mitarbeiter des Monats“."
+  },
+  {
+    "id": 208,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Studie belegt: ITDMs können Probleme nicht lösen, aber perfekt eskalieren",
+    "text": "Innerhalb von nur vier Minuten nach einem Serverausfall hatten Digitalisierungsmanager bereits drei Arbeitskreise und ein Kick-off-Meeting gegründet."
+  },
+  {
+    "id": 209,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Nutzwertanalyse entscheidet über Kaffeesorte im IT-Campus",
+    "text": "Nach sechs Stunden Gewichtungsmatrix mit 18 Kriterien kauften die IT-Kaufleute am Ende doch wieder den billigsten Filterkaffee."
+  },
+  {
+    "id": 210,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute suchen im Code nach der Deckungsbeitragsrechnung",
+    "text": "Beim Code-Review bemängelte ein ITDM, dass in der `while`-Schleife weder die Abschreibungsdauer noch die Umsatzsteuer berücksichtigt wurden."
+  },
+  {
+    "id": 211,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Einkauf spart am falschen Ende",
+    "text": "Statt teurer Enterprise-Switches bestellten Systemkaufleute zwanzig gebrauchte Heimrouter vom Flohmarkt – „weil die auch blinken“."
+  },
+  {
+    "id": 212,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager halten „GitHub“ für ein soziales Netzwerk",
+    "text": "Eine ITDM-Gruppe versuchte gestern zwanzig Minuten lang, dort Urlaubsfotos hochzuladen und Entwickler zu liken."
+  },
+  {
+    "id": 213,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer IT-Kaufleute-Reflex: „Das müssen wir mal mitnehmen“",
+    "text": "Wissenschaftler bestätigen, dass dieser Satz in kaufmännischen Meetings übersetzt „Wir vergessen das sofort nach der Pause“ bedeutet."
+  },
+  {
+    "id": 214,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM berechnet SLA-Verfügbarkeit von 105 Prozent",
+    "text": "Durch geschicktes Runden in der Angebotstabelle laufen Server laut Systemkaufleuten jetzt sogar an Tagen, die es gar nicht gibt."
+  },
+  {
+    "id": 215,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Berater empfiehlt „Einfach mal KI draufwerfen“",
+    "text": "Auf die Frage nach einem fehlenden Datenbank-Index schlugen Digitalisierungsmanager vor, das Problem mit einem Chatbot wegzudigitalisieren."
+  },
+  {
+    "id": 216,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Kunden-Lastenheft von IT-Kaufleuten um drei Unmöglichkeiten erweitert",
+    "text": "Bis Freitag sollen FiAEs eine App bauen, die kostenlos ist, offline läuft, Live-Daten aus dem Internet holt und nebenbei Kaffee kocht."
+  },
+  {
+    "id": 217,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute feiern „Paperless Office“ mit 400 ausgedruckten Handouts",
+    "text": "Zur Einführung der neuen digitalen Dokumentenverwaltung verteilten ITDMs zunächst einen dicken Leitz-Ordner an jeden Teilnehmer."
+  },
+  {
+    "id": 218,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Kalkulation vergisst Stromkosten für das Rechenzentrum",
+    "text": "Auf dem Papier war die eigene Serverfarm unschlagbar günstig – bis die erste Rechnung der Stadtwerke eintraf."
+  },
+  {
+    "id": 219,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Glossar übersetzt „Bug“ als „Ungeplantes Zusatz-Feature“",
+    "text": "Statt Fehler beheben zu lassen, verkaufen Digitalisierungsmanager Abstürze ab sofort als kostenpflichtiges Überraschungs-Modul."
+  },
+  {
+    "id": 220,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Systemkaufleute verwechseln „Open Source“ mit „Gratis-Support rund um die Uhr“",
+    "text": "Ein ITSM beschwerte sich empört beim Linux-Kernel-Team, weil auf seine kostenlose Lizenzanfrage niemand innerhalb von zehn Minuten antwortete."
+  },
+  {
+    "id": 221,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "TCO-Analyse beweist: Kugelschreiber sind wirtschaftlicher als Laptops",
+    "text": "Nach Berücksichtigung aller Abschreibungen empfahlen IT-Kaufleute der Entwicklungsabteilung die Rückkehr zum karierten Schreibblock."
+  },
+  {
+    "id": 222,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Meeting erzeugt eigenes Gravitationsfeld",
+    "text": "Ein als „15-Minuten-Abstimmung“ geplanter Termin hat inzwischen drei Tage verschlungen und noch immer keine Entscheidung hervorgebracht."
+  },
+  {
+    "id": 223,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „API“ für eine neue Apfelsaft-Schorle",
+    "text": "Beim Projekt-Kick-off bestellten drei ITSMs direkt eine ganze Kiste davon für die Kaffeeküche."
+  },
+  {
+    "id": 224,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Angebot garantiert „Zukunftssicherheit bis nächste Woche“",
+    "text": "Dank kleingedruckter AGB müssen Kunden für jedes Sicherheitsupdate ab sofort ein neues Wartungspaket abschließen."
+  },
+  {
+    "id": 225,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager entwerfen 80-seitiges Konzept für einen Lichtschalter",
+    "text": "Bevor das Licht im Flur eingeschaltet werden darf, muss erst eine Stakeholder-Analyse durchgeführt werden."
+  },
+  {
+    "id": 226,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute entdecken die „Strg+Z“-Taste als Risikomanagement",
+    "text": "In der aktuellen FMEA-Analyse gilt einfaches Rückgängigmachen jetzt offiziell als vollwertige Disaster-Recovery-Strategie."
+  },
+  {
+    "id": 227,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM bestellt Monitore im Hochformat ohne Drehfuß",
+    "text": "Auf Nachfrage erklärte der Einkauf, dass hochkant stehende Tabellen schließlich deutlich professioneller aussehen."
+  },
+  {
+    "id": 228,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer ITDM-Standard: Jede Zahl braucht ein Tortendiagramm",
+    "text": "Selbst die Information „1 von 1 Servern läuft“ wird ab sofort in einer dreidimensionalen 360-Grad-Grafik visualisiert."
+  },
+  {
+    "id": 229,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute fragen FiAEs, ob man „den Algorithmus auch in Beige bekommt“",
+    "text": "Bei der Abnahme des Backends legte die kaufmännische Abteilung besonderen Wert auf harmonische Pastelltöne im JSON-Quelltext."
+  },
+  {
+    "id": 230,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Lieferantenbewertung vergibt Bestnoten für bunte Werbekugelschreiber",
+    "text": "Zwar lieferte der Hardware-Partner sechs Wochen zu spät, überzeugte aber durch hochwertige Gratis-Notizblöcke."
+  },
+  {
+    "id": 231,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Abteilung verwechselt „Docker“ mit Hafenarbeitern",
+    "text": "Beim Stichwort Container-Orchestrierung fragten Digitalisierungsmanager, ob dafür ein Gabelstaplerschein benötigt wird."
+  },
+  {
+    "id": 232,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute führen „Kostenstelle für gute Laune“ ein",
+    "text": "Sobald Entwickler wegen unrealistischer Deadlines stöhnen, wird der Frust einfach auf ein internes Gemeinkostenkonto umgebucht."
+  },
+  {
+    "id": 233,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Vertrieb verkauft Beta-Version als „Exklusive Pionier-Edition“",
+    "text": "Fehlende Funktionen werden im Hochglanzprospekt als „schlankes, ablenkungsfreies Minimal-Design“ angepriesen."
+  },
+  {
+    "id": 234,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager planen Umzug in die Cloud per Umzugskarton",
+    "text": "Am Freitagabend standen drei ITDMs mit Paketband vor dem Serverschrank, um die virtuellen Maschinen einzupacken."
+  },
+  {
+    "id": 235,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „SQL-Injection“ für eine neue Grippeschutzimpfung",
+    "text": "Die Personalabteilung bot allen Entwicklern direkt einen freiwilligen Termin beim Betriebsarzt an."
+  },
+  {
+    "id": 236,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Vertrag bindet Kunden bis ins nächste Jahrtausend",
+    "text": "Kündigungen sind laut Systemkaufleuten nur bei Vollmond, per Fax und mit notariell beglaubigter Brieftaube möglich."
+  },
+  {
+    "id": 237,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Workshop erfindet das Rad neu – diesmal als Abo-Modell",
+    "text": "Statt einer einfachen Einmalzahlung zahlen Nutzer ab sofort monatlich für jede einzelne Umdrehung."
+  },
+  {
+    "id": 238,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute messen Entwickler-Leistung in getippten Zeichen pro Minute",
+    "text": "Durch das Einfügen von 10.000 Leerzeilen stiegen die FiAEs im kaufmännischen Produktivitäts-Ranking sofort auf Platz 1."
+  },
+  {
+    "id": 239,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Einkauf bestellt „Cloud-Speicher“ auf DVD-Rohlingen",
+    "text": "Zur Sicherheit wollte der Systemkaufmann die gemieteten Gigabyte physisch im Tresor einschließen."
+  },
+  {
+    "id": 240,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager optimieren Kaffeepause mit Kanban-Board",
+    "text": "Jede Tasse wandert jetzt sauber dokumentiert von „Geplant“ über „Brüht“ bis in die Spalte „Ausgetrunken“."
+  },
+  {
+    "id": 241,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute verlangen ROI-Berechnung für jedes `if-else`-Statement",
+    "text": "Verzweigungen im Quellcode sind ab sofort nur noch zulässig, wenn sie sich innerhalb von zwei Quartalen amortisieren."
+  },
+  {
+    "id": 242,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Support-Paket deckt alles ab – außer echte Probleme",
+    "text": "Im Gold-Tarif enthalten sind tägliche Status-E-Mails, freundliches Nicken und die Weiterleitung an einen FiAE."
+  },
+  {
+    "id": 243,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Präsentation besteht zu 90 Prozent aus Stockfotos lachender Menschen",
+    "text": "Niemand im Raum wusste danach, was die Software eigentlich macht – aber alle waren sich einig, dass sie „ganzheitlich“ ist."
+  },
+  {
+    "id": 244,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „Root-Zugriff“ für eine Gärtner-Befugnis",
+    "text": "Mit Hinweis auf den Hausmeisterdienst lehnten ITSMs die Freischaltung für die Entwicklungsabteilung zunächst ab."
+  },
+  {
+    "id": 245,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Make-or-Buy-Entscheidung endet im Totalausfall",
+    "text": "Nachdem IT-Kaufleute weder kaufen noch entwickeln lassen wollten, werden Rechnungen jetzt wieder mit dem Abakus berechnet."
+  },
+  {
+    "id": 246,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Campus-Studie bestätigt klare Arbeitsteilung",
+    "text": "FiAEs erschaffen die digitale Zukunft, FiSis suchen das passende Kabel – und IT-Kaufleute schreiben eine Rechnung über beides."
   }
 ]
