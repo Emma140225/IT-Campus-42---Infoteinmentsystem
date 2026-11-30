@@ -114,9 +114,6 @@ class BundeswarndienstModule(BaseAPIModule):
             description = self._fetch_warning_description(warn_id)  # erst in dieser Schleife abrufen, um unnötige Requests zu sparen
             area_text = ", ".join(data["regionen"])                 # macht aus einer Python-Liste einen lesbaren String
 
-            if data["severity"] in self.CRITICAL_SEVERITIES:
-                has_critical = True
-
             if severity_rank.get(data["severity"], 0) > severity_rank.get(highest_severity, 0):
                 highest_severity = data["severity"]
 
@@ -132,7 +129,6 @@ class BundeswarndienstModule(BaseAPIModule):
             )
 
         return AlertPayload(
-            has_critical=has_critical,
             alerts=alert_items,
             image_url=self._get_severity_icon(highest_severity),
         )

@@ -33,7 +33,6 @@ class AlertItem(BaseModel):
 
 class AlertPayload(BaseModel):  # prüft beim Bauen des Payloads, ob mindestens eine Warnung Severe oder Extreme ist
     layout: Literal["alert"] = "alert"
-    has_critical: bool = False  # True bei Severe/Extreme -> triggert Warn-Overlay
     alerts: List[AlertItem] = Field(default_factory=list)
     image_url: str | None = None
     updated_at: str = Field(default_factory=lambda: datetime.now().isoformat())
