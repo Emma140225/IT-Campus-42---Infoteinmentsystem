@@ -3,7 +3,7 @@ rss_module.py
 @K.Tschuertz
 
 aufgabe:
-sucht automatisch nach bild links
+news-einträge ohne bilder laden
 """
 
 from html import unescape
@@ -19,7 +19,6 @@ from core.models import ListItem, ListPayload
 logger = logging.getLogger(__name__)
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
-MEDIA_NS = "http://search.yahoo.com/mrss/"
 
 
 def _strip_html_tags(raw_html: str) -> str:
@@ -57,46 +56,6 @@ class RssModule(BaseAPIModule):
             charset = response.headers.get_content_charset() or "utf-8"
             return response.read().decode(charset, errors="replace")
 
-    @staticmethod
-    def _extract_image_url(element: ET.Element) -> str | None:
-        """Sucht in einem Atom-Entry oder RSS-Item nach einer Bild-URL (<enclosure> / <media:content>)."""
-        # 1. RSS <enclosure url="..." type="image/...">
-        enclosure = element.find("enclosure")
-        if enclosure is not None:
-            url = enclosure.attrib.get("url", "").strip()
-            media_type = enclosure.attrib.get("type", "").strip().lower()
-            if url and (not media_type or media_type.startswith("image/")):
-                return url
-
-        # 2. Media-RSS <media:content url="..."> oder <media:thumbnail url="...">
-        for tag in (f"{{{MEDIA_NS}}}content", f"{{{MEDIA_NS}}}thumbnail"):
-            media_elem = element.find(tag)
-            if media_elem is not None:
-                url = media_elem.attrib.get("url", "").strip()
-                media_type = media_elem.attrib.get("type", "").strip().lower()
-                if url and (not media_type or media_type.startswith("image/")):
-                    return url
-
-        # 3. Atom <link rel="enclosure" type="image/..." href="...">
-        for link in element.findall(f"{{{ATOM_NS}}}link"):
-            if link.attrib.get("rel") == "enclosure":
-                url = link.attrib.get("href", "").strip()
-                media_type = link.attrib.get("type", "").strip().lower()
-                if url and (not media_type or media_type.startswith("image/")):
-                    return url
-
-        return None
-
-    def _download_item_image(self, img_url: str | None, index: int) -> str | None:
-        """Lädt ein Vorschaubild herunter und speichert es unter festem Namen item_{index}.jpg."""
-        if not img_url:
-            return None
-        try:
-            return self.download_and_save_media(img_url, f"item_{index}.jpg")
-        except Exception as exc:
-            logger.debug("Vorschaubild '%s' für '%s' konnte nicht geladen werden: %s", img_url, self.module_name, exc)
-            return None
-
     def _parse_items(self, xml_content: str) -> list[ListItem]:
         """Parst sowohl Atom-Feeds (<entry>) als auch RSS-Feeds (<item>) in ListItem-Objekte."""
         root = ET.fromstring(xml_content)
@@ -111,14 +70,12 @@ class RssModule(BaseAPIModule):
                 if not summary:
                     summary = _strip_html_tags(entry.findtext(f"{{{ATOM_NS}}}content", default=""))
                 if title:
-                    img_url = self._extract_image_url(entry)
-                    saved_image = self._download_item_image(img_url, len(items))
                     items.append(
                         ListItem(
                             primary=title,
                             secondary=summary,
                             badge=self.badge_label,
-                            image_url=saved_image,
+                            image_url=None,
                         )
                     )
             return items
@@ -129,14 +86,12 @@ class RssModule(BaseAPIModule):
             title = _strip_html_tags(item.findtext("title", default=""))
             description = _strip_html_tags(item.findtext("description", default=""))
             if title:
-                img_url = self._extract_image_url(item)
-                saved_image = self._download_item_image(img_url, len(items))
                 items.append(
                     ListItem(
                         primary=title,
                         secondary=description,
                         badge=self.badge_label,
-                        image_url=saved_image,
+                        image_url=None,
                     )
                 )
 
@@ -181,7 +136,7 @@ class PostillonRssModule(RssModule):
         module_name: str = "postillon",
         display_title: str = "Der Postillon",
         interval_sec: int = 600,
-        feed_url: str = "https://feeds.feedburner.com/blogspot/rkEH",
+        feed_url: str = "https://www.der-postillon.com/feeds/posts/default?alt=rss",
         badge_label: str = "Postillon",
         max_items: int = 10,
     ):
