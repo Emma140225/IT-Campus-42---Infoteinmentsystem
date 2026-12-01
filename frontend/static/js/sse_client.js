@@ -115,3 +115,9 @@ class TerminalSSEClient {
 }
 
 window.TerminalSSEClient = TerminalSSEClient;
+
+window.addEventListener('pagehide', () => {
+       if (window.sseClient && window.sseClient.eventSource) {
+           window.sseClient.eventSource.close();
+       }
+   });
