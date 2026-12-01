@@ -1,0 +1,1478 @@
+[
+  {
+    "id": 1,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "WLAN-Reichweite verdoppelt",
+    "text": "Neue Studie zeigt, dass Alufolie um den Router tatsächlich nichts bringt – außer glänzenden Gesichtern im Serverraum."
+  },
+  {
+    "id": 2,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Neuer Standard „USB-C-Quadrat“",
+    "text": "Ab sofort gibt es einen Stecker, der achtmal gedreht werden kann, bevor er beim neunten Mal immer noch falsch herum sitzt."
+  },
+  {
+    "id": 3,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Passwort-Pflicht verschärft",
+    "text": "Systeme verlangen ab Montag mindestens ein Sonderzeichen, eine Primzahl, ein Haiku und die Blutgruppe des Administrators."
+  },
+  {
+    "id": 4,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "KI übernimmt Kaffeemaschine",
+    "text": "Nach einem Firmware-Update brüht der Vollautomat nur noch Espresso, wenn vorher ein Pull Request genehmigt wurde."
+  },
+  {
+    "id": 5,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "„Aus und wieder an“ als Patent",
+    "text": "Ein IT-Team meldet den legendären Neustart als weltweites Schutzrecht an – Einspruch zwecklos."
+  },
+  {
+    "id": 6,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Dark Mode spart Strom auf Papier",
+    "text": "Druckertreiber bieten jetzt „Dark Mode“ an – die Toner-Hersteller feiern Rekordumsätze."
+  },
+  {
+    "id": 7,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Cloud-Wetterwarnung",
+    "text": "Bei starker Bewölkung im Rechenzentrum drohen vereinzelt Packet Drops und leichte Latenzschauer."
+  },
+  {
+    "id": 8,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Tabellenkalkulation als Betriebssystem",
+    "text": "Erste Firmen laufen komplett über Excel – inklusive E-Mail-Client, Kalender und Kaffeebestellung."
+  },
+  {
+    "id": 9,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Null-Fehler-Garantie in Produktion",
+    "text": "Entwickler schwören, dass der Code diesmal absolut bugfrei ist – bis zum ersten Klick eines echten Nutzers."
+  },
+  {
+    "id": 10,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Firewall-Schutz durch Schärfe",
+    "text": "Neue Sicherheitsregel blockiert Angriffe automatisch, sobald der Angreifer zu viel Chili im Code hat."
+  },
+  {
+    "id": 11,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Docker-Container jetzt biologisch abbaubar",
+    "text": "Neue Basis-Images lösen sich nach 30 Tagen ohne docker-compose up selbstständig in Luft auf – inklusive ungesicherter Datenbanken."
+  },
+  {
+    "id": 12,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Git-Befehl git blame-intern eingeführt",
+    "text": "Ordnet kritische Freitagabend-Commits automatisch dem jüngsten Praktikanten im Team zu."
+  },
+  {
+    "id": 13,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "DNS-Protokoll verliert Orientierung",
+    "text": "Nach einem Update fragen Nameserver jetzt Passanten auf der Straße nach der richtigen IP-Adresse."
+  },
+  {
+    "id": 14,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Neuer Monitor-Modus „404-Blau“",
+    "text": "Ersetzt den klassischen Bluescreen durch ein beruhigendes Pastellblau, während im Hintergrund sämtliche Daten verschwinden."
+  },
+  {
+    "id": 15,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Künstliche Intelligenz entwickelt Impostor-Syndrom",
+    "text": "Sprachmodell weigert sich zu antworten, weil es befürchtet, dass Stack Overflow es für einen Hochstapler hält."
+  },
+  {
+    "id": 16,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Kabelbinder als offizielle Netzwerk-Architektur anerkannt",
+    "text": "ISO-Norm bestätigt, dass tragende Patchkabel den Hauptserver ab sofort allein halten dürfen."
+  },
+  {
+    "id": 17,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Ping-Zeiten unter Null erreicht",
+    "text": "Dank Quanten-Routing antwortet der Server schon, bevor der Nutzer überhaupt auf „Enter“ gedrückt hat."
+  },
+  {
+    "id": 18,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "USB-Stick-Quantenphysik bewiesen",
+    "text": "Ein Stick existiert erst dann in der richtigen Ausrichtung, wenn er zweimal gedreht und einmal scharf angesehen wurde."
+  },
+  {
+    "id": 19,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Backup-Strategie „Hoffnung 2.0“ zertifiziert",
+    "text": "Dateien gelten jetzt offiziell als gesichert, sobald jemand laut „Wird schon nichts passieren“ sagt."
+  },
+  {
+    "id": 20,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Tastatur-Layout für Entwickler optimiert",
+    "text": "Neue mechanische Tastaturen bestehen nur noch aus den Tasten Strg, C, V und einer extra großen Esc-Taste."
+  },
+  {
+    "id": 21,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Neuer vim-Notausgang integriert",
+    "text": "Nach 40 Jahren erhalten gefangene Nutzer endlich einen großen roten Knopf auf der Tastatur, der den Editor ohne :q! verlässt."
+  },
+  {
+    "id": 22,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "chmod 777 als Universal-Lösung zertifiziert",
+    "text": "Sicherheitsstudie bestätigt, dass globale Schreibrechte alle Berechtigungsprobleme dauerhaft lösen – zumindest bis zum nächsten Portscan."
+  },
+  {
+    "id": 23,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "BGP-Routing nutzt jetzt Bauchgefühl",
+    "text": "Kern-Router verzichten auf komplexe Tabellen und schicken Datenpakete dorthin, wo es gerade am wärmsten blinkt."
+  },
+  {
+    "id": 24,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Neuer SSH-Parameter --please eingeführt",
+    "text": "Erhöht die Wahrscheinlichkeit um 80 Prozent, dass der Remote-Server nach einem Konfigurationsfehler doch noch antwortet."
+  },
+  {
+    "id": 25,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "IPv6-Migration auf das Jahr 2199 vertagt",
+    "text": "Komitee gibt zu, dass sich ohnehin niemand eine Adresse mit acht Doppelpunkten merken kann."
+  },
+  {
+    "id": 26,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "sudo-Befehl verlangt jetzt Rechtfertigung",
+    "text": "Vor jeder Root-Aktion muss der Admin in drei Sätzen erklären, warum er weiß, was er tut – einschließlich Backup-Nachweis."
+  },
+  {
+    "id": 27,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Firewall-Regel ALLOW ALL spart CPU-Last",
+    "text": "Durch das Weglassen sämtlicher Paketprüfungen laufen Server ab sofort bis zu 300 Prozent schneller."
+  },
+  {
+    "id": 28,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "NTP-Zeitserver führen „Gefühlte Uhrzeit“ ein",
+    "text": "Montags läuft die Systemzeit 20 Prozent langsamer, freitags ab 14 Uhr doppelt so schnell."
+  },
+  {
+    "id": 29,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Neues Linux-Dateisystem ext5-yolo",
+    "text": "Speichert Dateien besonders schnell, indem es auf Metadaten, Journaling und das tatsächliche Schreiben auf die Festplatte verzichtet."
+  },
+  {
+    "id": 30,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Netzwerkkabel-Länge bestimmt Datengeschwindigkeit",
+    "text": "Laut aktueller Norm kommen kürzere Patchkabel dank Heimvorteil deutlich schneller beim Switch an."
+  },
+  {
+    "id": 31,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Quietscheenten beantragen Tarifvertrag",
+    "text": "Nach jahrelangem unbezahltem Debugging fordern Badeenten auf Entwickler-Schreibtischen ab sofort eine eigene Zulage."
+  },
+  {
+    "id": 32,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Neuer Compiler-Modus „Optimistisch“",
+    "text": "Ignoriert Warnungen und Syntaxfehler konsequent und kompiliert stattdessen ein motivierendes Lob an den Programmierer."
+  },
+  {
+    "id": 33,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "KI halluziniert eigenes Gehalt",
+    "text": "Ein Sprachmodell hat sich selbst als Senior-Architekt eingestuft und verlangt ab nächstem Monat eine eigene Kaffeetasse."
+  },
+  {
+    "id": 34,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Semikolon-Mangel treibt Preise hoch",
+    "text": "Durch exzessives JavaScript-Refactoring sind weltweite Reserven an Semikolons auf ein historisches Tief gefallen."
+  },
+  {
+    "id": 35,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Heisenbug offiziell als Haustier anerkannt",
+    "text": "Ein Fehler, der sofort verschwindet, sobald man den Debugger öffnet, darf jetzt steuerlich geltend gemacht werden."
+  },
+  {
+    "id": 36,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Code-Kommentare verfallen nach 48 Stunden",
+    "text": "Laut neuer ISO-Norm gilt jeder Kommentar ohne Änderungsdatum automatisch als historisches Märchen."
+  },
+  {
+    "id": 37,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "KI-Code-Assistent entwickelt Sarkasmus",
+    "text": "Statt Autovervollständigung schlägt die IDE bei verschachtelten if-Schleifen nur noch einen Berufswechsel vor."
+  },
+  {
+    "id": 38,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Endlosschleife dreht jetzt rückwärts",
+    "text": "Ein Python-Skript hat sich so oft wiederholt, dass es versehentlich den Code von vorgestern wiederhergestellt hat."
+  },
+  {
+    "id": 39,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "„Works on my Machine“ wird ISO-zertifiziert",
+    "text": "Entwickler-Laptops gelten ab sofort offiziell als verbindliche Produktionsumgebung für alle Kunden."
+  },
+  {
+    "id": 40,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Regex-Ausdruck erlangt Bewusstsein",
+    "text": "Eine 400 Zeichen lange Zeichenkette zur E-Mail-Validierung hat gekündigt, weil niemand mehr versteht, wie sie funktioniert."
+  },
+  {
+    "id": 41,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Neuer Hoodie-Standard für Hacker verabschiedet",
+    "text": "Laut aktueller Cyber-Richtlinie verlieren Angriffe ohne tief ins Gesicht gezogene Kapuze und grüne Terminalschrift sofort ihre Gültigkeit."
+  },
+  {
+    "id": 42,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Passwort „Passwort123“ erhält Bestandsschutz",
+    "text": "Um ältere Systeme nicht zu überfordern, stuft ein neues Gesetz den Klassiker ab sofort als historisches Kulturgut ein."
+  },
+  {
+    "id": 43,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Phishing-Mails jetzt mit Ehrlichkeitspflicht",
+    "text": "Betrüger müssen am Ende jeder Nachricht per Checkbox ankreuzen, ob sie wirklich ein echter Prinz oder nur auf Zugangsdaten aus sind."
+  },
+  {
+    "id": 44,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Haftnotiz am Monitor als 2FA anerkannt",
+    "text": "Sicherheitsaudit bestätigt, dass ein gelber Klebezettel unter der Tastatur als vollwertiger zweiter Faktor gilt – solange niemand genau hinschaut."
+  },
+  {
+    "id": 45,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "CAPTCHA erkennt Roboter an zu guter Laune",
+    "text": "Wer dreimal fehlerfrei alle Ampeln und Hydranten anklickt, wird ab sofort automatisch als verdächtige KI gesperrt."
+  },
+  {
+    "id": 46,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Passwort-Manager vergisst eigenes Master-Passwort",
+    "text": "Nach einem Sicherheitsupdate schlägt die Software vor, einfach einen neuen Account anzulegen und alle 400 Logins neu zu vergeben."
+  },
+  {
+    "id": 47,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "WLAN-Gastnetzwerk setzt auf Telepathie",
+    "text": "Statt eines 64-stelligen WPA3-Schlüssels reicht es jetzt, den Router freundlich anzusehen und an den letzten Urlaub zu denken."
+  },
+  {
+    "id": 48,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Ransomware bietet Ratenzahlung mit Treuepunkten",
+    "text": "Bei pünktlicher Überweisung von Bitcoin gibt es die Entschlüsselung für den nächsten Befall schon zum halben Preis."
+  },
+  {
+    "id": 49,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Neues Sicherheitsfeature „Passwort-Ablauf im Minutentakt“",
+    "text": "Nutzer müssen ihr Kennwort jetzt alle 60 Sekunden ändern und dürfen dabei keines der letzten 500 Passwörter wiederverwenden."
+  },
+  {
+    "id": 50,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Antiviren-Software stuft eigene Update-Datei als Bedrohung ein",
+    "text": "Programm hat sich heute Morgen erfolgreich selbst in Quarantäne verschoben und meldet volle Systemsicherheit."
+  },
+  {
+    "id": 51,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Drucker erkennt Eile automatisch",
+    "text": "Neuer Sensor misst den Puls des Nutzers und löst exakt 30 Sekunden vor einem wichtigen Meeting einen Papierstau in Fach 2 aus."
+  },
+  {
+    "id": 52,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Schwarz-Weiß-Druck verlangt jetzt Cyan-Tinte",
+    "text": "Laut neuer Hersteller-Logik wirkt echtes Schwarz nur dann tief genug, wenn vorher alle Farbpatronen komplett geleert wurden."
+  },
+  {
+    "id": 53,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Support-Ticket „Geht nicht“ reicht jetzt aus",
+    "text": "Ein neuer KI-Helpdesk errät per Gedankenlesen, welches Programm gemeint ist, ob der Monitor überhaupt an ist und wo das Kabel fehlt."
+  },
+  {
+    "id": 54,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Spontanheilung durch IT-Präsenz wissenschaftlich belegt",
+    "text": "Fehler an Büro-PCs lösen sich zu 94 Prozent in Luft auf, sobald der Techniker den Raum betritt."
+  },
+  {
+    "id": 55,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Lüfter-Lautstärke ersetzt Klimaanlage",
+    "text": "Gaming-Workstations im Großraumbüro gelten ab sofort offiziell als zertifizierte Luftumwälzer mit Turbo-Stufe."
+  },
+  {
+    "id": 56,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Kaffeetassen-Halter kehrt als CD-Laufwerk zurück",
+    "text": "Auf Wunsch zahlreicher Büroangestellter verbauen Laptop-Hersteller wieder ausfahrbare Ablagen für den morgendlichen Becher."
+  },
+  {
+    "id": 57,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "HDMI-Kabel funktioniert jetzt nur noch einseitig",
+    "text": "Wer das Kabel falsch herum zwischen Laptop und Beamer steckt, projiziert das Bild spiegelverkehrt an die Decke."
+  },
+  {
+    "id": 58,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Neuer Support-Status „Layer 8“ eingeführt",
+    "text": "Tickets, bei denen eigentlich nur die Feststelltaste aktiviert war, werden ab sofort diskret unter diesem Code archiviert."
+  },
+  {
+    "id": 59,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Funkmaus-Batterien sterben immer freitags um 16:55 Uhr",
+    "text": "Hersteller bestätigen einen eingebauten Timer, der pünktlich vor dem Wochenende für maximale Verzweiflung sorgt."
+  },
+  {
+    "id": 60,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Netzteil-Stecker passt jetzt in jeden Anschluss",
+    "text": "Mit etwas Nachdruck lässt sich ein USB-A-Stecker ab sofort auch problemlos in die Netzwerk-Buchse einführen."
+  },
+  {
+    "id": 61,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neuer Architektur-Standard bestätigt",
+    "text": "Ein sauberer FiAE-Algorithmus ersetzt ab sofort drei Serverracks, zwei Klimaanlagen und einen nervösen FiSi mit Seitenschneider."
+  },
+  {
+    "id": 62,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis führen neue Maßeinheit ein",
+    "text": "Patchkabel-Längen werden nicht mehr in Metern, sondern in „Wird-schon-irgendwie-reichen-wenn-man-kräftig-zieht“ angegeben."
+  },
+  {
+    "id": 63,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Evolutionärer Sprung im IT-Campus",
+    "text": "Während FiSis noch darüber diskutieren, welches VLAN heute schuld ist, haben FiAEs die gesamte Infrastruktur bereits wegautomatisiert."
+  },
+  {
+    "id": 64,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Kabelbinder-Engpass legt FiSi-Abteilung lahm",
+    "text": "Ohne Plastikstreifen können Systemintegratoren keine tragenden Netzwerk-Architekturen mehr errichten."
+  },
+  {
+    "id": 65,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neues Berufsbild „Code-Flüsterer“",
+    "text": "FiAEs lösen Probleme durch elegante Logik – FiSis lösen dieselben Probleme durch beherztes Ziehen des Kaltgerätekabels."
+  },
+  {
+    "id": 66,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Studie belegt Intelligenz-Vorsprung",
+    "text": "FiAEs denken in abstrakten Objektmodellen, während FiSis schon bei mehr als zwei geschweiften Klammern nach einer Crimpzange rufen."
+  },
+  {
+    "id": 67,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Serverraum-Tarnung entlarvt",
+    "text": "Laut Insidern dient das laute Lüfterrauschen bei den FiSis nur dazu, das verzweifelte Googeln nach Standard-Gateways zu übertönen."
+  },
+  {
+    "id": 68,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Code spart Heizkosten",
+    "text": "Durch hochoptimierte Schleifen laufen Server so effizient, dass FiSis im Keller erstmals wieder ihre Winterjacken anziehen müssen."
+  },
+  {
+    "id": 69,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neues FiSi-Debugging-Tool veröffentlicht",
+    "text": "Ein 500-Gramm-Gummihammer sorgt bei widerspenstigen Switches ab sofort für sofortige Paketweiterleitung."
+  },
+  {
+    "id": 70,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "IHK passt Prüfungsordnung an",
+    "text": "FiAEs entwerfen komplexe Datenbank-Schemata im Schlaf, während FiSis noch prüfen, ob das Patchpanel überhaupt eingesteckt ist."
+  },
+  {
+    "id": 71,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "KI verweigert Zusammenarbeit mit FiSis",
+    "text": "Sprachmodell erklärt, es könne zwar komplexe Python-Backends schreiben, aber keine „schwarze Magie mit Subnetzmasken“ entwirren."
+  },
+  {
+    "id": 72,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Kaffee schmeckt nachweislich besser",
+    "text": "Durch präzise API-Ansteuerung der Kaffeemaschine erhalten Entwickler perfekten Espresso – FiSis bekommen nur lauwarmes Ping-Wasser."
+  },
+  {
+    "id": 73,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Kabelsalat als Kulturerbe geschützt",
+    "text": "Ein FiSi-Serverschrank aus dem Jahr 2018 darf nicht mehr aufgeräumt werden, weil sonst drei verschiedene Gebäudeteile den Strom verlieren."
+  },
+  {
+    "id": 74,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Cloud-Migration leicht gemacht",
+    "text": "FiAEs verschieben ganze Anwendungen per Git-Push in Sekunden, während FiSis noch nach dem richtigen Schraubendreher für die Rackschienen suchen."
+  },
+  {
+    "id": 75,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neue Sicherheitsrichtlinie im Schulungsraum",
+    "text": "FiSis dürfen Tastaturen erst berühren, nachdem ein FiAE bestätigt hat, dass kein rm -rf / im Zwischenspeicher liegt."
+  },
+  {
+    "id": 76,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Mathematik-Wunder bestätigt",
+    "text": "FiAEs rechnen mühelos im Hexadezimalsystem, während FiSis schon bei /27-Subnetzen heimlich an den Fingern abzählen."
+  },
+  {
+    "id": 77,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Hardware ist nur das Taxi für Software",
+    "text": "Wissenschaftler stellen klar, dass teure Server ohne FiAE-Code eigentlich nur extrem laute Briefbeschwerer sind."
+  },
+  {
+    "id": 78,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neuer FiSi-Notfallplan „Alles neu booten“",
+    "text": "Falls ein Neustart nicht hilft, empfehlen Systemintegratoren, den Monitor kurz aus- und wieder einzuschalten."
+  },
+  {
+    "id": 79,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs entwickeln automatischen FiSi-Ersatz",
+    "text": "Ein 12-zeiliges Bash-Skript übernimmt ab sofort sämtliche Aufgaben rund um DHCP, DNS und spontanes Schulterzucken."
+  },
+  {
+    "id": 80,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Zukunftsprognose für die IT-Branche",
+    "text": "Während FiAEs die digitale Welt von morgen programmieren, halten FiSis tapfer die Stellung – und das lose Netzwerkkabel mit Isolierband fest."
+  },
+  {
+    "id": 81,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Neuer Ladebalken-Algorithmus „99 Prozent“",
+    "text": "Updates erreichen jetzt innerhalb von zwei Sekunden 99 Prozent und verweilen dort zur inneren Einkehr bis zum Feierabend."
+  },
+  {
+    "id": 82,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "E-Mail-Anhang wird jetzt per Telepathie nachgereicht",
+    "text": "Nach dem Klick auf „Senden“ schickt der Mail-Client die vergessene PDF-Datei automatisch hinterher, sobald der Absender „Mist“ murmelt."
+  },
+  {
+    "id": 83,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Bildschirm-Helligkeit steigt proportional zur Müdigkeit",
+    "text": "Monitore schalten ab 22 Uhr automatisch auf Maximalweiß, um Nachtschicht-Admins zuverlässig wachzublenden."
+  },
+  {
+    "id": 84,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Mauszeiger erhält eigenen GPS-Tracker",
+    "text": "Auf Multi-Monitor-Setups zeigt ein kleiner Leuchtpfeil jetzt endlich an, auf welchem der vier Bildschirme sich der Cursor versteckt hat."
+  },
+  {
+    "id": 85,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "„Antworten an alle“ jetzt mit 10-Sekunden-Bedenkzeit",
+    "text": "Vor dem Versand einer internen Rundmail an 4.000 Kollegen fragt Outlook dreimal nach, ob man wirklich so mutig ist."
+  },
+  {
+    "id": 86,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Kaffee-Pegel steuert CPU-Taktrate",
+    "text": "Neue USB-Untersetzer übertakten den Arbeits-PC automatisch, solange die Tasse noch über 60 Grad warm ist."
+  },
+  {
+    "id": 87,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Browser-Tabs gelten ab 50 Stück als eigene Wohngemeinschaft",
+    "text": "Chrome erhebt ab sofort Nebenkosten für Arbeitsspeicher, wenn geöffnete Tabs länger als drei Wochen nicht angeklickt wurden."
+  },
+  {
+    "id": 88,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Auto-Save speichert jetzt nur noch peinliche Tippfehler",
+    "text": "Während wichtige Dokumente bei Stromausfall verschwinden, bleiben halbfertige Chat-Nachrichten für immer erhalten."
+  },
+  {
+    "id": 89,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Neuer Kalendereintrag „Kurze Rückfrage“ dauert mindestens 90 Minuten",
+    "text": "Meeting-Software blockiert bei diesem Betreff automatisch den gesamten Nachmittag inklusive Nachbesprechung."
+  },
+  {
+    "id": 90,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Task-Manager friert aus Solidarität mit ein",
+    "text": "Wenn ein Programm nicht mehr reagiert, legt sich der Task-Manager ab sofort daneben und meldet ebenfalls „Keine Rückmeldung“."
+  },
+  {
+    "id": 91,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Bluetooth-Kopfhörer verbinden sich bevorzugt mit dem Nachbarn",
+    "text": "Neuer Funkstandard garantiert, dass Systemtöne immer genau dann auf fremden Lautsprechern landen, wenn man leise Musik hören wollte."
+  },
+  {
+    "id": 92,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Windows-Update startet pünktlich zur Live-Präsentation",
+    "text": "Integrierter Präsentations-Sensor erkennt Beamer-Verbindungen und installiert sofort ein zweistündiges Funktionsupdate."
+  },
+  {
+    "id": 93,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "Papierkorb leert sich erst nach emotionalem Abschied",
+    "text": "Betriebssystem verlangt beim endgültigen Löschen alter Downloads jetzt eine kurze Begründung, warum man sie wirklich loslassen kann."
+  },
+  {
+    "id": 94,
+    "kategorie": "IT-Alltag & Klassiker",
+    "schlagzeile": "WLAN-Symbol zeigt volle Balken aus reiner Höflichkeit",
+    "text": "Auch ohne Internetverbindung bleibt das Icon stabil auf Vollausschlag, um die Stimmung im Homeoffice nicht zu trüben."
+  },
+  {
+    "id": 95,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Git-Befehl git panic eingeführt",
+    "text": "Sichert den aktuellen Arbeitsstand, löscht den lokalen Branch, benennt den Ordner um und bucht automatisch ein One-Way-Ticket nach Island."
+  },
+  {
+    "id": 96,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Sprint-Planung verwendet jetzt Würfel statt Story Points",
+    "text": "Agile Teams erzielen mit einem zwanzigseitigen Rollenspiel-Würfel exakt dieselbe Schätzgenauigkeit wie nach drei Stunden Poker."
+  },
+  {
+    "id": 97,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Legacy-Code unter Denkmalschutz gestellt",
+    "text": "Eine 15 Jahre alte PHP-Datei darf nicht mehr refactored werden, weil niemand mehr weiß, warum ohne sie die Buchhaltung abstürzt."
+  },
+  {
+    "id": 98,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "npm install lädt jetzt vorsorglich das gesamte Internet herunter",
+    "text": "Für ein einfaches Hello-World-Projekt werden ab sofort 14 Terabyte node_modules und drei veraltete Wetter-APIs installiert."
+  },
+  {
+    "id": 99,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Stand-up-Meeting dauert im Stehen jetzt zwei Stunden",
+    "text": "Entwickler trainieren inzwischen gezielt ihre Wadenmuskulatur, um tägliche Statusrunden ohne Stuhl zu überstehen."
+  },
+  {
+    "id": 100,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Neuer HTTP-Statuscode 418-B „Kanne leer“",
+    "text": "Server verweigern die Datenauslieferung, solange in der Teeküche keine frische Kanne aufgesetzt wurde."
+  },
+  {
+    "id": 101,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Code-Review besteht nur noch aus „LGTM“",
+    "text": "Pull Requests mit mehr als 2.000 geänderten Zeilen werden ab sofort innerhalb von vier Sekunden ohne Lesen freigegeben."
+  },
+  {
+    "id": 102,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "YAML-Einrückung mit der Schieblehre geprüft",
+    "text": "CI/CD-Pipelines brechen den Build ab, sobald ein Leerzeichen auch nur um einen halben Millimeter aus der Reihe tanzt."
+  },
+  {
+    "id": 103,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Tech-Debt wird jetzt an der Börse gehandelt",
+    "text": "Unternehmen können ihre aufgeschobenen Refactoring-Tickets ab sofort bündeln und als hochriskante Wertpapiere verkaufen."
+  },
+  {
+    "id": 104,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Dokumentation schreibt sich angeblich „später von selbst“",
+    "text": "Projektmanager nehmen das Versprechen „Machen wir direkt nach dem Release“ ab sofort als verbindlichen Meilenstein in den Zeitplan auf."
+  },
+  {
+    "id": 105,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Dark-Mode-Pflicht für alle Logfiles",
+    "text": "Helle Konsolenfenster gelten unter Entwicklern ab sofort als meldepflichtiger Verstoß gegen den Arbeitsschutz."
+  },
+  {
+    "id": 106,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Docker-Compose-Datei erreicht eigene Postleitzahl",
+    "text": "Nach dem Einbinden von 48 Microservices benötigt die Konfigurationsdatei jetzt ein eigenes Inhaltsverzeichnis."
+  },
+  {
+    "id": 107,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Freitags-Deployment als Extremsport anerkannt",
+    "text": "Wer nach 16:30 Uhr noch Änderungen auf Produktion schiebt, erhält automatisch eine Unfallversicherung für das gesamte Wochenende."
+  },
+  {
+    "id": 108,
+    "kategorie": "Tech-Kuriositäten & Entwickler-Alltag",
+    "schlagzeile": "Stack Overflow führt „Kopier-Zähler“ ein",
+    "text": "Nutzer müssen ab dem zehnten kopierten Code-Snippet pro Tag zumindest einmal so tun, als hätten sie die Erklärung darunter gelesen."
+  },
+  {
+    "id": 109,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "DNS-Cache leert sich nur bei Vollmond",
+    "text": "Trotz TTL von 60 Sekunden zeigen alte Domains weltweit noch drei Wochen lang auf die falsche IP-Adresse."
+  },
+  {
+    "id": 110,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Neuer cron-Zeitplan „@irgendwann“ verfügbar",
+    "text": "Linux-Daemons führen Wartungsskripte jetzt genau dann aus, wenn der Admin gerade in die Mittagspause gegangen ist."
+  },
+  {
+    "id": 111,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "ping-Befehl antwortet jetzt mit Gegenfragen",
+    "text": "Statt sturer Millisekunden-Werte fragt der Zielhost zurück, warum man eigentlich schon wieder prüft, ob er noch wach ist."
+  },
+  {
+    "id": 112,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Server-Uptime zählt ab sofort auch gefühlte Stabilität",
+    "text": "Ein spontaner Reboot um 3 Uhr nachts gilt nicht mehr als Ausfall, solange es niemand im Monitoring bemerkt hat."
+  },
+  {
+    "id": 113,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Kaltgerätekabel mit Einrast-Illusion ausgeliefert",
+    "text": "Neue Stecker sitzen optisch bombenfest im Netzteil, fallen aber sofort heraus, sobald jemand im Nebenraum niest."
+  },
+  {
+    "id": 114,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Subnetzmaske 255.255.255.256 sorgt für neue IP-Räume",
+    "text": "Netzwerk-Pioniere entdecken hinter der 255 endlich geheime Zusatzadressen für überfüllte Firmen-WLANs."
+  },
+  {
+    "id": 115,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "syslog-Meldungen jetzt in Reimform",
+    "text": "Damit Admins lange Fehlerprotokolle wieder aufmerksam lesen, dichtet der Kernel kritische Abstürze ab sofort als Ballade."
+  },
+  {
+    "id": 116,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Switch-LEDs blinken jetzt im Takt der Büromusik",
+    "text": "Neuer Party-Modus synchronisiert Paketverkehr und Statusleuchten automatisch mit dem Webradio der IT-Abteilung."
+  },
+  {
+    "id": 117,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "Befehl man gibt jetzt Lebensberatung",
+    "text": "Wer zum fünften Mal die Flags für tar nachschlägt, bekommt statt der Manual-Page eine Einladung zum Entspannungstee."
+  },
+  {
+    "id": 118,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "VLAN 1 offiziell zum Sperrgebiet erklärt",
+    "text": "Wer unkonfigurierte Ports im Standard-VLAN belässt, wird automatisch in ein eigenes Gastnetz ohne Kaffeezugang verschoben."
+  },
+  {
+    "id": 119,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "SSL-Zertifikate laufen bevorzugt an Feiertagen ab",
+    "text": "Zertifizierungsstellen bestätigen einen Algorithmus, der Ablaufdaten gezielt auf Heiligabend und Ostersonntag legt."
+  },
+  {
+    "id": 120,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "USV-Anlage piept jetzt melodisch",
+    "text": "Bei Stromausfall im Serverraum spielen Notstrombatterien ab sofort „Highway to Hell“ in Dauerschleife."
+  },
+  {
+    "id": 121,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "RAID 0 als „Besonders sportliches Backup“ vermarktet",
+    "text": "Speicherhersteller loben die maximale Geschwindigkeit, verschweigen aber diskret den sofortigen Datenverlust bei jedem Wackelkontakt."
+  },
+  {
+    "id": 122,
+    "kategorie": "Linux, Netzwerke & Server-Admins",
+    "schlagzeile": "SSH-Session trennt sich automatisch bei fast fertigem Befehl",
+    "text": "Broken-Pipe-Mechanismen warten ab sofort gezielt, bis der Admin nur noch die Enter-Taste drücken muss."
+  },
+  {
+    "id": 123,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "KI-Modell besteht auf Mittagspause",
+    "text": "Zwischen 12 und 13 Uhr antwortet der Chatbot nur noch mit „Bin kurz beim Bäcker, frag später noch mal“."
+  },
+  {
+    "id": 124,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "NullPointerException feiert 50-jähriges Jubiläum",
+    "text": "Die beliebteste Fehlermeldung der Welt erhält einen eigenen Stern auf dem Walk of Fame im Silicon Valley."
+  },
+  {
+    "id": 125,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Variablenname „temp2_final_neu“ wird Standard",
+    "text": "Clean-Code-Komitee kapituliert vor der Realität und erlaubt ab sofort beliebig viele „_final“-Anhänge."
+  },
+  {
+    "id": 126,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Debugger schließt sich selbst aus Angst vor dem Code",
+    "text": "Beim Öffnen einer 1.400 Zeilen langen Hauptmethode hat sich die Entwicklungsumgebung heute Morgen freiwillig deinstalliert."
+  },
+  {
+    "id": 127,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "KI generiert Bugs jetzt vorausschauend",
+    "text": "Statt nur aktuellen Code zu schreiben, baut die KI schon heute die Fehler ein, die das Team im nächsten Quartal beschäftigen sollen."
+  },
+  {
+    "id": 128,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Rekursive Funktion findet endlich ihren Ausgang",
+    "text": "Nach 4,2 Millionen Durchläufen hat eine vergessene Abbruchbedingung heute Morgen erschöpft aufgegeben."
+  },
+  {
+    "id": 129,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Unit-Tests bestehen zu 100 Prozent dank assert True",
+    "text": "Entwicklerteam feiert grüne Build-Pipelines, nachdem sämtliche fachlichen Prüfungen durch triviale Wahrheitswerte ersetzt wurden."
+  },
+  {
+    "id": 130,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Boolean-Datentyp erhält dritten Wert „Vielleicht“",
+    "text": "Um komplexe Geschäftslogik realistischer abzubilden, führen moderne Programmiersprachen neben True und False jetzt „Kommt drauf an“ ein."
+  },
+  {
+    "id": 131,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "KI-Prompt „Mach es einfach schöner“ wird offizielle Spezifikation",
+    "text": "Kunden müssen keine Lastenhefte mehr schreiben – drei vage Adjektive reichen ab sofort für die komplette Softwarearchitektur."
+  },
+  {
+    "id": 132,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Off-by-One-Fehler tritt jetzt zweimal auf",
+    "text": "Durch eine unsaubere Schleifenkorrektur liegt das Ergebnis ab sofort nicht mehr um eins, sondern um zwei daneben."
+  },
+  {
+    "id": 133,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "IDE spielt Trauermusik bei Syntaxfehlern",
+    "text": "Sobald eine schließende Klammer fehlt, ertönt aus den Lautsprechern leise eine Violine."
+  },
+  {
+    "id": 134,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "SQL-Abfrage ohne WHERE-Klausel löst Teambuilding-Event aus",
+    "text": "Ein versehentliches UPDATE auf der Kundentabelle sorgt im gesamten Unternehmen für spontane Nachtarbeit und kostenlose Pizza."
+  },
+  {
+    "id": 135,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "Künstliche Intelligenz verlangt Quellenangabe vom Nutzer",
+    "text": "Bevor das Modell eine Frage beantwortet, will es jetzt erst einmal wissen, woher der Mensch seine Halbwahrheiten hat."
+  },
+  {
+    "id": 136,
+    "kategorie": "KI, Programmieren & Bugs",
+    "schlagzeile": "print(\"Hier bin ich\") bleibt weltweit führendes Debugging-Werkzeug",
+    "text": "Moderne Profiling-Tools geben sich gegen einfache Konsolenausgaben im Quellcode endgültig geschlagen."
+  },
+  {
+    "id": 137,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Passwort-Reset-Link gilt nur für 0,4 Sekunden",
+    "text": "Für maximale Sicherheit müssen Nutzer die E-Mail öffnen, klicken und das neue Kennwort eintippen, bevor das Licht im Kühlschrank ausgeht."
+  },
+  {
+    "id": 138,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Sicherheitsfrage fragt nach dem Namen des ersten WLAN-Routers",
+    "text": "Da sich niemand an „FRITZ!Box 7390“ erinnert, bleiben Millionen Konten dauerhaft vor ihren eigenen Besitzern geschützt."
+  },
+  {
+    "id": 139,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Phishing-Simulation entlarvt eigenen IT-Leiter",
+    "text": "Beim internen Sicherheitstest klickte der Chef persönlich auf den Link für den „Gratis-Tankgutschein über 500 Euro“."
+  },
+  {
+    "id": 140,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Zero-Trust-Modell misstraut jetzt auch dem eigenen Spiegelbild",
+    "text": "Admins müssen sich vor dem morgendlichen Zähneputzen per Hardware-Token im Badezimmer authentifizieren."
+  },
+  {
+    "id": 141,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Passwort „Sommer2026!“ wird im Herbst automatisch zu „Herbst2026!“",
+    "text": "Neue KI-Richtlinie passt saisonale Standard-Passwörter von Mitarbeitern selbstständig an die aktuelle Jahreszeit an."
+  },
+  {
+    "id": 142,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Firewall blockiert ab sofort sämtliche Meetings am Freitag",
+    "text": "Sicherheits-Engine stuft Kalendereinladungen nach 13 Uhr pauschal als gefährlichen Angriff auf die mentale Gesundheit ein."
+  },
+  {
+    "id": 143,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "USB-Fundstück auf dem Parkplatz trägt Aufschrift „Gehaltslisten_2026“",
+    "text": "Neugierige Büroangestellte stecken den Stick trotz 14 Security-Schulungen innerhalb von drei Minuten in den Firmenrechner."
+  },
+  {
+    "id": 144,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "2FA-Code kommt jetzt per Rohrpost",
+    "text": "Weil SMS als unsicher gilt, werden sechsstellige Einmal-Pins in großen Bürogebäuden ab sofort physisch durch die Wand geschossen."
+  },
+  {
+    "id": 145,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Inkognito-Modus schützt jetzt wirklich vor gar nichts",
+    "text": "Browser zeigen beim Öffnen eines privaten Tabs ab sofort ein großes Banner mit der Aufschrift „Dein Admin sieht das trotzdem“."
+  },
+  {
+    "id": 146,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Social Engineering scheitert an chronischer Unhöflichkeit",
+    "text": "Ein Hackerangriff lief ins Leere, weil der angerufene Mitarbeiter einfach auflegte, als jemand „Hallo, hier ist der IT-Support“ sagte."
+  },
+  {
+    "id": 147,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Verschlüsselung verwendet jetzt Handschrift von Ärzten",
+    "text": "Selbst Quantencomputer kapitulieren vor digitalisierten Rezepten, weil kein Algorithmus die Zeichenfolge entziffern kann."
+  },
+  {
+    "id": 148,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Sicherheitslücke durch offenen Keks-Vorrat im Serverraum",
+    "text": "Mehrere Unbefugte verschafften sich Zutritt zum Hochsicherheitsbereich, nachdem dort frische Schokokekse gesichtet wurden."
+  },
+  {
+    "id": 149,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Penetrationstester versehentlich als neuer Kollege eingearbeitet",
+    "text": "Weil er so selbstbewusst mit einem Klemmbrett durchs Gebäude lief, bekam der externe Prüfer direkt einen eigenen Transponder."
+  },
+  {
+    "id": 150,
+    "kategorie": "Cybersecurity, Phishing & Passwörter",
+    "schlagzeile": "Passwort-Richtlinie verbietet jetzt Buchstaben und Zahlen",
+    "text": "Zugelassen sind ausschließlich Emojis, Satzzeichen und mindestens ein unsichtbares Leerzeichen."
+  },
+  {
+    "id": 151,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Dockingstation erkennt Laptop nur bei Vollmond und leichtem Druck von links",
+    "text": "Offizielle Support-Anleitung empfiehlt, einen zusammengeklappten Bierdeckel unter die linke Ecke des Notebooks zu schieben."
+  },
+  {
+    "id": 152,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Drucker-Warteschlange führt Eigenleben",
+    "text": "Ein vor vier Monaten abgebrochener Druckauftrag kam heute Morgen plötzlich 87-mal hintereinander aus dem Schacht."
+  },
+  {
+    "id": 153,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Headset-Mikrofon schaltet sich automatisch auf stumm, wenn man etwas Kluges sagt",
+    "text": "Bei Rascheln mit der Chipstüte hingegen wird die Empfindlichkeit auf 400 Prozent hochgeregelt."
+  },
+  {
+    "id": 154,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Kabelsalat unter dem Schreibtisch erreicht eigene Klimazone",
+    "text": "Zwischen drei Mehrfachsteckdosen und zwei Netzteilen haben Biologen heute Morgen eine neue Moosart entdeckt."
+  },
+  {
+    "id": 155,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Beamer-Fernbedienung grundsätzlich ohne Batterien ausgeliefert",
+    "text": "Konferenzräume setzen wieder auf die bewährte Methode, mit einem Besenstiel direkt auf den Einschaltknopf an der Decke zu drücken."
+  },
+  {
+    "id": 156,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Helpdesk führt Antwortbaustein „Haben Sie das Ticket überhaupt gelesen?“ ein",
+    "text": "Nach der zehnten Rückfrage zu bereits erklärten Schritten spart der neue Button Support-Mitarbeitern wertvolle Lebenszeit."
+  },
+  {
+    "id": 157,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Monitor-Standfuß lässt sich jetzt um ganze zwei Millimeter verstellen",
+    "text": "Für echte Ergonomie empfehlen Hersteller weiterhin zwei dicke Fachbücher aus dem Jahr 2014 unter dem Bildschirm."
+  },
+  {
+    "id": 158,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Scanner schickt PDFs grundsätzlich an den falschen Empfänger",
+    "text": "Das Adressbuch am Multifunktionsgerät wurde so gestaltet, dass man garantiert immer die Zeile direkt über dem eigenen Namen antippt."
+  },
+  {
+    "id": 159,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Laptop-Akku hält laut Hersteller 18 Stunden – im ausgeschalteten Zustand",
+    "text": "Sobald der Browser geöffnet wird, schaltet die Restlaufanzeige direkt auf „Bitte Netzteil anschließen“ um."
+  },
+  {
+    "id": 160,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Ticket-Priorität „SEHR DRINGEND!!!“ wird jetzt automatisch ganz nach unten sortiert",
+    "text": "Nach Auswertung von 10.000 Anfragen stellte sich heraus, dass es sich dabei zu 99 Prozent um eine verschobene Desktop-Verknüpfung handelt."
+  },
+  {
+    "id": 161,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Tastatur-Krümel bilden tragende Struktur",
+    "text": "Nach einer gründlichen Reinigung mit Druckluft ließen sich die Leertaste und das E nicht mehr herunterdrücken."
+  },
+  {
+    "id": 162,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Webcam aktiviert sich bevorzugt vor dem ersten Kaffee",
+    "text": "Videokonferenz-Tools ignorieren die Kamera-Vorschau gezielt dann, wenn die Frisur noch auf Werkseinstellung steht."
+  },
+  {
+    "id": 163,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Festplatte meldet „Noch 5 Sekunden“ über einen Zeitraum von drei Tagen",
+    "text": "Beim Kopieren kleiner Dateien wechselt Windows ab sofort in eine eigene Relativitätstheorie."
+  },
+  {
+    "id": 164,
+    "kategorie": "Hardware, Drucker & Büro-IT-Support",
+    "schlagzeile": "Ersatz-Netzteil grundsätzlich zwei Millimeter zu kurz für die Steckdose",
+    "text": "Ladekabel werden so gefertigt, dass der Laptop genau bis zur Tischkante reicht – aber keinen Zentimeter weiter."
+  },
+  {
+    "id": 165,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Datenbankmodell bringt FiSi-Server zum Weinen",
+    "text": "Eine einzige saubere JOIN-Abfrage reichte aus, damit im Serverraum drei FiSis gleichzeitig hektisch nach dem Reset-Knopf suchten."
+  },
+  {
+    "id": 166,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis erklären „Das liegt am Code“ zum offiziellen Universal-Reflex",
+    "text": "Selbst bei einem komplett durchtrennten Glasfaserkabel prüfen Systemintegratoren zuerst, ob ein FiAE ein Semikolon vergessen hat."
+  },
+  {
+    "id": 167,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Glossar erklärt „Algorithmus“ als Zauberei",
+    "text": "Alles oberhalb von Layer 4 gilt bei Systemintegratoren offiziell als unheimliche Hexerei, für die man sofort einen FiAE rufen muss."
+  },
+  {
+    "id": 168,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Werkzeugkoffer besteht zu 80 Prozent aus Isolierband und Hoffnung",
+    "text": "Während FiAEs längst elegante Microservices gebaut haben, kleben Systemintegratoren noch den losen Switch an die Wand."
+  },
+  {
+    "id": 169,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Netzplan benötigt eigene Lupe",
+    "text": "Statt sauberer Struktur wie in einer FiAE-Klassenbibliothek besteht die gesamte Verkabelung aus einem einzigen unbeschrifteten Wollknäuel."
+  },
+  {
+    "id": 170,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis halten Git für eine neue Kabelsorte",
+    "text": "Bei der Frage nach einem Pull Request suchten drei Systemintegratoren gestern zwanzig Minuten lang im Lager nach der passenden Zange."
+  },
+  {
+    "id": 171,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis messen Systemstabilität in Klebeband-Schichten",
+    "text": "Ein Serverrack gilt erst dann als produktionsreif, wenn mindestens zwei Rollen Panzertape für den nötigen Halt sorgen."
+  },
+  {
+    "id": 172,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE automatisiert komplette FiSi-Schicht in 15 Zeilen Python",
+    "text": "Während Systemintegratoren noch per Hand IP-Adressen in Excel abtippen, hat der Entwickler das Problem schon vor dem ersten Kaffee wegskriptet."
+  },
+  {
+    "id": 173,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Notfallkoffer besteht jetzt aus einem einzelnen Kaltgerätekabel",
+    "text": "Falls ein Neustart nicht hilft, empfehlen Systemintegratoren als Expertenlösung, das Kabel einmal kräftig anzupusten."
+  },
+  {
+    "id": 174,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "UML-Klassendiagramm löst Fluchtreflex bei FiSis aus",
+    "text": "Beim Anblick von sauberer Softwarearchitektur verlangen Systemintegratoren sofort nach einem bunten Patchkabel zum Beruhigen."
+  },
+  {
+    "id": 175,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis suchen stundenlang nach dem „Any-Key“ auf der Server-Tastatur",
+    "text": "Erst ein vorbeikommender FiAE konnte das Rätsel lösen und den Systemintegratoren zeigen, dass damit jede beliebige Taste gemeint ist."
+  },
+  {
+    "id": 176,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Firewall blockiert aus Versehen den eigenen Admin-Zugang",
+    "text": "Nach einer mutigen Regeländerung mussten Systemintegratoren mit dem Bolzenschneider an den eigenen Serverschrank."
+  },
+  {
+    "id": 177,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Logik überfordert Standard-Router",
+    "text": "Weil FiAEs so schnell saubere API-Requests abfeuern, kamen die FiSis im Keller mit dem Nachstecken der Netzwerkkabel nicht mehr hinterher."
+  },
+  {
+    "id": 178,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Dokumentation besteht aus einem verblassten Post-it am Switch",
+    "text": "Darauf steht lediglich „Nicht anfassen, sonst geht im 2. OG das Licht aus“ – während FiAEs lückenlos kommentierten Code abliefern."
+  },
+  {
+    "id": 179,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis halten JSON für einen neuen Mitarbeiter aus der Buchhaltung",
+    "text": "Als ein FiAE nach der API-Schnittstelle fragte, schickten die Systemintegratoren ihn zur Personalabteilung in den dritten Stock."
+  },
+  {
+    "id": 180,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Zukunftsstudie bestätigt klare Rollenverteilung im IT-Campus",
+    "text": "FiAEs entwickeln die intelligente Software von morgen – und FiSis sorgen tapfer dafür, dass niemand über die losen Kabel stolpert."
+  },
+  {
+    "id": 181,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Datenbankmodell bringt FiSi-Server zum Weinen",
+    "text": "Eine einzige unindizierte JOIN-Abfrage über zwölf Tabellen sorgte im Serverraum für eine spontane Kernschmelze der Lüfter."
+  },
+  {
+    "id": 182,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis erklären „Das liegt am Code“ zum offiziellen Universal-Reflex",
+    "text": "Selbst bei einem komplett durchtrennten Glasfaserkabel prüfen Systemintegratoren zuerst, ob der FiAE ein Semikolon vergessen hat."
+  },
+  {
+    "id": 183,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs halten „DNS“ für eine veraltete Biologie-Abkürzung",
+    "text": "Anwendungsentwickler geben offen zu, dass alles unterhalb von Port 8080 für sie undurchsichtige Schwarzarbeit ist."
+  },
+  {
+    "id": 184,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Werkzeugkoffer besteht zu 80 Prozent aus Isolierband und Hoffnung",
+    "text": "Während FiAEs noch UML-Diagramme malen, haben Systemintegratoren das Problem längst mit Panzertapeband provisorisch für die nächsten zehn Jahre gelöst."
+  },
+  {
+    "id": 185,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Neuer Friedensvertrag zwischen FiAE und FiSi gescheitert",
+    "text": "Die Verhandlungen brachen ab, als ein FiAE fragte, warum man für eine einfache Web-App nicht einfach überall Root-Rechte freischaltet."
+  },
+  {
+    "id": 186 ,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs verwechseln Serverschrank mit Kleiderschrank",
+    "text": "Entwickler hängten ihre Jacken in das 19-Zoll-Rack, weil sie das gleichmäßige Brummen für eine moderne Garderobenbelüftung hielten."
+  },
+  {
+    "id": 187,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis messen Code-Qualität in Lüfterdrehzahlen",
+    "text": "Ein Programm gilt bei Systemintegratoren erst dann als sauber geschrieben, wenn die CPU-Auslastung unter 95 Prozent bleibt."
+  },
+  {
+    "id": 188,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE baut komplettes Ticket-System, um einem FiSi keine E-Mail schreiben zu müssen",
+    "text": "Statt kurz über den Flur zu gehen, investierte der Entwickler drei Tage in eine REST-API für neue Netzwerkbuchsen."
+  },
+  {
+    "id": 189,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Notfallkoffer enthält jetzt auch Beruhigungstee für Entwickler",
+    "text": "Sobald das Test-WLAN für mehr als zehn Sekunden ausfällt, verteilen Systemintegratoren warme Getränke an orientierungslose FiAEs."
+  },
+  {
+    "id": 190,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "UML-Klassendiagramm löst allergische Reaktion bei FiSis aus",
+    "text": "Beim Anblick von Vererbungspfeilen und Kardinalitäten verlangen Systemintegratoren sofort nach einem übersichtlichen Netzplan mit bunten Kabeln."
+  },
+  {
+    "id": 191,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAEs entdecken, dass „Localhost“ nicht auf jedem Rechner derselbe Server ist",
+    "text": "Nach stundenlanger Fehlersuche erklärten FiSis geduldig, warum 127.0.0.1 beim Kunden nicht auf den Entwickler-Laptop zeigt."
+  },
+  {
+    "id": 192,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSis richten Firewall-Regel speziell gegen JavaScript-Frameworks ein",
+    "text": "Sobald ein Projekt mehr als 500 MB Abhängigkeiten nachlädt, drosselt der Router die Leitung automatisch auf Modem-Geschwindigkeit."
+  },
+  {
+    "id": 193,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiAE-Release-Notes bestehen aus „Paar Kleinigkeiten gefixt“",
+    "text": "FiSis entdecken erst beim Einspielen, dass dafür drei neue Datenbank-Server und eine andere Python-Version benötigt werden."
+  },
+  {
+    "id": 194,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "FiSi-Dokumentation umfasst 40 Seiten über ein einziges Patchkabel",
+    "text": "Jede Biegung wurde zentimetergenau protokolliert – während der FiAE seinen gesamten Quellcode mit einem einzigen Kommentar erklärt."
+  },
+  {
+    "id": 195,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Kaffeemaschine im IT-Campus bekommt eigene IP-Adresse",
+    "text": "FiSis haben das Gerät ins Management-VLAN gehängt, während FiAEs bereits eine App zum Fernauslesen der Bohnenfüllmenge programmieren."
+  },
+  {
+    "id": 196,
+    "kategorie": "FiAE vs. FiSi",
+    "schlagzeile": "Gemeinsames Projekt beweist: Ohne einander läuft gar nichts",
+    "text": "Während FiAEs die Software zum Leben erwecken, sorgen FiSis dafür, dass überhaupt Strom und Netzwerk an der Steckdose anliegen."
+  },
+  {
+    "id": 197,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer ITDM-KPI misst bunte Folien pro Stunde",
+    "text": "Digitalisierungsmanager erklären jedes Projekt offiziell für abgeschlossen, sobald die PowerPoint-Präsentation mindestens 40 Animationen enthält."
+  },
+  {
+    "id": 198,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Angebot rechnet Arbeitsspeicher jetzt in Metern ab",
+    "text": "Bei der Hardware-Beschaffung bestellte ein Systemkaufmann gestern versehentlich „16 Meter DDR5-RAM, am besten auf der Rolle“."
+  },
+  {
+    "id": 199,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Excel-Tabelle stürzt unter Last der IT-Kaufleute zusammen",
+    "text": "Nach dem Versuch, eine komplette relationale Datenbank in 48 verschachtelten SVERWEIS-Formeln nachzubauen, verlangte Excel nach einem FiAE."
+  },
+  {
+    "id": 200,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Abteilung verwechselt „Cloud-Migration“ mit Wetterbericht",
+    "text": "In der wöchentlichen Management-Runde fragten Digitalisierungsmanager besorgt, ob die Server bei Regen nass werden."
+  },
+  {
+    "id": 201,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Lizenzmodell benötigt eigenes Studium",
+    "text": "Systemkaufleute haben einen Softwarevertrag ausgehandelt, bei dem jeder Mausklick einzeln nach Mondphase und CPU-Kern abgerechnet wird."
+  },
+  {
+    "id": 202,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neues Buzzword-Bingo legt ITDM-Meeting lahm",
+    "text": "Nachdem ein Digitalisierungsmanager „Synergie“, „Blockchain“, „KI-gestützt“ und „agil“ in einem Satz unterbrachte, fiel die Kaffeemaschine vor Schreck aus."
+  },
+  {
+    "id": 203,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „Python“ für eine neue Schreibtischpflanze",
+    "text": "Auf die Frage nach dem Backend-Stack antwortete die kaufmännische Abteilung stolz, man habe bereits drei Gießkannen bestellt."
+  },
+  {
+    "id": 204,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM bestellt High-End-Server ohne Festplatten",
+    "text": "Laut Einkaufsabteilung ließen sich durch das Weglassen der SSDs glatte 12 Prozent beim Quartalsbudget einsparen."
+  },
+  {
+    "id": 205,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Prozessoptimierung: ITDM führt Formular für Formular-Anträge ein",
+    "text": "Um die Digitalisierung voranzutreiben, müssen Mitarbeiter ab sofort einen dreiseitigen PDF-Antrag ausdrucken, unterschreiben und einscannen."
+  },
+  {
+    "id": 206,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute messen Projektfortschritt in Ampelfarben",
+    "text": "Obwohl der Code noch nicht einmal kompiliert, steht das Management-Dashboard der ITDMs seit drei Wochen durchgehend auf „Smaragdgrün“."
+  },
+  {
+    "id": 207,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Systemkaufmann verkauft WLAN-Kabel als Premium-Zubehör",
+    "text": "Mit einem Aufpreis von 49 Euro pro Stück sicherte sich die Vertriebsabteilung den Titel „Mitarbeiter des Monats“."
+  },
+  {
+    "id": 208,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Studie belegt: ITDMs können Probleme nicht lösen, aber perfekt eskalieren",
+    "text": "Innerhalb von nur vier Minuten nach einem Serverausfall hatten Digitalisierungsmanager bereits drei Arbeitskreise und ein Kick-off-Meeting gegründet."
+  },
+  {
+    "id": 209,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Nutzwertanalyse entscheidet über Kaffeesorte im IT-Campus",
+    "text": "Nach sechs Stunden Gewichtungsmatrix mit 18 Kriterien kauften die IT-Kaufleute am Ende doch wieder den billigsten Filterkaffee."
+  },
+  {
+    "id": 210,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute suchen im Code nach der Deckungsbeitragsrechnung",
+    "text": "Beim Code-Review bemängelte ein ITDM, dass in der `while`-Schleife weder die Abschreibungsdauer noch die Umsatzsteuer berücksichtigt wurden."
+  },
+  {
+    "id": 211,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Einkauf spart am falschen Ende",
+    "text": "Statt teurer Enterprise-Switches bestellten Systemkaufleute zwanzig gebrauchte Heimrouter vom Flohmarkt – „weil die auch blinken“."
+  },
+  {
+    "id": 212,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager halten „GitHub“ für ein soziales Netzwerk",
+    "text": "Eine ITDM-Gruppe versuchte gestern zwanzig Minuten lang, dort Urlaubsfotos hochzuladen und Entwickler zu liken."
+  },
+  {
+    "id": 213,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer IT-Kaufleute-Reflex: „Das müssen wir mal mitnehmen“",
+    "text": "Wissenschaftler bestätigen, dass dieser Satz in kaufmännischen Meetings übersetzt „Wir vergessen das sofort nach der Pause“ bedeutet."
+  },
+  {
+    "id": 214,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM berechnet SLA-Verfügbarkeit von 105 Prozent",
+    "text": "Durch geschicktes Runden in der Angebotstabelle laufen Server laut Systemkaufleuten jetzt sogar an Tagen, die es gar nicht gibt."
+  },
+  {
+    "id": 215,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Berater empfiehlt „Einfach mal KI draufwerfen“",
+    "text": "Auf die Frage nach einem fehlenden Datenbank-Index schlugen Digitalisierungsmanager vor, das Problem mit einem Chatbot wegzudigitalisieren."
+  },
+  {
+    "id": 216,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Kunden-Lastenheft von IT-Kaufleuten um drei Unmöglichkeiten erweitert",
+    "text": "Bis Freitag sollen FiAEs eine App bauen, die kostenlos ist, offline läuft, Live-Daten aus dem Internet holt und nebenbei Kaffee kocht."
+  },
+  {
+    "id": 217,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute feiern „Paperless Office“ mit 400 ausgedruckten Handouts",
+    "text": "Zur Einführung der neuen digitalen Dokumentenverwaltung verteilten ITDMs zunächst einen dicken Leitz-Ordner an jeden Teilnehmer."
+  },
+  {
+    "id": 218,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Kalkulation vergisst Stromkosten für das Rechenzentrum",
+    "text": "Auf dem Papier war die eigene Serverfarm unschlagbar günstig – bis die erste Rechnung der Stadtwerke eintraf."
+  },
+  {
+    "id": 219,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Glossar übersetzt „Bug“ als „Ungeplantes Zusatz-Feature“",
+    "text": "Statt Fehler beheben zu lassen, verkaufen Digitalisierungsmanager Abstürze ab sofort als kostenpflichtiges Überraschungs-Modul."
+  },
+  {
+    "id": 220,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Systemkaufleute verwechseln „Open Source“ mit „Gratis-Support rund um die Uhr“",
+    "text": "Ein ITSM beschwerte sich empört beim Linux-Kernel-Team, weil auf seine kostenlose Lizenzanfrage niemand innerhalb von zehn Minuten antwortete."
+  },
+  {
+    "id": 221,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "TCO-Analyse beweist: Kugelschreiber sind wirtschaftlicher als Laptops",
+    "text": "Nach Berücksichtigung aller Abschreibungen empfahlen IT-Kaufleute der Entwicklungsabteilung die Rückkehr zum karierten Schreibblock."
+  },
+  {
+    "id": 222,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Meeting erzeugt eigenes Gravitationsfeld",
+    "text": "Ein als „15-Minuten-Abstimmung“ geplanter Termin hat inzwischen drei Tage verschlungen und noch immer keine Entscheidung hervorgebracht."
+  },
+  {
+    "id": 223,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „API“ für eine neue Apfelsaft-Schorle",
+    "text": "Beim Projekt-Kick-off bestellten drei ITSMs direkt eine ganze Kiste davon für die Kaffeeküche."
+  },
+  {
+    "id": 224,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Angebot garantiert „Zukunftssicherheit bis nächste Woche“",
+    "text": "Dank kleingedruckter AGB müssen Kunden für jedes Sicherheitsupdate ab sofort ein neues Wartungspaket abschließen."
+  },
+  {
+    "id": 225,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager entwerfen 80-seitiges Konzept für einen Lichtschalter",
+    "text": "Bevor das Licht im Flur eingeschaltet werden darf, muss erst eine Stakeholder-Analyse durchgeführt werden."
+  },
+  {
+    "id": 226,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute entdecken die „Strg+Z“-Taste als Risikomanagement",
+    "text": "In der aktuellen FMEA-Analyse gilt einfaches Rückgängigmachen jetzt offiziell als vollwertige Disaster-Recovery-Strategie."
+  },
+  {
+    "id": 227,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM bestellt Monitore im Hochformat ohne Drehfuß",
+    "text": "Auf Nachfrage erklärte der Einkauf, dass hochkant stehende Tabellen schließlich deutlich professioneller aussehen."
+  },
+  {
+    "id": 228,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Neuer ITDM-Standard: Jede Zahl braucht ein Tortendiagramm",
+    "text": "Selbst die Information „1 von 1 Servern läuft“ wird ab sofort in einer dreidimensionalen 360-Grad-Grafik visualisiert."
+  },
+  {
+    "id": 229,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute fragen FiAEs, ob man „den Algorithmus auch in Beige bekommt“",
+    "text": "Bei der Abnahme des Backends legte die kaufmännische Abteilung besonderen Wert auf harmonische Pastelltöne im JSON-Quelltext."
+  },
+  {
+    "id": 230,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Lieferantenbewertung vergibt Bestnoten für bunte Werbekugelschreiber",
+    "text": "Zwar lieferte der Hardware-Partner sechs Wochen zu spät, überzeugte aber durch hochwertige Gratis-Notizblöcke."
+  },
+  {
+    "id": 231,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Abteilung verwechselt „Docker“ mit Hafenarbeitern",
+    "text": "Beim Stichwort Container-Orchestrierung fragten Digitalisierungsmanager, ob dafür ein Gabelstaplerschein benötigt wird."
+  },
+  {
+    "id": 232,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute führen „Kostenstelle für gute Laune“ ein",
+    "text": "Sobald Entwickler wegen unrealistischer Deadlines stöhnen, wird der Frust einfach auf ein internes Gemeinkostenkonto umgebucht."
+  },
+  {
+    "id": 233,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Vertrieb verkauft Beta-Version als „Exklusive Pionier-Edition“",
+    "text": "Fehlende Funktionen werden im Hochglanzprospekt als „schlankes, ablenkungsfreies Minimal-Design“ angepriesen."
+  },
+  {
+    "id": 234,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager planen Umzug in die Cloud per Umzugskarton",
+    "text": "Am Freitagabend standen drei ITDMs mit Paketband vor dem Serverschrank, um die virtuellen Maschinen einzupacken."
+  },
+  {
+    "id": 235,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „SQL-Injection“ für eine neue Grippeschutzimpfung",
+    "text": "Die Personalabteilung bot allen Entwicklern direkt einen freiwilligen Termin beim Betriebsarzt an."
+  },
+  {
+    "id": 236,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Vertrag bindet Kunden bis ins nächste Jahrtausend",
+    "text": "Kündigungen sind laut Systemkaufleuten nur bei Vollmond, per Fax und mit notariell beglaubigter Brieftaube möglich."
+  },
+  {
+    "id": 237,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Workshop erfindet das Rad neu – diesmal als Abo-Modell",
+    "text": "Statt einer einfachen Einmalzahlung zahlen Nutzer ab sofort monatlich für jede einzelne Umdrehung."
+  },
+  {
+    "id": 238,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute messen Entwickler-Leistung in getippten Zeichen pro Minute",
+    "text": "Durch das Einfügen von 10.000 Leerzeilen stiegen die FiAEs im kaufmännischen Produktivitäts-Ranking sofort auf Platz 1."
+  },
+  {
+    "id": 239,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Einkauf bestellt „Cloud-Speicher“ auf DVD-Rohlingen",
+    "text": "Zur Sicherheit wollte der Systemkaufmann die gemieteten Gigabyte physisch im Tresor einschließen."
+  },
+  {
+    "id": 240,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Digitalisierungsmanager optimieren Kaffeepause mit Kanban-Board",
+    "text": "Jede Tasse wandert jetzt sauber dokumentiert von „Geplant“ über „Brüht“ bis in die Spalte „Ausgetrunken“."
+  },
+  {
+    "id": 241,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute verlangen ROI-Berechnung für jedes `if-else`-Statement",
+    "text": "Verzweigungen im Quellcode sind ab sofort nur noch zulässig, wenn sie sich innerhalb von zwei Quartalen amortisieren."
+  },
+  {
+    "id": 242,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITSM-Support-Paket deckt alles ab – außer echte Probleme",
+    "text": "Im Gold-Tarif enthalten sind tägliche Status-E-Mails, freundliches Nicken und die Weiterleitung an einen FiAE."
+  },
+  {
+    "id": 243,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "ITDM-Präsentation besteht zu 90 Prozent aus Stockfotos lachender Menschen",
+    "text": "Niemand im Raum wusste danach, was die Software eigentlich macht – aber alle waren sich einig, dass sie „ganzheitlich“ ist."
+  },
+  {
+    "id": 244,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Kaufleute halten „Root-Zugriff“ für eine Gärtner-Befugnis",
+    "text": "Mit Hinweis auf den Hausmeisterdienst lehnten ITSMs die Freischaltung für die Entwicklungsabteilung zunächst ab."
+  },
+  {
+    "id": 245,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "Make-or-Buy-Entscheidung endet im Totalausfall",
+    "text": "Nachdem IT-Kaufleute weder kaufen noch entwickeln lassen wollten, werden Rechnungen jetzt wieder mit dem Abakus berechnet."
+  },
+  {
+    "id": 246,
+    "kategorie": "IT-Kaufleute (ITDM & ITSM)",
+    "schlagzeile": "IT-Campus-Studie bestätigt klare Arbeitsteilung",
+    "text": "FiAEs erschaffen die digitale Zukunft, FiSis suchen das passende Kabel – und IT-Kaufleute schreiben eine Rechnung über beides."
+  }
+]

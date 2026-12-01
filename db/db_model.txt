@@ -1,0 +1,27 @@
++-----------------------+        1 : n        +--------------------------+
+|       modules         |--------------------<|       module_data        |
++-----------------------+                     +--------------------------+
+| PK module_name        |                     | PK,FK module_name        |
+|    display_title      |                     | PK    slot (0, 1, 2)     |
+|    is_active          |                     |       payload (JSONB)    |
+|    display_order      |                     |       fetched_at         |
+|    poll_interval_sec  |                     +--------------------------+
+|    current_slot       |
+|    updated_at         |                     +--------------------------+
++-----------------------+                     |     static_entries       |
+                                              +--------------------------+
+                                              | PK    id (SERIAL)        |
+                                              |       category           |
+                                              |       title              |
+                                              |       content            |
+                                              |       valid_from / until |
+                                              |       is_active          |
+                                              +--------------------------+
+
+modules: Steuerung und Ringpuffer-Zeiger: Zentrale Registry aller Module. Hier liest und schreibt der AdminDashboardController.
+Spalte current_slot merkt sich, welcher Index aktuell im Ringpuffer neu ist.
+
+module_data: Ringpuffer pro Modul: Speichert hisorische Datenwerte pro Modul. zusammengesetzte Primärschlüssel (module_name, slot) verhindert
+redundanz. Cascade verwenden bei löschen von Modulen.
+
+static_entries: Manuelle Inhalte: Eigene Tabelle für Geburtstage und interne Ankündigungen.

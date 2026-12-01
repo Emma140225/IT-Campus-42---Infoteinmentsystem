@@ -13,7 +13,6 @@ Das Projekt befindet sich derzeit in der Planungs- und Konzeptionsphase. Es wird
 - Mike
 - Sven Semmler
 - Kira Tschürtz
-- Emily Dietrich
 
 ## Lizenz
 

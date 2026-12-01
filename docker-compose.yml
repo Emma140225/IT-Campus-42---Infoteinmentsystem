@@ -1,1 +1,101 @@
+services:
 
+  # Container 1: Backend / Jobmanager und API-Module
+  backend:
+    build: ./backend
+    container_name: terminal-backend
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - media_data:/app/media
+    networks:
+      - terminal-net
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+  
+  # Container 2: PostgreSQL-Datenbank
+  db:
+    image: postgres:16-alpine
+    container_name: terminal-db
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      # - ./db/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro     / Testdaten für DB
+      - ./db/03-roles.sh:/docker-entrypoint-initdb.d/03-roles.sh:ro
+    networks:
+      - terminal-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+  
+  # Container 3: Frontend und Push-Engine
+  frontend:
+    build: ./frontend
+    container_name: terminal-frontend
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - media_data:/app/media
+    networks:
+      - terminal-net
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+  
+  # Container 4: NGINX Proxy (Einzige Schnittstelle nach außen)
+  nginx:
+    image: nginx:alpine
+    container_name: terminal-nginx
+    restart: unless-stopped
+    ports:
+      - "6969:6969"
+      - "9696:9696"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - media_data:/usr/share/nginx/html/media:ro
+    networks:
+      - terminal-net
+    depends_on: 
+      - frontend
+    environment:
+      TZ: Europe/Berlin
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "2"
+
+volumes:
+  postgres_data:
+  media_data:
+
+networks:
+  terminal-net:
+    driver: bridge
