@@ -74,8 +74,6 @@ services:
     container_name: terminal-nginx
     restart: unless-stopped
     ports:
-      - "80:6969"
-      - "443:6969"
       - "6969:6969"
       - "9696:9696"
     volumes:
