@@ -1,0 +1,183 @@
+<!-- admin.html | @SvSe -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUSLIVE · Verwaltung – IT-Campus 42</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body class="admin-body">
+  {% include "partials/campus_watermark.html" %}
+
+  <div class="admin-shell">
+    <header class="kiosk-header admin-header">
+      <div class="brand" aria-label="NEXUSLIVE Verwaltung">
+        {% include "partials/nexus_logo.html" %}
+        <span class="admin-brand-divider" aria-hidden="true">·</span>
+        <span class="admin-brand-label">Verwaltung</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Verwaltungsnavigation">
+        <a href="/" class="admin-link-btn">Zurück zum Monitor</a>
+      </nav>
+    </header>
+
+    <div id="admin-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+    <main class="admin-main">
+      <section class="admin-panel panel-crisis" aria-labelledby="crisis-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="crisis-heading" class="panel-title">🚨 Eilmeldung &amp; Krisen-Ticker (N24-Format)</h2>
+            <p class="panel-subtitle">Schaltet den roten Eilmeldungsticker am unteren Rand des Monitors („Wichtige Eilmeldung“). Bereich bleibt automatisch frei, wenn keine Meldung aktiv ist.</p>
+          </div>
+        </div>
+
+        <form id="crisis-config-form" class="crisis-config-grid" onsubmit="return false;">
+          <div class="crisis-card">
+            <div class="crisis-toggles">
+              <label class="checkbox-field checkbox-crisis">
+                <input id="crisis-is-active" type="checkbox" />
+                <span class="label-bold">Krisenmeldung aktivieren (N24-Ticker auf Monitor anzeigen)</span>
+              </label>
+              <label class="checkbox-field">
+                <input id="crisis-push-on-event" type="checkbox" checked />
+                <span>Wenn Meldung dann pushen (Sofortige Echtzeit-Übertragung)</span>
+              </label>
+            </div>
+
+            <div class="form-field">
+              <label for="crisis-custom-message">Eilmeldungs-Text (Individuelle Durchsage)</label>
+              <input id="crisis-custom-message" type="text" maxlength="300" placeholder="z. B. Feueralarm Probebetrieb im Gebäude B! (Leer lassen für automatische Warnungen aus Krisen-Modulen)" />
+              <span class="field-hint">Wird im N24-Ticker als roter Fettschrift-Lauftext mit hellem/dunklem Pulsiereffekt dargestellt. Alle Eingaben werden sofort automatisch gespeichert.</span>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="tiles-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="tiles-heading" class="panel-title">Kachel-Überschriften</h2>
+            <p class="panel-subtitle">Überschriften der 4 Hauptkacheln auf dem Flur-Monitor (oben links, oben rechts, unten links, unten rechts).</p>
+          </div>
+        </div>
+
+        <form id="tile-configs-form" class="tile-configs-grid" onsubmit="return false;">
+          <div class="tile-config-card">
+            <span class="slot-label">Kachel 1 (oben links)</span>
+            <div class="inline-field">
+              <label for="tile-cfg-it-security-news">Kachel-Titel</label>
+              <input id="tile-cfg-it-security-news" data-slot="it-security-news" type="text" maxlength="120" required placeholder="z. B. IT-Sicherheit &amp; News" />
+            </div>
+          </div>
+          <div class="tile-config-card">
+            <span class="slot-label">Kachel 2 (oben rechts)</span>
+            <div class="inline-field">
+              <label for="tile-cfg-canteen-events">Kachel-Titel</label>
+              <input id="tile-cfg-canteen-events" data-slot="canteen-events" type="text" maxlength="120" required placeholder="z. B. Essensplan &amp; Haustermine" />
+            </div>
+          </div>
+          <div class="tile-config-card">
+            <span class="slot-label">Kachel 3 (unten links)</span>
+            <div class="inline-field">
+              <label for="tile-cfg-local-messages">Kachel-Titel</label>
+              <input id="tile-cfg-local-messages" data-slot="local-messages" type="text" maxlength="120" required placeholder="z. B. Lokale Meldungen" />
+            </div>
+          </div>
+          <div class="tile-config-card">
+            <span class="slot-label">Kachel 4 (unten rechts)</span>
+            <div class="inline-field">
+              <label for="tile-cfg-fake-news">Kachel-Titel</label>
+              <input id="tile-cfg-fake-news" data-slot="fake-news" type="text" maxlength="120" required placeholder="z. B. Fake News" />
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="modules-heading">
+        <div class="panel-header">
+          <div>
+            <h1 id="modules-heading" class="panel-title">Module steuern</h1>
+            <p class="panel-subtitle">Sichtbarkeit, Anzeigetitel, Sortierung / Priorität (kleiner = weiter vorn, Standard: 100), Abrufintervall (Standard: 3600s), Push bei Meldung und Krisen-Modus.</p>
+          </div>
+        </div>
+
+        <div id="modules-container" class="modules-list" aria-live="polite">
+          <p class="empty-hint">Lade Module …</p>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="static-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="static-heading" class="panel-title">Statische Hinweise &amp; Geburtstage</h2>
+            <p class="panel-subtitle">Manuell gepflegte Meldungen, Haustermine, Besuchergrüße und Geburtstage.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Kategoriefilter">
+            <button type="button" class="filter-btn is-active" data-category="all">Alle</button>
+            <button type="button" class="filter-btn" data-category="birthday">Geburtstag</button>
+            <button type="button" class="filter-btn" data-category="announcement">Ankündigung</button>
+            <button type="button" class="filter-btn" data-category="info">Hinweis</button>
+          </div>
+        </div>
+
+        <div class="static-grid">
+          <form id="static-entry-form" class="entry-form" novalidate>
+            <h3 id="form-heading" class="form-title">Neuen Eintrag anlegen</h3>
+            <input type="hidden" id="entry-id" value="" />
+
+            <div class="form-field">
+              <label for="entry-category">Kategorie</label>
+              <select id="entry-category" name="category" required>
+                <option value="info">Hinweis</option>
+                <option value="announcement">Ankündigung / Haustermin</option>
+                <option value="birthday">Geburtstag / Glückwunsch</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="entry-title">Titel</label>
+              <input id="entry-title" name="title" type="text" maxlength="150" required placeholder="z. B. Wartungsfenster oder Alles Gute zum Geburtstag!" />
+            </div>
+
+            <div class="form-field">
+              <label for="entry-content">Inhalt</label>
+              <textarea id="entry-content" name="content" rows="4" required placeholder="Kurzer, klarer Text für den Flur-Monitor"></textarea>
+            </div>
+
+            <div class="form-row-dates">
+              <div class="form-field">
+                <label for="entry-valid-from">Gültig ab</label>
+                <input id="entry-valid-from" name="valid_from" type="date" />
+              </div>
+              <div class="form-field">
+                <label for="entry-valid-until">Gültig bis (optional)</label>
+                <input id="entry-valid-until" name="valid_until" type="date" />
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input id="entry-is-active" name="is_active" type="checkbox" checked />
+              <span>Aktiv auf dem Monitor anzeigen</span>
+            </label>
+
+            <div class="form-actions">
+              <button id="entry-submit-btn" class="btn btn-primary" type="submit">Eintrag anlegen</button>
+              <button id="entry-cancel-btn" class="btn btn-secondary hidden" type="button">Abbrechen</button>
+            </div>
+          </form>
+
+          <div id="static-entries-list" class="entries-list" aria-live="polite">
+            <p class="empty-hint">Lade Einträge …</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/admin_app.js" defer></script>
+</body>
+</html>

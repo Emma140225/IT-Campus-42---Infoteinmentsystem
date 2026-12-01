@@ -1,0 +1,47 @@
+<!-- monitor.html | @SvSe -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUSLIVE – IT-Campus 42 Info-Terminal</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  {% include "partials/campus_watermark.html" %}
+
+  <div class="kiosk-shell">
+    <header class="kiosk-header">
+      <div class="brand" aria-label="NEXUSLIVE">
+        {% include "partials/nexus_logo.html" %}
+      </div>
+
+      <div class="header-right">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">Hell</button>
+        <div id="connection-status" class="status-pill status-stale" title="Datenverbindung">
+          <span class="status-indicator"></span>
+          <span id="status-label">VERBINDE</span>
+        </div>
+        <div class="clock-box">
+          <time id="live-time" class="live-time">--:--:--</time>
+          <span id="live-date" class="live-date">--.--.----</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="dashboard-grid" class="dashboard-grid" aria-live="polite"></main>
+
+    <footer id="escalation-banner" class="ticker-footer severity-normal" role="status" aria-live="polite">
+      <div id="ticker-label" class="ticker-label">INFO &amp; NEWS</div>
+      <div class="ticker-track">
+        <div id="ticker-content" class="ticker-content">Lade aktuelle Meldungen …</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/js/ui_common.js" defer></script>
+  <script src="/static/js/tile_renderers.js" defer></script>
+  <script src="/static/js/sse_client.js" defer></script>
+  <script src="/static/js/monitor_app.js" defer></script>
+</body>
+</html>

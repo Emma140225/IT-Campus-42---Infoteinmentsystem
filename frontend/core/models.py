@@ -16,22 +16,25 @@ AlertSeverity: TypeAlias = Literal["Minor", "Moderate", "Severe", "Extreme"]
 StaticEntryCategory: TypeAlias = Literal["birthday", "announcement", "info"]
 
 
-class DataExtractorError(Exception):
-    # Basisklasse für Fehler im FrontendDataExtractor
+class NexusDBManagerError(Exception):
+    # Basisklasse für Fehler im NexusDBManager
     pass
 
 
-class DatabaseConnectionError(DataExtractorError):
+DataExtractorError = NexusDBManagerError
+
+
+class DatabaseConnectionError(NexusDBManagerError):
     # Wird bei Verbindungs- oder Transaktionsfehlern mit PostgreSQL geworfen
     pass
 
 
-class RecordNotFoundError(DataExtractorError):
+class RecordNotFoundError(NexusDBManagerError):
     # Wird geworfen, wenn ein gesuchtes Modul oder ein Eintrag nicht existiert
     pass
 
 
-class PayloadValidationError(DataExtractorError):
+class PayloadValidationError(NexusDBManagerError):
     # Wird bei fehlerhaften oder unbekannten JSONB-Payloads geworfen
     pass
 
@@ -41,13 +44,14 @@ def _current_utc_iso_timestamp() -> str:
 
 
 class ListItem(BaseModel):
-    # Einzelner Eintrag für Listen-Kacheln (z. B. VGN-Abfahrten, RSS-News)
+    # Einzelner Eintrag für Listen-Kacheln (z. B. VGN-Abfahrten, BSI, RSS-News)
 
     model_config = ConfigDict(frozen=True)
 
     primary: str = Field(min_length=1)
     secondary: str = ""
     badge: str = ""
+    image_url: str | None = None
 
 
 class ListPayload(BaseModel):
@@ -55,6 +59,7 @@ class ListPayload(BaseModel):
 
     layout: Literal["list"] = "list"
     items: list[ListItem] = Field(default_factory=list)
+    image_url: str | None = None
     updated_at: str = Field(default_factory=_current_utc_iso_timestamp)
 
 
@@ -68,6 +73,7 @@ class AlertItem(BaseModel):
     description: str = ""
     severity: AlertSeverity = "Minor"
     area: str = ""
+    image_url: str | None = None
 
 
 class AlertPayload(BaseModel):
@@ -76,6 +82,7 @@ class AlertPayload(BaseModel):
     layout: Literal["alert"] = "alert"
     has_critical: bool = False
     alerts: list[AlertItem] = Field(default_factory=list)
+    image_url: str | None = None
     updated_at: str = Field(default_factory=_current_utc_iso_timestamp)
 
 
@@ -88,6 +95,7 @@ class MetricPayload(BaseModel):
     value: str = Field(min_length=1)
     label: str = ""
     sub_metrics: dict[str, str] = Field(default_factory=dict)
+    image_url: str | None = None
     updated_at: str = Field(default_factory=_current_utc_iso_timestamp)
 
 
@@ -98,6 +106,7 @@ class KeyValuePayload(BaseModel):
 
     layout: Literal["key_value"] = "key_value"
     pairs: dict[str, str] = Field(default_factory=dict)
+    image_url: str | None = None
     updated_at: str = Field(default_factory=_current_utc_iso_timestamp)
 
 
@@ -113,8 +122,11 @@ class MonitorTileRecord(BaseModel):
 
     module_name: str
     display_title: str
-    display_order: int
+    display_order: int = Field(default=100, ge=0, le=32767)
+    target_slot: str = "it-security-news"
     current_slot: int = Field(ge=0, le=2)
+    is_crisis: bool = False
+    push_on_event: bool = True
     payload: NormalizedModulePayload
     fetched_at: datetime
 
@@ -138,8 +150,11 @@ class ModuleConfigRecord(BaseModel):
     module_name: str
     display_title: str
     is_active: bool
-    display_order: int
-    poll_interval_sec: int = Field(ge=10)
+    display_order: int = Field(default=100, ge=0, le=32767)
+    poll_interval_sec: int = Field(default=3600, ge=10)
+    target_slot: str = "it-security-news"
+    push_on_event: bool = True
+    is_crisis: bool = False
     current_slot: int = Field(ge=0, le=2)
     updated_at: datetime
 
@@ -153,6 +168,9 @@ class ModuleConfigUpdate(BaseModel):
     is_active: bool | None = None
     display_order: int | None = Field(default=None, ge=0, le=32767)
     poll_interval_sec: int | None = Field(default=None, ge=10)
+    target_slot: Literal["it-security-news", "canteen-events", "local-messages", "fake-news"] | None = None
+    push_on_event: bool | None = None
+    is_crisis: bool | None = None
 
 
 class StaticEntryRecord(BaseModel):
@@ -195,3 +213,31 @@ class StaticEntryUpdate(BaseModel):
     valid_until: date | None = None
     clear_valid_until: bool = False
     is_active: bool | None = None
+
+
+class TileConfigRecord(BaseModel):
+    # Konfigurierte Kachel-Überschrift aus tile_configs
+    model_config = ConfigDict(frozen=True)
+
+    slot_id: str = Field(min_length=1, max_length=32)
+    title: str = Field(min_length=1, max_length=120)
+
+
+class CrisisConfigRecord(BaseModel):
+    # Globale Krisen- und Eilmeldungs-Konfiguration aus crisis_config
+    model_config = ConfigDict(frozen=True)
+
+    is_active: bool = False
+    custom_message: str = ""
+    push_on_event: bool = True
+    updated_at: datetime | None = None
+
+
+class CrisisConfigUpdate(BaseModel):
+    # Update für Krisen- und Eilmeldungs-Konfiguration
+    model_config = ConfigDict(frozen=True)
+
+    is_active: bool | None = None
+    custom_message: str | None = None
+    push_on_event: bool | None = None
+

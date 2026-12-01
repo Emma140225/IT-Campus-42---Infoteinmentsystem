@@ -9,8 +9,11 @@ import logging
 import os
 from collections.abc import AsyncGenerator
 
+from typing import Any
+
 import asyncpg
 
+from core.ui_config_store import UIConfigStore
 from push.event_contract import (ConfigUpdatedEvent, PG_NOTIFY_CHANNEL, SSE_HEARTBEAT_INTERVAL_SEC, TerminalEvent)
 
 logger = logging.getLogger(__name__)
@@ -23,10 +26,15 @@ class PostgresPushHub:
     und verteilt eingehende Echtzeitevents per SSE an alle Clients
     '''
 
-    def __init__(self, dsn: str | None=None) -> None:
+    def __init__(
+        self,
+        dsn: str | None = None,
+        ui_config_store: UIConfigStore | None = None,
+    ) -> None:
         self.dsn = dsn or self._build_dsn_from_env()
+        self._ui_store = ui_config_store
         self._subscribers: set[asyncio.Queue[str]] = set()
-        self._listener_task: asyncio.Task[None] | None=None
+        self._listener_task: asyncio.Task[None] | None = None
         self._running = False
 
     @staticmethod
@@ -104,6 +112,10 @@ class PostgresPushHub:
         self._on_pg_notify(payload)
 
 
+    def publish_event(self, event: dict[str, Any]) -> None:
+        '''Verteilt ein Event-Dictionary direkt an alle verbundenen SSE-Clients.'''
+        self._on_pg_notify(json.dumps(event, ensure_ascii=False))
+
     def _on_pg_notify(self, payload_raw: str) -> None:
         '''
         Validiert den JSON-Payload aus PostgreSQL und legt sie in alle Client-Queues
@@ -113,6 +125,14 @@ class PostgresPushHub:
             if not isinstance(event, dict) or event.get("event") not in ALLOWED_EVENTS:
                 logger.warning(f"Unbekanntes Event auf {PG_NOTIFY_CHANNEL} ignoriert: {payload_raw}")
                 return
+            if event["event"] == "data_updated" and self._ui_store is not None:
+                module_name = str(event.get("module") or "")
+                if module_name and not self._ui_store.is_push_enabled(module_name):
+                    logger.debug(
+                        "SSE-Push für Modul '%s' unterdrückt (push_on_event=False).",
+                        module_name,
+                    )
+                    return
             serialized = json.dumps(event, ensure_ascii=False)
             event_name = event["event"]
             sse_frame = f"event: {event_name}\ndata: {serialized}\n\n"

@@ -31,10 +31,10 @@ class DatabaseConfig:
 
     @classmethod
     def from_environment(cls) -> DatabaseConfig:
-        # Lädt die Zugangsdaten aus os.environ (bevorzugt DB_FRONTEND_USER)
-        host = os.getenv("POSTGRES_HOST", "db").strip()
-        port_raw = os.getenv("POSTGRES_PORT", "5432").strip()
-        database_name = os.getenv("POSTGRES_DB", "infoterminal").strip()
+        """Lädt die Zugangsdaten aus os.environ (bevorzugt DB_FRONTEND_USER)."""
+        host = os.getenv("POSTGRES_HOST", "db").strip() or "db"
+        port_raw = os.getenv("POSTGRES_PORT", "5432").strip() or "5432"
+        database_name = os.getenv("POSTGRES_DB", "infoterminal").strip() or "infoterminal"
         username = (
             os.getenv("DB_FRONTEND_USER")
             or os.getenv("POSTGRES_USER")

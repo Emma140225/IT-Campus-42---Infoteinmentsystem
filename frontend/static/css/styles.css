@@ -1,0 +1,796 @@
+/* styles.css | @SvSe
+   NEXUSLIVE – IT-Campus 42 Info-Terminal Stylesheet
+   Dark Theme als Standard, Light Theme über [data-theme="light"] oder ?theme=light. */
+
+:root {
+  --bg-canvas: #121417;
+  --bg-header: rgba(24, 27, 32, 0.80);
+  --bg-surface: rgba(24, 27, 33, 0.56);
+  --bg-surface-elevated: rgba(36, 41, 49, 0.54);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #ECEEF2;
+  --text-secondary: #B2BAC8;
+  --text-muted: #7F899A;
+
+  --brand-red: #C43442;
+  --brand-red-bright: #D93848;
+  --brand-red-soft: rgba(196, 52, 66, 0.18);
+  --brand-red-border: rgba(217, 56, 72, 0.42);
+
+  --accent-info: #8E9BAE;
+  --accent-ok: #3D9970;
+  --accent-warning: #D9822B;
+  --accent-critical: #DC2626;
+
+  --watermark-opacity: 0.22;
+  --logo-text: #ECEEF2;
+  --logo-accent: #D93848;
+
+  --shadow-tile: 0 10px 28px rgba(0, 0, 0, 0.28);
+  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --gap-grid: clamp(0.85rem, 1.25vw, 1.45rem);
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: #EEF1F6;
+  --bg-header: rgba(255, 255, 255, 0.82);
+  --bg-surface: rgba(255, 255, 255, 0.62);
+  --bg-surface-elevated: rgba(244, 246, 250, 0.64);
+  --border-subtle: rgba(30, 34, 41, 0.11);
+  --border-strong: rgba(30, 34, 41, 0.19);
+
+  --text-primary: #1B1F26;
+  --text-secondary: #485263;
+  --text-muted: #6C7688;
+
+  --brand-red: #B02634;
+  --brand-red-bright: #C43442;
+  --brand-red-soft: rgba(176, 38, 52, 0.11);
+  --brand-red-border: rgba(176, 38, 52, 0.34);
+
+  --accent-info: #5B677A;
+  --accent-ok: #267A56;
+  --accent-warning: #C26D18;
+  --accent-critical: #C81E1E;
+
+  --watermark-opacity: 0.16;
+  --logo-text: #23262B;
+  --logo-accent: #B02634;
+
+  --shadow-tile: 0 8px 24px rgba(18, 24, 38, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Großes IT-Campus-42-Logo als durchscheinendes Hintergrund-Wasserzeichen */
+.campus-watermark {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  padding: 6vh 6vw;
+}
+
+.campus-watermark svg {
+  width: min(76vw, 1280px);
+  height: auto;
+  opacity: var(--watermark-opacity);
+  filter: saturate(1.05);
+}
+
+/* Haupt-Layout: Header, 2x2-Raster und permanenter Banner unten in 100vh */
+.kiosk-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100vw;
+  height: 100vh;
+  padding: var(--gap-grid);
+  gap: var(--gap-grid);
+  overflow: hidden;
+}
+
+/* Kopfzeile */
+.kiosk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-header);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(0.5rem, 0.9vh, 0.9rem) clamp(1.1rem, 1.8vw, 1.85rem);
+  box-shadow: var(--shadow-tile);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nexus-logo-svg {
+  height: clamp(28px, 3.8vh, 44px);
+  width: auto;
+  display: block;
+}
+
+:root[data-theme="light"] .nexus-logo-svg {
+  filter: drop-shadow(0 1px 2px rgba(18, 24, 38, 0.45));
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.5vw, 1.75rem);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: clamp(0.74rem, 0.85vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  outline: none;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: clamp(0.75rem, 0.88vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-ok);
+}
+
+.status-pill.status-stale .status-indicator {
+  background: var(--accent-warning);
+}
+
+.status-pill.status-error .status-indicator {
+  background: var(--accent-critical);
+}
+
+.clock-box {
+  text-align: right;
+  line-height: 1.12;
+}
+
+.live-time {
+  display: block;
+  font-size: clamp(1.2rem, 1.85vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.live-date {
+  font-size: clamp(0.75rem, 0.9vw, 1.02rem);
+  color: var(--text-secondary);
+}
+
+/* Festes 2x2-Kachel-Raster für 1080p ohne Scrollbalken */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-grid);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: clamp(0.75rem, 1.05vw, 1.15rem) clamp(0.9rem, 1.25vw, 1.35rem);
+  box-shadow: var(--shadow-tile);
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+
+.tile.layout-alert {
+  border-color: var(--brand-red-border);
+}
+
+.tile-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: clamp(0.38rem, 0.6vh, 0.55rem);
+  margin-bottom: clamp(0.45rem, 0.7vh, 0.65rem);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.tile-header-titles {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.tile-title {
+  font-size: clamp(0.96rem, 1.2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.tile-source {
+  font-size: clamp(0.74rem, 0.88vw, 0.98rem);
+  font-weight: 600;
+  color: var(--brand-red-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-meta {
+  font-size: clamp(0.72rem, 0.84vw, 0.9rem);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kachel-Inhalt mit dynamischer Schrift-Skalierung (--tile-font-scale) */
+.tile-body {
+  --tile-font-scale: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.tile-body.is-transitioning {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Listen- & Alert-Layout (kompakter Schriftsatz + Auto-Skalierung) */
+.tile-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(clamp(0.42rem, 0.72vh, 0.72rem) * var(--tile-font-scale));
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tile-list.is-dense-list {
+  justify-content: space-between;
+  gap: calc(clamp(0.28rem, 0.48vh, 0.48rem) * var(--tile-font-scale));
+}
+
+.tile-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-info);
+  border-radius: var(--radius-sm);
+  padding: calc(clamp(0.5rem, 0.82vh, 0.8rem) * var(--tile-font-scale))
+           calc(clamp(0.72rem, 1vw, 1.05rem) * var(--tile-font-scale));
+}
+
+.tile-list.is-dense-list .tile-item {
+  padding: calc(clamp(0.32rem, 0.52vh, 0.52rem) * var(--tile-font-scale))
+           calc(clamp(0.65rem, 0.9vw, 0.95rem) * var(--tile-font-scale));
+}
+
+.tile-item.severity-warning {
+  border-left-color: var(--accent-warning);
+  background: rgba(217, 130, 43, 0.11);
+}
+
+.tile-item.severity-critical {
+  border-left-color: var(--brand-red-bright);
+  background: var(--brand-red-soft);
+}
+
+.tile-item.accent-local {
+  border-left-color: var(--accent-ok);
+}
+
+.tile-item.accent-satire {
+  border-left-color: var(--brand-red);
+}
+
+.item-icon {
+  width: calc(clamp(24px, 2.1vw, 34px) * var(--tile-font-scale));
+  height: calc(clamp(24px, 2.1vw, 34px) * var(--tile-font-scale));
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.tile-list.is-dense-list .item-icon {
+  width: calc(clamp(20px, 1.75vw, 28px) * var(--tile-font-scale));
+  height: calc(clamp(20px, 1.75vw, 28px) * var(--tile-font-scale));
+}
+
+.item-texts {
+  min-width: 0;
+  flex: 1;
+}
+
+.item-primary {
+  font-size: calc(clamp(0.86rem, 1.04vw, 1.16rem) * var(--tile-font-scale));
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.item-secondary {
+  margin-top: calc(0.2rem * var(--tile-font-scale));
+  font-size: calc(clamp(0.76rem, 0.88vw, 0.98rem) * var(--tile-font-scale));
+  line-height: 1.32;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+
+.tile-list.is-dense-list .item-primary {
+  font-size: calc(clamp(0.8rem, 0.95vw, 1.06rem) * var(--tile-font-scale));
+  line-height: 1.18;
+}
+
+.tile-list.is-dense-list .item-secondary {
+  margin-top: 0.1rem;
+  font-size: calc(clamp(0.72rem, 0.82vw, 0.92rem) * var(--tile-font-scale));
+  line-height: 1.2;
+}
+
+.item-badge {
+  flex-shrink: 0;
+  background: rgba(142, 155, 174, 0.16);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: calc(0.18rem * var(--tile-font-scale)) calc(0.55rem * var(--tile-font-scale));
+  border-radius: 7px;
+  font-size: calc(clamp(0.7rem, 0.82vw, 0.9rem) * var(--tile-font-scale));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tile-item.severity-warning .item-badge {
+  background: rgba(217, 130, 43, 0.20);
+  color: var(--accent-warning);
+  border-color: rgba(217, 130, 43, 0.42);
+}
+
+.tile-item.severity-critical .item-badge {
+  background: var(--brand-red);
+  color: #FFFFFF;
+  border-color: var(--brand-red-bright);
+}
+
+/* ============================================================================
+   Metric-Layout (Wetterkachel mit dynamischem Hintergrundbild & Kontrast-Layer)
+   ============================================================================ */
+.metric-weather-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.metric-weather-backdrop {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+  filter: saturate(1.15);
+}
+
+:root[data-theme="light"] .metric-weather-backdrop {
+  opacity: 0.34;
+}
+
+.metric-weather-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(18, 20, 23, 0.78) 0%,
+    rgba(18, 20, 23, 0.36) 55%,
+    rgba(18, 20, 23, 0.12) 100%
+  );
+}
+
+:root[data-theme="light"] .metric-weather-backdrop::after {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.44) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+.metric-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: calc(clamp(0.55rem, 1vh, 0.95rem) * var(--tile-font-scale));
+}
+
+.metric-icon {
+  width: calc(clamp(42px, 3.8vw, 60px) * var(--tile-font-scale));
+  height: calc(clamp(42px, 3.8vw, 60px) * var(--tile-font-scale));
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.metric-hero-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.metric-value {
+  font-size: calc(clamp(1.85rem, 3.1vw, 3.3rem) * var(--tile-font-scale));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] .metric-value {
+  text-shadow: none;
+}
+
+.metric-label {
+  font-size: calc(clamp(0.9rem, 1.08vw, 1.22rem) * var(--tile-font-scale));
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.metric-sub-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: calc(clamp(0.42rem, 0.7vw, 0.75rem) * var(--tile-font-scale));
+  margin-top: auto;
+}
+
+.metric-sub-item {
+  background: rgba(24, 27, 33, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-red);
+  border-radius: var(--radius-sm);
+  padding: calc(clamp(0.42rem, 0.68vh, 0.7rem) * var(--tile-font-scale))
+           calc(clamp(0.65rem, 0.9vw, 0.95rem) * var(--tile-font-scale));
+  min-width: 0;
+}
+
+:root[data-theme="light"] .metric-sub-item {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.metric-sub-key {
+  font-size: calc(clamp(0.72rem, 0.82vw, 0.9rem) * var(--tile-font-scale));
+  color: var(--text-secondary);
+  margin-bottom: 0.14rem;
+}
+
+.metric-sub-value {
+  font-size: calc(clamp(0.84rem, 1vw, 1.12rem) * var(--tile-font-scale));
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+/* Key-Value-Layout */
+.kv-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(clamp(0.42rem, 0.72vh, 0.72rem) * var(--tile-font-scale));
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.85rem;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-info);
+  border-radius: var(--radius-sm);
+  padding: calc(clamp(0.5rem, 0.8vh, 0.78rem) * var(--tile-font-scale))
+           calc(clamp(0.75rem, 1vw, 1.1rem) * var(--tile-font-scale));
+}
+
+.kv-key {
+  font-size: calc(clamp(0.82rem, 0.98vw, 1.1rem) * var(--tile-font-scale));
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.kv-value {
+  font-size: calc(clamp(0.86rem, 1.04vw, 1.16rem) * var(--tile-font-scale));
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Leer- & Fehlerzustand */
+.tile-empty-state {
+  margin: auto;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: clamp(0.88rem, 1vw, 1.12rem);
+  line-height: 1.4;
+  padding: 0.85rem;
+}
+
+/* ============================================================================
+   Permanenter Laufband-Banner unten mit 3 Eskalationsstufen:
+   1. severity-normal  : Graues Kachel-Glas mit ruhiger Laufschrift
+   2. severity-severe  : Durchsichtiges Rot für ernste Meldungen
+   3. severity-extreme : Durchsichtiges Tiefrot mit Waber-Animation (Katastrophe)
+   ============================================================================ */
+.ticker-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: clamp(46px, 5.1vh, 62px);
+  box-shadow: var(--shadow-tile);
+  transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.ticker-label {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: clamp(0.78rem, 0.94vw, 1.08rem);
+  padding: 0 clamp(0.95rem, 1.3vw, 1.55rem);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.06em;
+  border-right: 1px solid var(--border-strong);
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+}
+
+.ticker-track {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.ticker-content {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  font-size: clamp(0.9rem, 1.1vw, 1.25rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  animation: news-ticker-marquee 85s linear infinite;
+}
+
+.ticker-track:hover .ticker-content {
+  animation-play-state: paused;
+}
+
+/* Stufe 2: Ernste Meldung -> durchsichtiges Rot im Laufbereich */
+.ticker-footer.severity-severe {
+  background: rgba(185, 28, 38, 0.72);
+  border-color: rgba(248, 113, 113, 0.75);
+  box-shadow: 0 0 26px rgba(220, 38, 38, 0.42), var(--shadow-tile);
+}
+
+.ticker-footer.severity-severe .ticker-label {
+  background: rgba(127, 17, 24, 0.92);
+  color: #FFFFFF;
+  border-right-color: rgba(254, 202, 202, 0.55);
+}
+
+.ticker-footer.severity-severe .ticker-content {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* Stufe 3: Katastrophe / Akute Gefahr -> durchsichtiges Rot + organisches Wabern */
+.ticker-footer.severity-extreme {
+  background: rgba(180, 20, 32, 0.78);
+  border: 2px solid rgba(254, 202, 202, 0.88);
+  animation: banner-wabern 3.2s ease-in-out infinite;
+}
+
+.ticker-footer.severity-extreme::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 115, 115, 0.48) 0%,
+    rgba(220, 38, 38, 0.24) 45%,
+    transparent 75%
+  );
+  animation: banner-liquid-wave 4.2s ease-in-out infinite alternate;
+}
+
+.ticker-footer.severity-extreme .ticker-label {
+  background: #FFFFFF;
+  color: #991B1B;
+  border-right-color: rgba(254, 202, 202, 0.8);
+  font-weight: 900;
+  animation: badge-pulse-urgent 1.4s ease-in-out infinite;
+}
+
+.ticker-footer.severity-extreme .ticker-content {
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes news-ticker-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes banner-wabern {
+  0%, 100% {
+    background-color: rgba(172, 20, 32, 0.74);
+    box-shadow: 0 0 22px rgba(220, 38, 38, 0.45), inset 0 0 18px rgba(255, 120, 120, 0.22);
+    transform: scaleY(1);
+  }
+  35% {
+    background-color: rgba(212, 32, 46, 0.86);
+    box-shadow: 0 0 42px rgba(248, 113, 113, 0.78), inset 0 0 28px rgba(255, 180, 180, 0.36);
+    transform: scaleY(1.03);
+  }
+  70% {
+    background-color: rgba(158, 16, 28, 0.76);
+    box-shadow: 0 0 28px rgba(239, 68, 68, 0.55), inset 0 0 20px rgba(255, 130, 130, 0.25);
+    transform: scaleY(0.99);
+  }
+}
+
+@keyframes banner-liquid-wave {
+  0% {
+    transform: translateX(-18%) scale(1.02, 0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(6%) scale(1.08, 1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(18%) scale(1.01, 0.98);
+    opacity: 0.7;
+  }
+}
+
+@keyframes badge-pulse-urgent {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}

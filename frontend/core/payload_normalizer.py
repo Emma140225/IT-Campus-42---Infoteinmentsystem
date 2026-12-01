@@ -19,7 +19,7 @@ from .models import (
     PayloadValidationError,
 )
 
-# Mapping für die abweichenden Key-Namen aus der aktuellen db/seed.sql
+# Mapping für abweichende Key-Namen aus älteren Seed-Payloads
 _SEED_METRIC_LABELS: dict[str, str] = {
     "humidity": "Luftfeuchte",
     "forecast": "Vorhersage",
@@ -40,6 +40,17 @@ def _as_clean_string(value: JsonValue, fallback: str = "") -> str:
         return fallback
     text = str(value).strip()
     return text if text else fallback
+
+
+def _as_optional_media_url(value: JsonValue) -> str | None:
+    if not isinstance(value, str):
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    if cleaned.startswith(("/media/", "/static/", "https://", "http://")):
+        return cleaned
+    return None
 
 
 def _extract_updated_at(raw_payload: JsonObject, fallback_fetched_at: datetime) -> str:
@@ -65,7 +76,6 @@ def _normalize_list_payload(raw_payload: JsonObject, updated_at: str) -> ListPay
         for entry in raw_items:
             if not isinstance(entry, dict):
                 continue
-            # Unterstützt sowohl models.py (primary/secondary) als auch seed.sql (title/subtitle)
             primary = _as_clean_string(
                 entry.get("primary") or entry.get("title") or entry.get("primary_text")
             )
@@ -77,11 +87,21 @@ def _normalize_list_payload(raw_payload: JsonObject, updated_at: str) -> ListPay
                 or entry.get("secondary_text")
             )
             badge = _as_clean_string(entry.get("badge"))
+            image_url = _as_optional_media_url(entry.get("image_url"))
             normalized_items.append(
-                ListItem(primary=primary, secondary=secondary, badge=badge)
+                ListItem(
+                    primary=primary,
+                    secondary=secondary,
+                    badge=badge,
+                    image_url=image_url,
+                )
             )
 
-    return ListPayload(items=normalized_items, updated_at=updated_at)
+    return ListPayload(
+        items=normalized_items,
+        image_url=_as_optional_media_url(raw_payload.get("image_url")),
+        updated_at=updated_at,
+    )
 
 
 def _normalize_alert_payload(
@@ -106,10 +126,10 @@ def _normalize_alert_payload(
                     description=_as_clean_string(entry.get("description")),
                     severity=_normalize_severity(entry.get("severity")),
                     area=_as_clean_string(entry.get("area")),
+                    image_url=_as_optional_media_url(entry.get("image_url")),
                 )
             )
     else:
-        # Fallback für flache Alert-Objekte wie in db/seed.sql
         flat_headline = _as_clean_string(raw_payload.get("headline"))
         if flat_headline:
             alerts.append(
@@ -119,10 +139,10 @@ def _normalize_alert_payload(
                     description=_as_clean_string(raw_payload.get("description")),
                     severity=_normalize_severity(raw_payload.get("severity")),
                     area=_as_clean_string(raw_payload.get("area")),
+                    image_url=_as_optional_media_url(raw_payload.get("image_url")),
                 )
             )
 
-    # Eilmeldungs-Banner aktivieren, sobald Severe oder Extreme vorliegt
     explicit_critical = raw_payload.get("has_critical") is True
     derived_critical = any(item.severity in ("Severe", "Extreme") for item in alerts)
     has_critical = explicit_critical or derived_critical
@@ -130,6 +150,7 @@ def _normalize_alert_payload(
     return AlertPayload(
         has_critical=has_critical,
         alerts=alerts,
+        image_url=_as_optional_media_url(raw_payload.get("image_url")),
         updated_at=updated_at,
     )
 
@@ -151,7 +172,15 @@ def _normalize_metric_payload(raw_payload: JsonObject, updated_at: str) -> Metri
             if clean_val:
                 sub_metrics[str(metric_key)] = clean_val
     else:
-        reserved_keys = {"layout", "value", "temperature", "label", "condition", "updated_at"}
+        reserved_keys = {
+            "layout",
+            "value",
+            "temperature",
+            "label",
+            "condition",
+            "image_url",
+            "updated_at",
+        }
         for key, raw_val in raw_payload.items():
             if key in reserved_keys or isinstance(raw_val, (dict, list)):
                 continue
@@ -164,6 +193,7 @@ def _normalize_metric_payload(raw_payload: JsonObject, updated_at: str) -> Metri
         value=primary_value,
         label=primary_label,
         sub_metrics=sub_metrics,
+        image_url=_as_optional_media_url(raw_payload.get("image_url")),
         updated_at=updated_at,
     )
 
@@ -188,7 +218,11 @@ def _normalize_key_value_payload(raw_payload: JsonObject, updated_at: str) -> Ke
             if clean_key and clean_value:
                 pairs[clean_key] = clean_value
 
-    return KeyValuePayload(pairs=pairs, updated_at=updated_at)
+    return KeyValuePayload(
+        pairs=pairs,
+        image_url=_as_optional_media_url(raw_payload.get("image_url")),
+        updated_at=updated_at,
+    )
 
 
 def normalize_module_payload(
@@ -198,7 +232,7 @@ def normalize_module_payload(
 ) -> NormalizedModulePayload:
     """
     Validiert den JSONB-Payload aus module_data und gleicht Unterschiede
-    zwischen db/seed.sql und backend/core/models.py automatisch aus.
+    zwischen Seed-Daten und backend/core/models.py automatisch aus.
     """
     layout_value = _as_clean_string(raw_payload.get("layout")).lower()
     updated_at = _extract_updated_at(raw_payload, fallback_fetched_at)

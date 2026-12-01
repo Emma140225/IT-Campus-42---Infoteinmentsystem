@@ -6,6 +6,8 @@ from __future__ import annotations
 from typing import Protocol
 
 from .models import (
+    CrisisConfigRecord,
+    CrisisConfigUpdate,
     HistoricalSlotRecord,
     ModuleConfigRecord,
     ModuleConfigUpdate,
@@ -16,8 +18,8 @@ from .models import (
 )
 
 
-class DataExtractorProtocol(Protocol):
-    # Schnittstellenvertrag für den Datenzugriff des Frontends (Monitor & Admin)
+class NexusDBManagerProtocol(Protocol):
+    # Schnittstellenvertrag für den Datenzugriff des Frontends (Monitor & Admin) via Nexus DBManager
 
     async def connect(self) -> None: ...
     async def close(self) -> None: ...
@@ -38,3 +40,10 @@ class DataExtractorProtocol(Protocol):
         update_data: StaticEntryUpdate,
     ) -> StaticEntryRecord: ...
     async def delete_static_entry(self, entry_id: int) -> None: ...
+    async def get_tile_configs(self) -> dict[str, str]: ...
+    async def update_tile_configs(self, configs: dict[str, str]) -> dict[str, str]: ...
+    async def get_crisis_config(self) -> CrisisConfigRecord: ...
+    async def update_crisis_config(self, update_data: CrisisConfigUpdate) -> CrisisConfigRecord: ...
+
+
+DataExtractorProtocol = NexusDBManagerProtocol

@@ -7,6 +7,7 @@ from .models import (
     AlertPayload,
     DatabaseConnectionError,
     DataExtractorError,
+    NexusDBManagerError,
     HistoricalSlotRecord,
     JsonObject,
     JsonValue,
@@ -26,7 +27,7 @@ from .models import (
     StaticEntryUpdate,
 )
 from .payload_normalizer import normalize_module_payload
-from .protocols import DataExtractorProtocol
+from .protocols import DataExtractorProtocol, NexusDBManagerProtocol
 
 __all__ = [
     "AlertItem",
@@ -34,7 +35,9 @@ __all__ = [
     "DatabaseConfig",
     "DatabaseConnectionError",
     "DataExtractorError",
+    "NexusDBManagerError",
     "DataExtractorProtocol",
+    "NexusDBManagerProtocol",
     "HistoricalSlotRecord",
     "JsonObject",
     "JsonValue",

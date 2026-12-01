@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="1000" height="200">
+  
+  <defs>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6B95E"/>
+      <stop offset="50%" stop-color="#E59436"/>
+      <stop offset="100%" stop-color="#C8751E"/>
+    </linearGradient>
+    <linearGradient id="amberFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E59436" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#F6B95E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#C8751E" stop-opacity="0.2"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD082" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#F29F3D" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E59436" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Optional Dark Background Rect (comment out or remove layer in Illustrator/Inkscape for transparent background) -->
+  <rect id="Hintergrund_Dark" width="500" height="100" fill="#13161C"/>
+  
+  <g id="Logo_NexusLive_DoppelImpuls" transform="translate(28, 12)">
+    
+    <g transform="translate(0, 0) skewX(-10)">
+      <!-- N -->
+      <path d="M 20 60 L 20 16 L 29 16 L 48 44 L 48 16 L 56 16 L 56 60 L 47 60 L 28 32 L 28 60 Z" fill="#FFFFFF"/>
+      <!-- E -->
+      <path d="M 66 60 L 66 16 L 98 16 L 98 23.5 L 74.5 23.5 L 74.5 34 L 94 34 L 94 41.5 L 74.5 41.5 L 74.5 52.5 L 99 52.5 L 99 60 Z" fill="#FFFFFF"/>
+      <!-- X (with signature extended slash!) -->
+      <path d="M 105 60 L 122 37.5 L 106 16 L 116 16 L 127.5 31.5 L 139 16 L 148.5 16 L 132.5 37.5 L 150 60 L 140 60 L 127.5 43.5 L 112 64 L 103 64 Z" fill="#FFFFFF"/>
+      <!-- U -->
+      <path d="M 156 16 L 164.5 16 L 164.5 42 C 164.5 49.5 168.5 53 175.5 53 C 182.5 53 186.5 49.5 186.5 42 L 186.5 16 L 195 16 L 195 42.5 C 195 54 187.5 60.8 175.5 60.8 C 163.5 60.8 156 54 156 42.5 Z" fill="#FFFFFF"/>
+      <!-- S -->
+      <path d="M 203 46.5 L 211.5 46.5 C 212.2 50.8 216 53.5 222.5 53.5 C 228.5 53.5 232 51 232 47.2 C 232 43.5 228.8 42 220.5 40.5 C 210 38.6 204.5 35.2 204.5 27.5 C 204.5 20 211.2 15.2 221.5 15.2 C 232 15.2 238.8 20.2 239.5 28 L 231 28 C 230.4 24.2 227 22 221.5 22 C 216 22 213 24.2 213 27.2 C 213 30.6 216.2 32 224.2 33.5 C 234.8 35.4 240.5 38.8 240.5 46.8 C 240.5 55.2 233.5 60.8 222 60.8 C 210.2 60.8 203.6 55.2 203 46.5 Z" fill="#FFFFFF"/>
+      
+      <!-- LIVE (Amber / Gold) -->
+      <!-- L -->
+      <path d="M 252 60 L 252 16 L 260.5 16 L 260.5 52.5 L 283 52.5 L 283 60 Z" fill="url(#amberGrad)"/>
+      <!-- I -->
+      <path d="M 290 60 L 290 16 L 298.5 16 L 298.5 60 Z" fill="url(#amberGrad)"/>
+      <!-- V -->
+      <path d="M 306 16 L 315.2 16 L 327.5 49.5 L 339.8 16 L 348.8 16 L 332 60 L 323 60 Z" fill="url(#amberGrad)"/>
+      <!-- E -->
+      <path d="M 355 60 L 355 16 L 387 16 L 387 23.5 L 363.5 23.5 L 363.5 34 L 383 34 L 383 41.5 L 363.5 41.5 L 363.5 52.5 L 388 52.5 L 388 60 Z" fill="url(#amberGrad)"/>
+    </g>
+    
+    
+    <!-- Subtle multi-wave harmonic lines under LIVE -->
+    <g fill="none" stroke="url(#amberFade)" stroke-width="0.9" opacity="0.75">
+      <path d="M 245 62 C 275 62, 290 73, 315 73 C 340 73, 355 60, 382 60 C 400 60, 412 68, 432 68"/>
+      <path d="M 255 65 C 282 65, 295 77, 318 77 C 342 77, 358 63, 385 63 C 402 63, 414 71, 435 71" opacity="0.6"/>
+      <path d="M 265 68 C 288 68, 300 81, 322 81 C 345 81, 360 66, 388 66 C 404 66, 416 74, 438 74" opacity="0.4"/>
+      <path d="M 275 71 C 294 71, 305 85, 325 85 C 348 85, 362 69, 390 69 C 406 69, 418 77, 440 77" opacity="0.25"/>
+    </g>
+
+    <!-- Pulse Waveform at the end -->
+    <path d="M 382 42 L 393 42 L 397 34 L 402 52 L 408 24 L 414 54 L 419 37 L 423 42 L 444 42" 
+          fill="none" stroke="url(#amberGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Glowing Live Beacon Dot above pulse -->
+    <circle cx="408" cy="13" r="10" fill="url(#amberGlow)" opacity="0.7"/>
+    <circle cx="408" cy="13" r="4.2" fill="#F8BE63"/>
+  </g>
+</svg>

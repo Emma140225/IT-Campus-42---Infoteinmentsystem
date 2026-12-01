@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 165" role="img" aria-label="Systemhaus IT Campus 42">
+  <!-- Unterzeile: SYSTEMHAUS -->
+  <text x="18" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.6" fill="#ECEEF2">SYSTEMHAUS</text>
+
+  <!-- Hauptschriftzug: IT_CAMPUS -->
+  <g fill="#ECEEF2">
+    <!-- I -->
+    <rect x="18" y="58" width="12" height="58" rx="2" />
+    <!-- T -->
+    <rect x="37" y="58" width="48" height="11" rx="2" />
+    <rect x="55" y="68" width="12" height="48" rx="2" />
+    <!-- C -->
+    <path d="M 182 76 H 169 V 70 C 169 69 168 69 167 69 H 146 C 145 69 144 69 144 70 V 104 C 144 105 145 105 146 105 H 167 C 168 105 169 105 169 104 V 98 H 182 V 107 C 182 112 178 116 173 116 H 141 C 136 116 132 112 132 107 V 67 C 132 62 136 58 141 58 H 173 C 178 58 182 62 182 67 Z" />
+    <!-- A -->
+    <path fill-rule="evenodd" d="M 209 58 H 225 L 244 116 H 231 L 227 103 H 207 L 203 116 H 190 Z M 217 70 L 210 92 H 224 Z" />
+    <!-- M -->
+    <path d="M 252 116 V 58 H 267 L 283 93 L 299 58 H 314 V 116 H 302 V 76 L 287 108 H 279 L 264 76 V 116 Z" />
+    <!-- P -->
+    <path fill-rule="evenodd" d="M 324 58 H 364 C 370 58 374 62 374 68 V 85 C 374 91 370 95 364 95 H 336 V 116 H 324 Z M 336 69 V 84 H 360 C 361 84 362 83 362 82 V 71 C 362 70 361 69 360 69 Z" />
+    <!-- U -->
+    <path d="M 382 58 H 394 V 103 C 394 104 395 105 396 105 H 418 C 419 105 420 104 420 103 V 58 H 432 V 107 C 432 112 428 116 423 116 H 391 C 386 116 382 112 382 107 Z" />
+    <!-- S -->
+    <path d="M 449 58 H 481 C 486 58 490 62 490 67 V 74 H 478 V 69 H 452 V 81 H 481 C 486 81 490 85 490 90 V 107 C 490 112 486 116 481 116 H 449 C 444 116 440 112 440 107 V 100 H 452 V 105 H 478 V 92 H 449 C 444 92 440 88 440 83 V 67 C 440 62 444 58 449 58 Z" />
+  </g>
+
+  <!-- Roter Unterstrich -->
+  <rect x="88" y="105" width="38" height="11" rx="2" fill="#C43442" />
+
+  <!-- Rote handschriftliche 42 -->
+  <g fill="none" stroke="#C43442" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 524 18 L 478 118 Q 512 114 548 111" />
+    <path d="M 534 44 L 516 154" />
+    <path d="M 548 36 C 562 14, 608 12, 610 42 C 612 68, 574 92, 548 118 Q 578 113, 608 116" />
+  </g>
+</svg>
