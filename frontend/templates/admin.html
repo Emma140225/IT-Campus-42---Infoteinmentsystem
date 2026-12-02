@@ -1,6 +1,7 @@
 <!-- admin.html | @SvSe -->
 <!DOCTYPE html>
 <html lang="de">
+<!-- Kopfbereich mit Metadaten sowie Monitor- und Admin-Stylesheets -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,9 +10,12 @@
   <link rel="stylesheet" href="/static/css/admin.css" />
 </head>
 <body class="admin-body">
+  <!-- Hintergrund-Wasserzeichen einbinden -->
   {% include "partials/campus_watermark.html" %}
 
+  <!-- Hauptcontainer der Verwaltungsseite -->
   <div class="admin-shell">
+    <!-- Kopfzeile mit Logo, Bereichstitel und Navigation zurück zum Monitor -->
     <header class="kiosk-header admin-header">
       <div class="brand" aria-label="NEXUSLIVE Verwaltung">
         {% include "partials/nexus_logo.html" %}
@@ -19,14 +23,18 @@
         <span class="admin-brand-label">Verwaltung</span>
       </div>
 
+      <!-- Navigationsleiste zurück zur Monitor-Ansicht -->
       <nav class="admin-nav" aria-label="Verwaltungsnavigation">
         <a href="/" class="admin-link-btn">Zurück zum Monitor</a>
       </nav>
     </header>
 
+    <!-- Dynamisches Feedback-Banner für Speicher- und Fehlermeldungen -->
     <div id="admin-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
 
+    <!-- Hauptbereich mit allen Konfigurations-Panels -->
     <main class="admin-main">
+      <!-- Sektion 1: Steuerung des Eilmeldungs- und Krisen-Tickers -->
       <section class="admin-panel panel-crisis" aria-labelledby="crisis-heading">
         <div class="panel-header">
           <div>
@@ -57,6 +65,7 @@
         </form>
       </section>
 
+      <!-- Sektion 2: Konfiguration der 4 Hauptkachel-Überschriften -->
       <section class="admin-panel" aria-labelledby="tiles-heading">
         <div class="panel-header">
           <div>
@@ -95,27 +104,43 @@
             </div>
           </div>
         </form>
+
+        <!-- Globales Wechsel-Intervall für den automatischen, versetzten Kachel-Wechsel -->
+        <form id="rotation-config-form" class="tile-configs-grid" style="margin-top: 1rem;" onsubmit="return false;">
+          <div class="tile-config-card">
+            <span class="slot-label">Wechsel-Intervall (Monitor)</span>
+            <div class="inline-field">
+              <label for="rotation-interval-sec">Sekunden je Kachel</label>
+              <input id="rotation-interval-sec" type="number" min="8" max="3600" step="1" value="60" required />
+            </div>
+            <span id="rotation-offset-hint" class="field-hint">Automatischer Versatz: alle 15,0 Sek. wechselt eine Kachel.</span>
+          </div>
+        </form>
       </section>
 
+      <!-- Sektion 3: Steuerung der einzelnen Datenmodule (Sichtbarkeit, Titel, Priorität) -->
       <section class="admin-panel" aria-labelledby="modules-heading">
         <div class="panel-header">
           <div>
             <h1 id="modules-heading" class="panel-title">Module steuern</h1>
-            <p class="panel-subtitle">Sichtbarkeit, Anzeigetitel, Sortierung / Priorität (kleiner = weiter vorn, Standard: 100), Abrufintervall (Standard: 3600s), Push bei Meldung und Krisen-Modus.</p>
+            <p class="panel-subtitle">Sichtbarkeit, Anzeigetitel, Sortierung / Priorität (kleiner = weiter vorn, Standard: 100), Kachel-Auswahl, Push bei Meldung und Krisen-Modus.</p>
           </div>
         </div>
 
+        <!-- Dynamisch befüllter Container für alle Modulkarten -->
         <div id="modules-container" class="modules-list" aria-live="polite">
           <p class="empty-hint">Lade Module …</p>
         </div>
       </section>
 
+      <!-- Sektion 4: Verwaltung statischer Hinweise, Ankündigungen und Geburtstage -->
       <section class="admin-panel" aria-labelledby="static-heading">
         <div class="panel-header">
           <div>
             <h2 id="static-heading" class="panel-title">Statische Hinweise &amp; Geburtstage</h2>
             <p class="panel-subtitle">Manuell gepflegte Meldungen, Haustermine, Besuchergrüße und Geburtstage.</p>
           </div>
+          <!-- Filterleiste nach Kategorie -->
           <div class="filter-bar" role="group" aria-label="Kategoriefilter">
             <button type="button" class="filter-btn is-active" data-category="all">Alle</button>
             <button type="button" class="filter-btn" data-category="birthday">Geburtstag</button>
@@ -124,7 +149,9 @@
           </div>
         </div>
 
+        <!-- Zweispaltiger Bereich: Formular links, Eintragsliste rechts -->
         <div class="static-grid">
+          <!-- Formular zum Anlegen und Bearbeiten statischer Einträge -->
           <form id="static-entry-form" class="entry-form" novalidate>
             <h3 id="form-heading" class="form-title">Neuen Eintrag anlegen</h3>
             <input type="hidden" id="entry-id" value="" />
@@ -170,6 +197,7 @@
             </div>
           </form>
 
+          <!-- Liste der vorhandenen statischen Einträge -->
           <div id="static-entries-list" class="entries-list" aria-live="polite">
             <p class="empty-hint">Lade Einträge …</p>
           </div>
@@ -178,6 +206,7 @@
     </main>
   </div>
 
+  <!-- JavaScript-Logik für das Admin-Dashboard -->
   <script src="/static/js/admin_app.js" defer></script>
 </body>
 </html>

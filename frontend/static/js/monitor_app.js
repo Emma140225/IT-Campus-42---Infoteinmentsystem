@@ -8,26 +8,34 @@
  * - Auto-Fit-Skalierung: Verkleinert den Schriftsatz automatisch bei viel Inhalt, damit nichts abschneidet
  * - Permanenter Banner unten mit 3 Eskalationsstufen & ruhiger Laufgeschwindigkeit
  */
+// Kapselt den Monitor-Code in einer sofort ausgeführten Funktion (IIFE)
 (function () {
     "use strict";
 
+    // Hilfsfunktionen aus den globalen UI-Modulen importieren
     const { createEl, initializeTheme, apiRequest } = window.NexusUI;
     const { renderSlideNode } = window.NexusTileRenderers;
 
+    // Zeit- und Seitengrößen-Konstanten für Polling, Rotation und Kachel-Inhalte
     const REFRESH_DEBOUNCE_MS = 180;
     const WATCHDOG_FALLBACK_POLL_MS = 180000; // 3 Minuten Sicherheits-Sync falls SSE unbemerkt hängt
     const ROTATION_STEP_MS = 15000; // 4 Kacheln * 15s = 60s Anzeigedauer je Kachel
     const TRANSITION_DURATION_MS = 450;
-    const ITEMS_PER_LIST_SLIDE = 2;
+    const ITEMS_PER_LIST_SLIDE = 1;
     const VGN_ITEMS_PER_SLIDE = 5;
     const PAIRS_PER_KV_SLIDE = 4;
 
+    // Titel für den Normalbetrieb des unteren Tickers
+    const TICKER_NORMAL_LABEL = "Alternative Fakten";
+
+    // Anzeigenamen für statische Eintrags-Kategorien
     const CATEGORY_LABELS = {
         birthday: "Geburtstag",
         announcement: "Haustermin",
         info: "Hinweis",
     };
 
+    // Feste Grunddefinition der vier 2x2-Themenkacheln (IDs entsprechen der Admin-Konfiguration)
     const SLOT_DEFINITIONS = [
         {
             id: "it-security-news",
@@ -35,17 +43,17 @@
             emptyText: "Aktuell liegen keine IT-Sicherheitsmeldungen oder Heise-News vor.",
         },
         {
-            id: "mobility-weather",
+            id: "canteen-events",
             title: "Mobilität & Wetter",
             emptyText: "Aktuell liegen keine VGN-Abfahrten oder Wetterdaten vor.",
         },
         {
-            id: "campus-notices",
+            id: "local-messages",
             title: "Campus-Infos & Hinweise",
             emptyText: "Aktuell sind keine Campus-Hinweise, Termine oder Geburtstage hinterlegt.",
         },
         {
-            id: "humor-satire",
+            id: "fake-news",
             title: "Humor, Satire & Witz",
             emptyText: "Aktuell sind keine Witze, Zitate oder Satire-Meldungen vorhanden.",
         },
@@ -79,6 +87,7 @@
         },
     ];
 
+    // DOM-Referenzen auf Raster, Statusanzeige, Uhr, Ticker-Banner und Theme-Schalter
     const gridElement = document.getElementById("dashboard-grid");
     const statusPillElement = document.getElementById("connection-status");
     const statusLabelElement = document.getElementById("status-label");
@@ -89,9 +98,11 @@
     const tickerContentElement = document.getElementById("ticker-content");
     const themeToggleButton = document.getElementById("theme-toggle");
 
+    // Optionaler URL-Parameter (?nina=severe|extreme) zum Testen der Warnstufen
     const urlParams = new URLSearchParams(window.location.search);
     const ninaPreviewMode = (urlParams.get("nina") || "").toLowerCase();
 
+    // Laufzeitzustand für jede der vier Kacheln initialisieren
     const slotStates = SLOT_DEFINITIONS.map((def) => ({
         id: def.id,
         title: def.title,
@@ -102,8 +113,10 @@
         transitionTimer: null,
     }));
 
+    // Globale Zustandsvariablen für Rotation, Timer, Datenabruf und SSE-Verbindung
     let nextRotationSlot = 0;
     let rotationIntervalId = null;
+    let currentRotationStepMs = ROTATION_STEP_MS;
     let watchdogIntervalId = null;
     let refreshTimer = null;
     let isFetching = false;
@@ -176,6 +189,7 @@
         const layout = String(payload.layout || "").toLowerCase();
         const sourceLabel = String(tile.display_title || tile.module_name || "");
 
+        // Listen-Layout: Einträge auf mehrere Slides aufteilen
         if (layout === "list") {
             const items = Array.isArray(payload.items) ? payload.items : [];
             if (items.length === 0) {
@@ -189,6 +203,7 @@
             }));
         }
 
+        // Schlüssel-Wert-Layout: Paare in kompakte Gruppen aufteilen
         if (layout === "key_value") {
             const entries = payload.pairs && typeof payload.pairs === "object"
                 ? Object.entries(payload.pairs)
@@ -204,10 +219,12 @@
             }));
         }
 
+        // Einzelwert-/Wetter-Layout als einzelnes Slide zurückgeben
         if (layout === "metric") {
             return [{ sourceLabel, layout: "metric", accentClass, payload }];
         }
 
+        // Warnmeldungs-Layout: Alerts auf Slides verteilen
         if (layout === "alert") {
             const alerts = Array.isArray(payload.alerts) ? payload.alerts : [];
             if (alerts.length === 0) {
@@ -248,14 +265,24 @@
         }));
     }
 
-    /** Findet die passende Routing-Regel für ein Backend-Modul (NINA läuft über den Banner). */
+    /** Ordnet ein Backend-Modul primär über target_slot aus /admin zu (Banner/NINA läuft unten). */
     function matchSlotRule(tile) {
         const name = String(tile.module_name || "").toLowerCase();
         const title = String(tile.display_title || "").toLowerCase();
-        if (name === "nina" || name.includes("bundeswarndienst")) {
+        if (tile.target_slot === "banner" || name === "nina" || name.includes("bundeswarndienst")) {
             return null;
         }
         const combined = `${name} ${title}`;
+        const isVgn = combined.includes("vgn") || combined.includes("abfahrt");
+        const configuredSlotIndex = SLOT_DEFINITIONS.findIndex((def) => def.id === tile.target_slot);
+        if (configuredSlotIndex !== -1) {
+            return {
+                slotIndex: configuredSlotIndex,
+                accentClass: configuredSlotIndex === 3 ? "accent-satire" : "",
+                itemsPerSlide: isVgn ? VGN_ITEMS_PER_SLIDE : ITEMS_PER_LIST_SLIDE,
+            };
+        }
+
         return SLOT_ROUTING_RULES.find((rule) =>
             rule.keywords.some((kw) => combined.includes(kw)),
         ) || null;
@@ -265,6 +292,7 @@
     function buildSlotDecks(tiles, staticEntries) {
         const groupedPerSlot = [[], [], [], []];
 
+        // API-Module anhand der Routing-Regeln auf ihre Ziel-Kachel verteilen
         for (const tile of tiles) {
             const rule = matchSlotRule(tile);
             if (!rule) {
@@ -280,6 +308,7 @@
             }
         }
 
+        // Statische Campus-Einträge immer in Kachel 3 (Index 2) einreihen
         const staticSlides = buildSlidesFromStaticEntries(staticEntries);
         if (staticSlides.length > 0) {
             groupedPerSlot[2].push(staticSlides);
@@ -301,20 +330,15 @@
             const header = createEl("div", "tile-header");
             const titles = createEl("div", "tile-header-titles");
             const titleEl = createEl("h2", "tile-title", slot.title);
-            const sourceEl = createEl("span", "tile-source");
             titles.appendChild(titleEl);
-            titles.appendChild(sourceEl);
-
-            const metaEl = createEl("span", "tile-meta");
             header.appendChild(titles);
-            header.appendChild(metaEl);
 
             const bodyEl = createEl("div", "tile-body");
             section.appendChild(header);
             section.appendChild(bodyEl);
             fragment.appendChild(section);
 
-            slot.dom = { section, sourceEl, metaEl, bodyEl };
+            slot.dom = { section, titleEl, bodyEl };
         }
         gridElement.replaceChildren(fragment);
     }
@@ -329,6 +353,7 @@
         }
         bodyEl.style.setProperty("--tile-font-scale", "1");
 
+        // Im nächsten Frame prüfen, ob der Inhalt überläuft, und Schrift schrittweise verkleinern
         window.requestAnimationFrame(() => {
             if (!bodyEl.isConnected || bodyEl.clientHeight <= 0) {
                 return;
@@ -346,11 +371,9 @@
         if (!slot.dom) {
             return;
         }
-        const { sourceEl, metaEl, bodyEl } = slot.dom;
+        const { bodyEl } = slot.dom;
 
         if (slot.slides.length === 0) {
-            sourceEl.textContent = "";
-            metaEl.textContent = "";
             bodyEl.style.setProperty("--tile-font-scale", "1");
             bodyEl.replaceChildren(createEl("p", "tile-empty-state", slot.emptyText));
             return;
@@ -359,11 +382,6 @@
         const safeIndex = slot.currentIndex % slot.slides.length;
         slot.currentIndex = safeIndex;
         const slide = slot.slides[safeIndex];
-
-        sourceEl.textContent = slide.sourceLabel || "";
-        metaEl.textContent = slot.slides.length > 1
-            ? `${safeIndex + 1} / ${slot.slides.length}`
-            : "";
 
         bodyEl.replaceChildren(renderSlideNode(slide, slot.emptyText));
         fitTileTypography(bodyEl);
@@ -388,7 +406,7 @@
         }, TRANSITION_DURATION_MS);
     }
 
-    /** Startet den gestaffelten Wechsel: alle 15s wechselt die nächste Kachel (60s je Kachel). */
+    /** Startet den gestaffelten Wechsel mit automatischem Versatz (Intervall / 4 Kacheln). */
     function startStaggeredRotation() {
         if (rotationIntervalId !== null) {
             return;
@@ -397,11 +415,25 @@
             const slot = slotStates[nextRotationSlot];
             nextRotationSlot = (nextRotationSlot + 1) % slotStates.length;
             advanceSlotSmoothly(slot);
-        }, ROTATION_STEP_MS);
+        }, currentRotationStepMs);
     }
 
-    /** Setzt Text und ruhige, längenabhängige Durchlaufgeschwindigkeit im Ticker-Banner. */
-    function applyTickerContent(severityClass, labelText, contentText, speedFactor = 0.28) {
+    /** Passt das gestaffelte Wechsel-Intervall dynamisch an die Admin-Vorgabe an. */
+    function applyRotationInterval(intervalSec) {
+        const safeSec = Math.max(8, Math.min(3600, Number(intervalSec) || 60));
+        const nextStepMs = Math.max(2000, Math.round((safeSec * 1000) / slotStates.length));
+        if (nextStepMs !== currentRotationStepMs) {
+            currentRotationStepMs = nextStepMs;
+            if (rotationIntervalId !== null) {
+                window.clearInterval(rotationIntervalId);
+                rotationIntervalId = null;
+            }
+        }
+        startStaggeredRotation();
+    }
+
+    /** Setzt Text und längenabhängige Durchlaufgeschwindigkeit im Ticker-Banner. */
+    function applyTickerContent(severityClass, labelText, contentText, speedFactor = 0.16) {
         const signature = `${severityClass}|${labelText}|${contentText}`;
         bannerElement.classList.remove("severity-normal", "severity-severe", "severity-extreme");
         bannerElement.classList.add(severityClass);
@@ -412,7 +444,7 @@
         }
         lastTickerSignature = signature;
 
-        const durationSec = Math.max(65, Math.round(contentText.length * speedFactor));
+        const durationSec = Math.max(25, Math.round(contentText.length * speedFactor));
         tickerContentElement.style.animationDuration = `${durationSec}s`;
         tickerContentElement.textContent = contentText;
     }
@@ -432,35 +464,60 @@
         const severeMessages = [];
         const minorAlertMessages = [];
 
+        // Manuelle Krisenmeldung aus dem Admin-Dashboard hat höchste Priorität
         if (crisisConfig && crisisConfig.is_active && typeof crisisConfig.custom_message === "string" && crisisConfig.custom_message.trim()) {
             extremeMessages.push(crisisConfig.custom_message.trim());
         }
 
+        // Alle Alert-Module (z. B. NINA) sowie im Admin als Krise markierte Module auswerten
         for (const tile of tiles) {
             const payload = tile.payload;
-            if (!payload || payload.layout !== "alert") {
+            if (!payload) {
                 continue;
             }
-            const alerts = Array.isArray(payload.alerts) ? payload.alerts : [];
-            for (const alert of alerts) {
-                const severity = String(alert.severity || "").toLowerCase();
-                const text = [alert.headline, alert.area, alert.description]
-                    .map((val) => String(val || "").trim())
-                    .filter(Boolean)
-                    .join(" – ");
-                if (!text) {
-                    continue;
+            if (payload.layout === "alert") {
+                const alerts = Array.isArray(payload.alerts) ? payload.alerts : [];
+                for (const alert of alerts) {
+                    const severity = String(alert.severity || "").toLowerCase();
+                    const text = [alert.headline, alert.area, alert.description]
+                        .map((val) => String(val || "").trim())
+                        .filter(Boolean)
+                        .join(" – ");
+                    if (!text) {
+                        continue;
+                    }
+                    if (severity === "extreme" || tile.is_crisis === true) {
+                        extremeMessages.push(text);
+                    } else if (severity === "severe") {
+                        severeMessages.push(text);
+                    } else if (severity === "moderate") {
+                        minorAlertMessages.push(`Hinweis (${alert.area || "Region"}): ${alert.headline}`);
+                    }
                 }
-                if (severity === "extreme") {
-                    extremeMessages.push(text);
-                } else if (severity === "severe") {
-                    severeMessages.push(text);
-                } else if (severity === "moderate") {
-                    minorAlertMessages.push(`Hinweis (${alert.area || "Region"}): ${alert.headline}`);
+                continue;
+            }
+
+            if (tile.is_crisis === true) {
+                if (payload.layout === "list" && Array.isArray(payload.items)) {
+                    for (const item of payload.items.slice(0, 3)) {
+                        const text = [item.primary, item.secondary]
+                            .map((val) => String(val || "").trim())
+                            .filter(Boolean)
+                            .join(" – ");
+                        if (text) {
+                            extremeMessages.push(`${tile.display_title}: ${text}`);
+                        }
+                    }
+                } else {
+                    const fallbackText = String(payload.text || payload.quote || payload.primary || "").trim();
+                    if (fallbackText) {
+                        extremeMessages.push(`${tile.display_title}: ${fallbackText}`);
+                    }
                 }
             }
         }
 
+        // Optionalen Vorschau-Modus (?nina=...) für Tests berücksichtigen
         if (extremeMessages.length === 0 && (ninaPreviewMode === "extreme" || ninaPreviewMode === "2")) {
             extremeMessages.push(
                 "KATASTROPHENALARM (BBK NINA Vorschau): Extreme Gefahrenlage im Großraum Nürnberg – Bitte Anweisungen der Einsatzkräfte beachten!",
@@ -475,48 +532,74 @@
             );
         }
 
+        // Eskalationsstufe 3: Katastrophenalarm (deutlich schneller und auffälliger)
         if (extremeMessages.length > 0) {
             applyTickerContent(
                 "severity-extreme",
                 "KATASTROPHENALARM",
                 extremeMessages.join("   +++   "),
-                0.24,
+                0.13,
             );
             return;
         }
 
+        // Eskalationsstufe 2: Ernste Warnmeldung (farblich abgesetzt in Bernstein/Orange)
         if (severeMessages.length > 0) {
             applyTickerContent(
                 "severity-severe",
                 "NINA WARNUNG",
                 severeMessages.join("   +++   "),
-                0.26,
+                0.16,
             );
             return;
         }
 
-        const normalHeadlines = [...minorAlertMessages];
+        // Eskalationsstufe 1 (Normal): Eingepflegte Witze + Module mit Ziel "banner" im N24-Stil
+        const normalHeadlines = [];
         for (const entry of staticEntries) {
-            if (entry.title) {
-                normalHeadlines.push(`${entry.title}${entry.content ? `: ${entry.content}` : ""}`);
+            const headline = String(entry.title || "").trim().toUpperCase();
+            const body = String(entry.content || "").trim();
+            const text = headline && body ? `${headline} - ${body}` : (headline || body);
+            if (text) {
+                normalHeadlines.push(text);
             }
         }
         for (const tile of tiles) {
+            if (tile.target_slot !== "banner" || !tile.payload || tile.payload.layout === "alert") {
+                continue;
+            }
             const payload = tile.payload;
-            if (payload && payload.layout === "list" && Array.isArray(payload.items)) {
-                for (const item of payload.items.slice(0, 2)) {
-                    if (item.primary) {
-                        normalHeadlines.push(`${tile.display_title}: ${item.primary}`);
+            const modHeadline = String(tile.display_title || tile.module_name || "").trim().toUpperCase();
+            if (payload.layout === "list" && Array.isArray(payload.items)) {
+                for (const item of payload.items) {
+                    const primary = String(item.primary || "").trim();
+                    const secondary = String(item.secondary || "").trim();
+                    if (primary && secondary) {
+                        normalHeadlines.push(`${primary.toUpperCase()} - ${secondary}`);
+                    } else if (primary) {
+                        normalHeadlines.push(modHeadline ? `${modHeadline} - ${primary}` : primary);
                     }
+                }
+            } else {
+                const fallbackText = String(payload.text || payload.quote || payload.primary || "").trim();
+                if (fallbackText) {
+                    normalHeadlines.push(modHeadline ? `${modHeadline} - ${fallbackText}` : fallbackText);
                 }
             }
         }
 
-        const tickerText = normalHeadlines.length > 0
-            ? normalHeadlines.join("   +++   ")
+        // Inhalte nur neu mischen, wenn sich der zugrundeliegende Datenbestand geändert hat
+        const rawSignature = [...normalHeadlines].sort().join("|");
+        if (rawSignature !== lastNormalRawSignature) {
+            lastNormalRawSignature = rawSignature;
+            currentNormalHeadlines = shuffleArray(normalHeadlines);
+        }
+
+        const tickerText = currentNormalHeadlines.length > 0
+            ? currentNormalHeadlines.join("   +++   ")
             : "IT-Campus 42 Info-Terminal – Keine aktuellen Meldungen.";
 
-        applyTickerContent("severity-normal", "INFO & NEWS", tickerText, 0.28);
+        applyTickerContent("severity-normal", TICKER_NORMAL_LABEL, tickerText, 0.16);
     }
 
     /** Aktualisiert alle vier 2x2-Kacheln und den permanenten Banner unten. */
@@ -525,12 +608,21 @@
 
         const tiles = Array.isArray(data && data.tiles) ? data.tiles : [];
         const staticEntries = Array.isArray(data && data.static_entries) ? data.static_entries : [];
+        const tileConfigs = (data && data.tile_configs && typeof data.tile_configs === "object")
+            ? data.tile_configs
+            : {};
         const decks = buildSlotDecks(tiles, staticEntries);
 
         updateEscalationBanner(tiles, staticEntries, data && data.crisis_config);
 
         for (let index = 0; index < slotStates.length; index += 1) {
             const slot = slotStates[index];
+            const configuredTitle = typeof tileConfigs[slot.id] === "string"
+                ? tileConfigs[slot.id].trim()
+                : "";
+            if (slot.dom && slot.dom.titleEl) {
+                slot.dom.titleEl.textContent = configuredTitle || slot.title;
+            }
             slot.slides = decks[index] || [];
             if (slot.slides.length > 0) {
                 slot.currentIndex = slot.currentIndex % slot.slides.length;
@@ -541,7 +633,7 @@
         }
 
         hasRenderedOnce = true;
-        startStaggeredRotation();
+        applyRotationInterval(data && data.rotation_interval_sec);
     }
 
     /** Zeigt bei fehlgeschlagenem Erstaufruf eine sachliche Meldung in allen Kacheln an. */
@@ -552,8 +644,6 @@
         ensureGridSkeleton();
         for (const slot of slotStates) {
             if (slot.dom) {
-                slot.dom.sourceEl.textContent = "";
-                slot.dom.metaEl.textContent = "";
                 slot.dom.bodyEl.replaceChildren(createEl("p", "tile-empty-state", message));
             }
         }
@@ -613,6 +703,25 @@
         loadMonitorData();
         startWatchdogFallbackTimer();
 
+        // Nach jedem abgeschlossenen Ticker-Durchlauf im Normalbetrieb die Meldungen neu mischen
+        if (tickerContentElement && bannerElement) {
+            tickerContentElement.addEventListener("animationiteration", () => {
+                if (
+                    bannerElement.classList.contains("severity-normal") &&
+                    currentNormalHeadlines.length > 1
+                ) {
+                    currentNormalHeadlines = shuffleArray(currentNormalHeadlines);
+                    applyTickerContent(
+                        "severity-normal",
+                        tickerLabelElement ? tickerLabelElement.textContent : TICKER_NORMAL_LABEL,
+                        currentNormalHeadlines.join("   +++   "),
+                        0.16,
+                    );
+                }
+            });
+        }
+
+        // Schriftgröße bei Fenstergrößenänderung neu anpassen
         window.addEventListener("resize", () => {
             for (const slot of slotStates) {
                 if (slot.dom) {
@@ -621,12 +730,14 @@
             }
         });
 
+        // Daten sofort nachladen, wenn der Tab wieder sichtbar wird
         document.addEventListener("visibilitychange", () => {
             if (!document.hidden) {
                 loadMonitorData();
             }
         });
 
+        // Echtzeit-Verbindung über Server-Sent Events (SSE) aufbauen
         if (typeof window.TerminalSSEClient === "function") {
             const sseClient = new window.TerminalSSEClient("/events", {
                 onConnectionChange: (connected) => {
@@ -653,5 +764,6 @@
         }
     }
 
+    // Anwendung beim Laden der Seite starten
     bootstrap();
 })();

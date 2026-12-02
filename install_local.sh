@@ -4,6 +4,7 @@ set -euo pipefail
 # Lokales Installations- und Startskript fuer das IT-Campus-42 Info-Terminal.
 # Richtet .env und TLS-Zertifikate ein und startet DB, Backend, Frontend und NGINX.
 
+# Pfade und Standardwerte für die lokale Einrichtung
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ENV_FILE="${PROJECT_ROOT}/.env"
 ENV_EXAMPLE_FILE="${PROJECT_ROOT}/.env.example"
@@ -13,6 +14,7 @@ SEED_FILE="${PROJECT_ROOT}/db/02-seed.sql"
 RESET_DB=false
 LOAD_SEED=false
 
+# Zeigt die verfügbaren Kommandozeilen-Optionen an
 usage() {
     cat <<EOF
 Verwendung: $(basename "$0") [OPTIONEN]
@@ -24,6 +26,7 @@ Optionen:
 EOF
 }
 
+# Wertet die übergebenen Start-Flags (--seed, --reset, --help) aus
 parse_arguments() {
     while [[ $# -gt 0 ]]; do
         case "$1" in
@@ -168,6 +171,7 @@ load_seed_data() {
     echo "      Testdaten erfolgreich eingespielt."
 }
 
+# Gibt nach dem Start die erreichbaren URLs und hilfreiche Befehle aus
 print_status_summary() {
     echo ""
     docker compose ps
@@ -184,6 +188,7 @@ print_status_summary() {
     echo "  DB neu aufsetzen: ./install_local.sh --reset --seed"
 }
 
+# Hauptablauf: Voraussetzungen prüfen, Konfiguration vorbereiten, Stack starten
 main() {
     parse_arguments "$@"
     check_prerequisites

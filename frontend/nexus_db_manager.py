@@ -2,6 +2,7 @@
 # @SvSe
 # Nexus DBManager: Asynchrone PostgreSQL-Datenbankverwaltung für NEXUSLIVE
 
+# Standard-Module, psycopg/psycopg_pool sowie interne Modelle und Stores importieren
 from __future__ import annotations
 
 import json
@@ -35,11 +36,13 @@ from core.models import (
 from core.payload_normalizer import normalize_module_payload
 from core.ui_config_store import DEFAULT_TILE_CONFIGS, UIConfigStore
 
+# Logger und Typ-Alias für Datenbankzeilen definieren
 logger = logging.getLogger(__name__)
 
 DbRow = Mapping[str, object]
 
 
+# Zentrale Datenzugriffsklasse für Monitor und Admin-Bereich
 class NexusDBManager:
     """
     Nexus DBManager – Asynchrone PostgreSQL-Datenzugriffsschicht für Monitor (/) und Admin (/admin).
@@ -48,6 +51,7 @@ class NexusDBManager:
     über UIConfigStore.
     """
 
+    # Initialisiert Konfiguration, UI-Store, optionalen Event-Callback und Pool-Referenz
     def __init__(
         self,
         config: DatabaseConfig | None = None,
@@ -59,11 +63,13 @@ class NexusDBManager:
         self._on_config_updated: Callable[[dict[str, Any]], None] | None = on_config_updated
         self._pool: AsyncConnectionPool | None = None
 
+    # Öffnet den asynchronen PostgreSQL-Verbindungspool (idempotent)
     async def connect(self) -> None:
         """Öffnet den asynchronen Datenbank-Pool beim Start von FastAPI."""
         if self._pool is not None:
             return
 
+        # Pool mit dict_row-Factory konfigurieren (noch nicht geöffnet)
         pool = AsyncConnectionPool(
             conninfo=self._config.build_dsn(),
             min_size=self._config.min_pool_size,
@@ -72,6 +78,7 @@ class NexusDBManager:
             open=False,
             kwargs={"row_factory": dict_row},
         )
+        # Pool öffnen und bei Verbindungsproblemen sauber wieder schließen
         try:
             await pool.open(wait=True, timeout=self._config.connection_timeout_seconds)
             self._pool = pool
@@ -86,6 +93,7 @@ class NexusDBManager:
                 f"PostgreSQL-Verbindungspool konnte nicht geöffnet werden: {exc}"
             ) from exc
 
+    # Schließt den Verbindungspool beim Herunterfahren der Anwendung
     async def close(self) -> None:
         """Schließt alle offenen Pool-Verbindungen."""
         if self._pool is None:
@@ -94,12 +102,14 @@ class NexusDBManager:
         self._pool = None
         logger.info("NexusDBManager Pool geschlossen.")
 
+    # Stellt sicher, dass ein aktiver Pool vorhanden ist (öffnet ihn bei Bedarf automatisch)
     async def _require_pool(self) -> AsyncConnectionPool:
         if self._pool is None:
             await self.connect()
         assert self._pool is not None
         return self._pool
 
+    # Lädt alle aktiven Monitor-Kacheln aus der Datenbank-View und normalisiert deren Payloads
     async def get_active_tiles(self) -> list[MonitorTileRecord]:
         """Liest alle aktiven Kacheln sortiert aus v_active_monitor_tiles."""
         query = """
@@ -109,6 +119,7 @@ class NexusDBManager:
         rows = await self._fetch_all(query, ())
         tiles: list[MonitorTileRecord] = []
 
+        # Jede Zeile in ein MonitorTileRecord umwandeln; fehlerhafte Payloads überspringen
         for row in rows:
             try:
                 tiles.append(self._map_monitor_tile_row(row))
@@ -118,6 +129,7 @@ class NexusDBManager:
 
         return tiles
 
+    # Lädt die historischen Ringpuffer-Slots (0..2) eines bestimmten Moduls
     async def get_module_history(self, module_name: str) -> list[HistoricalSlotRecord]:
         """Liest die letzten bis zu 3 Ringpuffer-Slots eines Moduls aus module_data."""
         query = """
@@ -129,6 +141,7 @@ class NexusDBManager:
         rows = await self._fetch_all(query, (module_name,))
         history: list[HistoricalSlotRecord] = []
 
+        # Gültige historische Slots sammeln und defekte Einträge nur protokollieren
         for row in rows:
             try:
                 history.append(self._map_historical_slot_row(row))
@@ -141,6 +154,7 @@ class NexusDBManager:
 
         return history
 
+    # Lädt alle registrierten Module inkl. ihrer UI-Einstellungen für das Admin-Dashboard
     async def get_all_modules(self) -> list[ModuleConfigRecord]:
         """Liest alle registrierten Module aus modules für das Admin-Dashboard."""
         query = """
@@ -152,12 +166,14 @@ class NexusDBManager:
         rows = await self._fetch_all(query, ())
         return [self._map_module_config_row(row) for row in rows]
 
+    # Aktualisiert DB-Felder eines Moduls in PostgreSQL sowie UI-Felder im UIConfigStore
     async def update_module_config(
         self,
         module_name: str,
         update_data: ModuleConfigUpdate,
     ) -> ModuleConfigRecord:
         """Aktualisiert Modul-Einstellungen in PostgreSQL und UI-Optionen im UIConfigStore."""
+        # SQL-SET-Klauseln bauen und prüfen, ob der DB-Trigger ohnehin ein NOTIFY auslöst
         assignments, params = self._build_module_update_clauses(update_data)
         db_trigger_fires = any(
             field is not None
@@ -168,6 +184,7 @@ class NexusDBManager:
             )
         )
 
+        # Falls DB-Spalten geändert wurden, UPDATE ausführen; sonst aktuellen Datensatz laden
         if assignments:
             assignments.append("updated_at = NOW()")
             params.append(module_name)
@@ -184,6 +201,7 @@ class NexusDBManager:
         else:
             row = await self._fetch_single_module_row(module_name)
 
+        # Ergänzende UI-Optionen im JSON-Store aktualisieren
         ui_changed = self._ui_store.update_module_ui_settings(
             module_name,
             target_slot=update_data.target_slot,
@@ -191,6 +209,7 @@ class NexusDBManager:
             is_crisis=update_data.is_crisis,
         )
 
+        # Wenn sich nur UI-Optionen geändert haben, manuell ein config_updated-Event senden
         if ui_changed and not db_trigger_fires:
             await self._notify_config_updated(
                 module_name=module_name,
@@ -199,6 +218,7 @@ class NexusDBManager:
 
         return self._map_module_config_row(row)
 
+    # Lädt alle aktiven und heute gültigen statischen Einträge für den Monitor
     async def get_active_static_entries(self) -> list[StaticEntryRecord]:
         """Liest alle aktuell gültigen und aktiven Hinweise/Geburtstage aus static_entries."""
         query = """
@@ -212,6 +232,7 @@ class NexusDBManager:
         rows = await self._fetch_all(query, ())
         return [self._map_static_entry_row(row) for row in rows]
 
+    # Lädt sämtliche statischen Einträge (auch inaktive/abgelaufene) für das Admin-Dashboard
     async def get_all_static_entries(self) -> list[StaticEntryRecord]:
         """Liest alle Einträge aus static_entries (inkl. inaktiver) für /admin."""
         query = """
@@ -222,12 +243,15 @@ class NexusDBManager:
         rows = await self._fetch_all(query, ())
         return [self._map_static_entry_row(row) for row in rows]
 
+    # Legt einen neuen statischen Eintrag an und prüft vorher die Datumsreihenfolge
     async def create_static_entry(self, entry_data: StaticEntryCreate) -> StaticEntryRecord:
         """Legt einen neuen Eintrag in static_entries an."""
+        # Startdatum auf heute setzen, falls keines angegeben wurde, und Enddatum prüfen
         effective_valid_from = entry_data.valid_from or date.today()
         if entry_data.valid_until is not None and entry_data.valid_until < effective_valid_from:
             raise ValueError("valid_until darf nicht vor valid_from liegen.")
 
+        # Datensatz einfügen und die erzeugte Zeile direkt zurückgeben
         query = """
             INSERT INTO static_entries (category, title, content, valid_from, valid_until, is_active)
             VALUES (%s, %s, %s, %s, %s, %s)
@@ -245,12 +269,14 @@ class NexusDBManager:
         assert row is not None
         return self._map_static_entry_row(row)
 
+    # Aktualisiert einen bestehenden statischen Eintrag und validiert den resultierenden Zeitraum
     async def update_static_entry(
         self,
         entry_id: int,
         update_data: StaticEntryUpdate,
     ) -> StaticEntryRecord:
         """Bearbeitet einen bestehenden Eintrag in static_entries und prüft den Datumsbereich."""
+        # Schnelle Vorabprüfung, wenn beide Datumsgrenzen im Update enthalten sind
         if (
             not update_data.clear_valid_until
             and update_data.valid_from is not None
@@ -259,10 +285,12 @@ class NexusDBManager:
         ):
             raise ValueError("valid_until darf nicht vor valid_from liegen.")
 
+        # SQL-Update-Felder zusammenstellen; bei leerem Update nur aktuellen Datensatz liefern
         assignments, params = self._build_static_update_clauses(update_data)
         if not assignments:
             return await self._fetch_single_static_entry(entry_id)
 
+        # Bei Teil-Änderung von valid_from oder valid_until gegen den Bestand in der DB prüfen
         if update_data.valid_from is not None or (
             update_data.valid_until is not None and not update_data.clear_valid_until
         ):
@@ -287,6 +315,7 @@ class NexusDBManager:
             ):
                 raise ValueError("valid_until darf nicht vor valid_from liegen.")
 
+        # SQL-UPDATE ausführen und Ergebnis mappen
         params.append(entry_id)
         query = f"""
             UPDATE static_entries
@@ -299,6 +328,7 @@ class NexusDBManager:
             raise RecordNotFoundError(f"Statischer Eintrag mit ID {entry_id} nicht gefunden.")
         return self._map_static_entry_row(row)
 
+    # Löscht einen statischen Eintrag dauerhaft anhand seiner ID
     async def delete_static_entry(self, entry_id: int) -> None:
         """Löscht einen Eintrag dauerhaft aus static_entries."""
         query = "DELETE FROM static_entries WHERE id = %s RETURNING id;"
@@ -306,20 +336,36 @@ class NexusDBManager:
         if row is None:
             raise RecordNotFoundError(f"Statischer Eintrag mit ID {entry_id} nicht gefunden.")
 
+    # Gibt die aktuellen Kachel-Überschriften aus dem UIConfigStore zurück
     async def get_tile_configs(self) -> dict[str, str]:
         """Liest die Kachel-Überschriften aus dem UIConfigStore."""
         return self._ui_store.get_tile_configs()
 
+    # Speichert neue Kachel-Überschriften und benachrichtigt verbundene Monitore
     async def update_tile_configs(self, configs: dict[str, str]) -> dict[str, str]:
         """Speichert die neuen Kachel-Überschriften und benachrichtigt verbundene Monitore."""
         updated = self._ui_store.update_tile_configs(configs)
         await self._notify_config_updated(module_name="*", is_active=True)
         return updated
 
+    # Gibt das konfigurierte Kachel-Wechsel-Intervall aus dem UIConfigStore zurück
+    async def get_rotation_interval_sec(self) -> int:
+        """Liest das Kachel-Wechsel-Intervall in Sekunden aus dem UIConfigStore."""
+        return self._ui_store.get_rotation_interval_sec()
+
+    # Speichert das Kachel-Wechsel-Intervall und benachrichtigt verbundene Monitore
+    async def update_rotation_interval_sec(self, interval_sec: int) -> int:
+        """Speichert das Kachel-Wechsel-Intervall und benachrichtigt verbundene Monitore."""
+        updated = self._ui_store.update_rotation_interval_sec(interval_sec)
+        await self._notify_config_updated(module_name="*", is_active=True)
+        return updated
+
+    # Gibt die globale Krisen-Konfiguration aus dem UIConfigStore zurück
     async def get_crisis_config(self) -> CrisisConfigRecord:
         """Liest die globale Krisen- und Eilmeldungs-Konfiguration aus dem UIConfigStore."""
         return self._ui_store.get_crisis_config()
 
+    # Speichert Änderungen an der Krisen-Konfiguration und stößt bei Bedarf ein Push-Event an
     async def update_crisis_config(self, update_data: CrisisConfigUpdate) -> CrisisConfigRecord:
         """Aktualisiert die globale Krisen- und Eilmeldungs-Konfiguration."""
         updated = self._ui_store.update_crisis_config(update_data)
@@ -327,6 +373,7 @@ class NexusDBManager:
             await self._notify_config_updated(module_name="*", is_active=True)
         return updated
 
+    # Sendet ein config_updated-Signal über PostgreSQL NOTIFY oder den lokalen Callback
     async def _notify_config_updated(self, module_name: str, is_active: bool) -> None:
         """Sendet ein config_updated-Event über PostgreSQL NOTIFY oder den lokalen Push-Callback."""
         payload = {
@@ -334,6 +381,7 @@ class NexusDBManager:
             "module": module_name,
             "is_active": is_active,
         }
+        # Bevorzugt über die bestehende Datenbankverbindung per pg_notify publizieren
         if self._pool is not None:
             try:
                 async with self._pool.connection() as connection:
@@ -347,9 +395,11 @@ class NexusDBManager:
             except psycopg.Error as exc:
                 logger.warning("Konnte pg_notify nicht senden, nutze lokalen Callback: %s", exc)
 
+        # Fallback für Tests oder wenn kein DB-Pool aktiv ist
         if self._on_config_updated is not None:
             self._on_config_updated(payload)
 
+    # Lädt eine einzelne Modul-Zeile aus der Tabelle modules oder wirft RecordNotFoundError
     async def _fetch_single_module_row(self, module_name: str) -> DbRow:
         query = """
             SELECT module_name, display_title, is_active, display_order,
@@ -362,10 +412,12 @@ class NexusDBManager:
             raise RecordNotFoundError(f"Modul '{module_name}' wurde nicht gefunden.")
         return rows[0]
 
+    # Lädt und mappt ein einzelnes Modul als ModuleConfigRecord
     async def _fetch_single_module(self, module_name: str) -> ModuleConfigRecord:
         row = await self._fetch_single_module_row(module_name)
         return self._map_module_config_row(row)
 
+    # Lädt und mappt einen einzelnen statischen Eintrag anhand seiner ID
     async def _fetch_single_static_entry(self, entry_id: int) -> StaticEntryRecord:
         query = """
             SELECT id, category, title, content, valid_from, valid_until, is_active, created_at
@@ -377,6 +429,7 @@ class NexusDBManager:
             raise RecordNotFoundError(f"Statischer Eintrag mit ID {entry_id} nicht gefunden.")
         return self._map_static_entry_row(rows[0])
 
+    # Führt eine lesende SQL-Abfrage aus und liefert alle Ergebniszeilen
     async def _fetch_all(self, query: str, params: tuple[object, ...]) -> list[DbRow]:
         pool = await self._require_pool()
         try:
@@ -388,6 +441,7 @@ class NexusDBManager:
             logger.error("PostgreSQL-Lesefehler: %s", exc)
             raise DatabaseConnectionError(f"Datenbank-Lesefehler: {exc}") from exc
 
+    # Führt ein schreibendes SQL-Statement in einer Transaktion aus und gibt eine Zeile zurück
     async def _execute_returning_one(
         self,
         query: str,
@@ -404,6 +458,7 @@ class NexusDBManager:
             logger.error("PostgreSQL-Schreibfehler: %s", exc)
             raise DatabaseConnectionError(f"Datenbank-Schreibfehler: {exc}") from exc
 
+    # Baut die dynamischen SQL-SET-Ausdrücke und Parameter für Modul-Updates
     @staticmethod
     def _build_module_update_clauses(
         update_data: ModuleConfigUpdate,
@@ -426,6 +481,7 @@ class NexusDBManager:
 
         return assignments, params
 
+    # Baut die dynamischen SQL-SET-Ausdrücke und Parameter für Updates statischer Einträge
     @staticmethod
     def _build_static_update_clauses(
         update_data: StaticEntryUpdate,
@@ -456,6 +512,7 @@ class NexusDBManager:
 
         return assignments, params
 
+    # Stellt sicher, dass ein gelesener Payload ein JSON-Objekt (dict) mit String-Schlüsseln ist
     @staticmethod
     def _ensure_json_object(raw_payload: object, module_name: str) -> JsonObject:
         if not isinstance(raw_payload, dict):
@@ -467,6 +524,7 @@ class NexusDBManager:
             checked[str(key)] = value  # type: ignore[assignment]
         return checked
 
+    # Wandelt eine DB-Zeile aus v_active_monitor_tiles inkl. UI-Settings in ein MonitorTileRecord um
     def _map_monitor_tile_row(self, row: DbRow) -> MonitorTileRecord:
         module_name = str(row["module_name"])
         display_title = str(row["display_title"])
@@ -474,6 +532,7 @@ class NexusDBManager:
         if not isinstance(fetched_at, datetime):
             raise PayloadValidationError(f"Ungültiges fetched_at bei Modul '{module_name}'.")
 
+        # Payload normalisieren und ergänzende UI-Flags aus dem Store laden
         raw_payload = self._ensure_json_object(row["payload"], module_name)
         normalized_payload = normalize_module_payload(raw_payload, module_name, fetched_at)
         target_slot, push_on_event, is_crisis = self._ui_store.get_module_ui_settings(
@@ -493,6 +552,7 @@ class NexusDBManager:
             fetched_at=fetched_at,
         )
 
+    # Wandelt eine DB-Zeile aus module_data in ein HistoricalSlotRecord um
     def _map_historical_slot_row(self, row: DbRow) -> HistoricalSlotRecord:
         module_name = str(row["module_name"])
         fetched_at = row["fetched_at"]
@@ -509,6 +569,7 @@ class NexusDBManager:
             fetched_at=fetched_at,
         )
 
+    # Wandelt eine DB-Zeile aus modules inkl. UI-Settings in ein ModuleConfigRecord um
     def _map_module_config_row(self, row: DbRow) -> ModuleConfigRecord:
         updated_at = row["updated_at"]
         if not isinstance(updated_at, datetime):
@@ -534,8 +595,10 @@ class NexusDBManager:
             updated_at=updated_at,
         )
 
+    # Wandelt eine DB-Zeile aus static_entries in ein StaticEntryRecord um
     @staticmethod
     def _map_static_entry_row(row: DbRow) -> StaticEntryRecord:
+        # Datums- und Zeitstempeltypen prüfen
         valid_from = row["valid_from"]
         valid_until = row["valid_until"]
         created_at = row["created_at"]
@@ -544,6 +607,7 @@ class NexusDBManager:
         if valid_until is not None and not isinstance(valid_until, date):
             raise DatabaseConnectionError("Ungültiges valid_until in static_entries.")
 
+        # Kategorie auf die erlaubten Literal-Werte abbilden
         category_raw = str(row["category"])
         category: StaticEntryCategory
         if category_raw == "birthday":
@@ -553,6 +617,7 @@ class NexusDBManager:
         else:
             category = "info"
 
+        # Validiertes Datensatz-Objekt zurückgeben
         return StaticEntryRecord(
             id=int(str(row["id"])),
             category=category,

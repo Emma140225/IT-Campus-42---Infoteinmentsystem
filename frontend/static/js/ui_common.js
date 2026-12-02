@@ -3,9 +3,11 @@
  * Gemeinsame Basis-Helfer für Monitor (/) und Admin-Dashboard (/admin):
  * XSS-sichere DOM-Erzeugung, Theme-Steuerung, Zeitformatierung und API-Requests.
  */
+// Kapselt alle UI-Basisfunktionen in einer IIFE, um den globalen Namensraum sauber zu halten
 (function (global) {
     "use strict";
 
+    // Schlüssel für die Speicherung des gewählten Farbschemas im localStorage
     const THEME_STORAGE_KEY = "nexuslive_theme";
 
     /** Erzeugt ein DOM-Element mit optionaler CSS-Klasse und sicherem Textinhalt. */
@@ -65,8 +67,10 @@
             }
         }
 
+        // Gewähltes Theme anwenden (ohne direkt zu speichern)
         applyTheme(initialTheme, toggleButton, false);
 
+        // Klick-Handler für den Theme-Umschalter registrieren
         if (toggleButton) {
             toggleButton.addEventListener("click", () => {
                 const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -145,6 +149,7 @@
         return response.json();
     }
 
+    // Öffentliche API für Monitor- und Admin-Skripte exportieren
     global.NexusUI = {
         createEl,
         applyTheme,
