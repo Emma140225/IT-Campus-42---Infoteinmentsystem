@@ -124,3 +124,9 @@ class TerminalSSEClient {
 
 // Klasse global im Browser-Window-Objekt bereitstellen
 window.TerminalSSEClient = TerminalSSEClient;
+
+window.addEventListener('pagehide', () => {
+       if (window.sseClient && window.sseClient.eventSource) {
+           window.sseClient.eventSource.close();
+       }
+   });
