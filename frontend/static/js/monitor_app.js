@@ -433,7 +433,15 @@
         slot.dom.bodyEl.classList.add("is-transitioning");
         slot.transitionTimer = window.setTimeout(() => {
             slot.transitionTimer = null;
-            slot.currentIndex = (slot.currentIndex + 1) % slot.slides.length;
+            if (slot.id === "fake-news" && slot.slides.length > 1) {
+                let nextIndex = Math.floor(Math.random() * (slot.slides.length - 1));
+                if (nextIndex >= slot.currentIndex) {
+                    nextIndex += 1;
+                }
+                slot.currentIndex = nextIndex;
+            } else if (slot.slides.length > 0) {
+                slot.currentIndex = (slot.currentIndex + 1) % slot.slides.length;
+            }
             renderSlotContent(slot);
             slot.dom.bodyEl.classList.remove("is-transitioning");
         }, TRANSITION_DURATION_MS);
@@ -656,9 +664,14 @@
             if (slot.dom && slot.dom.titleEl) {
                 slot.dom.titleEl.textContent = configuredTitle || slot.title;
             }
+            const hadSlides = slot.slides.length > 0;
             slot.slides = decks[index] || [];
             if (slot.slides.length > 0) {
-                slot.currentIndex = slot.currentIndex % slot.slides.length;
+                if (!hadSlides && slot.id === "fake-news" && slot.slides.length > 1) {
+                    slot.currentIndex = Math.floor(Math.random() * slot.slides.length);
+                } else {
+                    slot.currentIndex = slot.currentIndex % slot.slides.length;
+                }
             } else {
                 slot.currentIndex = 0;
             }
