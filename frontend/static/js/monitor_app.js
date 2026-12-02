@@ -26,7 +26,7 @@
     const PAIRS_PER_KV_SLIDE = 4;
 
     // Titel für den Normalbetrieb des unteren Tickers
-    const TICKER_NORMAL_LABEL = "Alternative Fakten";
+    const TICKER_NORMAL_LABEL = "News";
 
     // Anzeigenamen für statische Eintrags-Kategorien
     const CATEGORY_LABELS = {
@@ -609,7 +609,7 @@
 
         const tickerText = currentNormalHeadlines.length > 0
             ? currentNormalHeadlines.join("   +++   ")
-            : "IT-Campus 42 Info-Terminal – Keine aktuellen Meldungen.";
+            : "NEXUS LIVE – Keine aktuellen Meldungen.";
 
         applyTickerContent("severity-normal", TICKER_NORMAL_LABEL, tickerText, 0.16);
     }
