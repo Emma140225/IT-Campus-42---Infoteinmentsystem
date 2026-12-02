@@ -38,28 +38,25 @@
       <section class="admin-panel panel-crisis" aria-labelledby="crisis-heading">
         <div class="panel-header">
           <div>
-            <h2 id="crisis-heading" class="panel-title">🚨 Eilmeldung &amp; Krisen-Ticker (N24-Format)</h2>
-            <p class="panel-subtitle">Schaltet den roten Eilmeldungsticker am unteren Rand des Monitors („Wichtige Eilmeldung“). Bereich bleibt automatisch frei, wenn keine Meldung aktiv ist.</p>
+            <h2 id="crisis-heading" class="panel-title">Krisen-Ticker</h2>
+            <p class="panel-subtitle">Schaltet den roten Eilmeldungsticker am unteren Rand des Monitors („Wichtige Eilmeldung“) von Hand ein.</p>
           </div>
+          <label class="checkbox-field checkbox-crisis">
+            <input id="crisis-is-active" type="checkbox" />
+            <span id="crisis-active-label" class="label-bold">Deaktiviert</span>
+          </label>
         </div>
 
         <form id="crisis-config-form" class="crisis-config-grid" onsubmit="return false;">
           <div class="crisis-card">
-            <div class="crisis-toggles">
-              <label class="checkbox-field checkbox-crisis">
-                <input id="crisis-is-active" type="checkbox" />
-                <span class="label-bold">Krisenmeldung aktivieren (N24-Ticker auf Monitor anzeigen)</span>
-              </label>
-              <label class="checkbox-field">
-                <input id="crisis-push-on-event" type="checkbox" checked />
-                <span>Wenn Meldung dann pushen (Sofortige Echtzeit-Übertragung)</span>
-              </label>
-            </div>
-
             <div class="form-field">
               <label for="crisis-custom-message">Eilmeldungs-Text (Individuelle Durchsage)</label>
               <input id="crisis-custom-message" type="text" maxlength="300" placeholder="z. B. Feueralarm Probebetrieb im Gebäude B! (Leer lassen für automatische Warnungen aus Krisen-Modulen)" />
-              <span class="field-hint">Wird im N24-Ticker als roter Fettschrift-Lauftext mit hellem/dunklem Pulsiereffekt dargestellt. Alle Eingaben werden sofort automatisch gespeichert.</span>
+              <span class="field-hint">Wird im Eilmeldungs-Ticker als roter Fettschrift-Lauftext mit hellem/dunklem Pulsiereffekt dargestellt. Mit Klick auf „Eilmeldung übermitteln“ wird der Text an alle Monitore gesendet.</span>
+            </div>
+
+            <div class="form-actions">
+              <button id="crisis-send-btn" class="btn btn-primary" type="button">Eilmeldung übermitteln</button>
             </div>
           </div>
         </form>
@@ -123,7 +120,7 @@
         <div class="panel-header">
           <div>
             <h1 id="modules-heading" class="panel-title">Module steuern</h1>
-            <p class="panel-subtitle">Sichtbarkeit, Anzeigetitel, Sortierung / Priorität (kleiner = weiter vorn, Standard: 100), Kachel-Auswahl, Push bei Meldung und Krisen-Modus.</p>
+            <p class="panel-subtitle">Sichtbarkeit, Anzeigetitel, Kachel-Auswahl, Push bei Meldung und Krisen-Modus.</p>
           </div>
         </div>
 
