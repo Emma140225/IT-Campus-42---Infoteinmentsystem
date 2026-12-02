@@ -26,7 +26,7 @@
     const PAIRS_PER_KV_SLIDE = 4;
 
     // Titel für den Normalbetrieb des unteren Tickers
-    const TICKER_NORMAL_LABEL = "Alternative Fakten";
+    const TICKER_NORMAL_LABEL = "News";
 
     // Anzeigenamen für statische Eintrags-Kategorien
     const CATEGORY_LABELS = {
