@@ -74,7 +74,7 @@
             itemsPerSlide: VGN_ITEMS_PER_SLIDE, // Immer die nächsten 5 Busse/Abfahrten gemeinsam
         },
         {
-            slotIndex: 1,
+            slotIndex: 2,
             keywords: ["weather", "wetter"],
             accentClass: "",
             itemsPerSlide: ITEMS_PER_LIST_SLIDE,
@@ -123,6 +123,8 @@
     let hasRenderedOnce = false;
     let sseConnected = false;
     let lastTickerSignature = "";
+    let lastNormalRawSignature = "";
+    let currentNormalHeadlines = [];
 
     /** Aktualisiert Uhrzeit und Datum im Header in der Zeitzone Europe/Berlin. */
     function updateClock() {
@@ -163,6 +165,16 @@
             chunks.push(items.slice(index, index + chunkSize));
         }
         return chunks;
+    }
+
+    /** Mischt eine Kopie eines Arrays zufällig (Fisher-Yates). */
+    function shuffleArray(items) {
+        const copy = [...items];
+        for (let index = copy.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+        }
+        return copy;
     }
 
     /** Verwebt mehrere Slide-Listen reihum (Round-Robin), damit jede Quelle regelmäßig dran kommt. */
