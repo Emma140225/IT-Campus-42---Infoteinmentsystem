@@ -4,15 +4,18 @@
  * Kachel-Überschriften, Krisen-Konfiguration (N24-Ticker) sowie statische Hinweise
  * über /api/admin/* mit vollständigem Auto-Save (ohne Speichern-Buttons).
  */
+// Kapselt den gesamten Code in einer sofort ausgeführten Funktion (IIFE), um globale Variablen zu vermeiden
 (function () {
     "use strict";
 
+    // Anzeigenamen für die Kategorien der statischen Einträge
     const CATEGORY_LABELS = {
         birthday: "Geburtstag",
         announcement: "Ankündigung",
         info: "Hinweis",
     };
 
+    // DOM-Element für Status- und Fehlermeldungen oben auf der Seite
     const feedbackBanner = document.getElementById("admin-feedback");
 
     // Krisen-Konfiguration
@@ -21,10 +24,12 @@
     const crisisPushOnEventInput = document.getElementById("crisis-push-on-event");
     const crisisSaveStatus = document.getElementById("crisis-save-status");
 
-    // Kachel-Überschriften
+    // Kachel-Überschriften & Wechsel-Intervall
     const tileConfigsForm = document.getElementById("tile-configs-form");
     const tileConfigInputs = Array.from(document.querySelectorAll("#tile-configs-form input[data-slot]"));
     const tileConfigsStatus = document.getElementById("tile-configs-status");
+    const rotationIntervalInput = document.getElementById("rotation-interval-sec");
+    const rotationOffsetHint = document.getElementById("rotation-offset-hint");
 
     // Module
     const modulesContainer = document.getElementById("modules-container");
@@ -45,6 +50,7 @@
     const entrySubmitButton = document.getElementById("entry-submit-btn");
     const entryCancelButton = document.getElementById("entry-cancel-btn");
 
+    // Zustandsvariablen für statische Einträge, aktiven Filter und Debounce-Timer
     let allStaticEntries = [];
     let activeCategoryFilter = "all";
     let editingOriginalValidUntil = null;
@@ -76,6 +82,7 @@
         feedbackBanner.classList.remove("hidden", "feedback-success", "feedback-error");
         feedbackBanner.classList.add(type === "error" ? "feedback-error" : "feedback-success");
 
+        // Erfolgsmeldungen nach 5 Sekunden automatisch wieder ausblenden
         if (type !== "error") {
             feedbackTimer = window.setTimeout(() => {
                 feedbackBanner.classList.add("hidden");
@@ -119,6 +126,7 @@
             // Antwort enthält kein JSON
         }
 
+        // Bekannte HTTP-Statuscodes in verständliche Meldungen übersetzen
         if (detail) {
             return `Fehler (${response.status}): ${detail}`;
         }
@@ -158,6 +166,7 @@
        1. KRISEN- & EILMELDUNGS-KONFIGURATION (AUTO-SAVE)
        ========================================================================== */
 
+    // Timer für verzögertes Auto-Save der Krisen-Konfiguration
     let crisisDebounceTimer = null;
 
     /** Lädt die aktuelle Krisen-Konfiguration. */
@@ -206,6 +215,7 @@
         }
     }
 
+    // Event-Handler für die Eingabefelder der Krisen-Konfiguration registrieren
     function bindCrisisEvents() {
         if (crisisIsActiveInput) {
             crisisIsActiveInput.addEventListener("change", saveCrisisConfigAuto);
@@ -214,6 +224,7 @@
             crisisPushOnEventInput.addEventListener("change", saveCrisisConfigAuto);
         }
         if (crisisCustomMessageInput) {
+            // Texteingabe entprellen (500 ms warten), beim Verlassen sofort speichern
             crisisCustomMessageInput.addEventListener("input", () => {
                 if (crisisDebounceTimer !== null) {
                     window.clearTimeout(crisisDebounceTimer);
@@ -228,7 +239,55 @@
        2. KACHEL-ÜBERSCHRIFTEN (AUTO-SAVE)
        ========================================================================== */
 
+        // Timer für verzögertes Auto-Save der Kachel-Überschriften und des Wechsel-Intervalls
     let tileConfigsDebounce = null;
+    let rotationDebounce = null;
+
+    /** Aktualisiert den Hinweistext für den automatischen Versatz (Intervall / 4 Kacheln). */
+    function updateRotationOffsetHint(intervalSec) {
+        if (!rotationOffsetHint) {
+            return;
+        }
+        const safeSec = Number.isFinite(intervalSec) && intervalSec >= 8 ? intervalSec : 60;
+        const offsetSec = (safeSec / 4).toFixed(1).replace(".", ",");
+        rotationOffsetHint.textContent = `Automatischer Versatz: alle ${offsetSec} Sek. wechselt eine Kachel.`;
+    }
+
+    /** Lädt das konfigurierte Wechsel-Intervall vom Backend. */
+    async function loadRotationConfig() {
+        if (!rotationIntervalInput) {
+            return;
+        }
+        try {
+            const cfg = await apiRequest("/api/admin/rotation-config");
+            const val = Number.parseInt(cfg.rotation_interval_sec, 10) || 60;
+            rotationIntervalInput.value = String(val);
+            updateRotationOffsetHint(val);
+        } catch (error) {
+            showFeedback(`Wechsel-Intervall konnte nicht geladen werden: ${error.message}`, "error");
+        }
+    }
+
+    /** Speichert das Wechsel-Intervall automatisch per PUT. */
+    async function saveRotationConfigAuto() {
+        if (!rotationIntervalInput) {
+            return;
+        }
+        const val = Number.parseInt(rotationIntervalInput.value, 10);
+        if (!Number.isInteger(val) || val < 8 || val > 3600) {
+            return;
+        }
+        updateRotationOffsetHint(val);
+        try {
+            const saved = await apiRequest("/api/admin/rotation-config", {
+                method: "PUT",
+                body: JSON.stringify({ rotation_interval_sec: val }),
+            });
+            updateRotationOffsetHint(saved.rotation_interval_sec);
+        } catch (error) {
+            showFeedback(`Fehler beim Speichern des Wechsel-Intervalls: ${error.message}`, "error");
+        }
+    }
 
     /** Lädt die konfigurierten Kachel-Überschriften und befüllt das Formular. */
     async function loadTileConfigs() {
@@ -283,6 +342,7 @@
         }
     }
 
+    // Event-Handler für alle Kachel-Überschriften-Felder registrieren
     function bindTileConfigsEvents() {
         for (const input of tileConfigInputs) {
             input.addEventListener("input", () => {
@@ -301,12 +361,14 @@
 
     /** Baut eine bearbeitbare Zeile für ein einzelnes Modul (ohne Speichern-Button). */
     function buildModuleRow(moduleRecord) {
+        // CSS-Klassen je nach Aktiv- und Krisenstatus zusammenstellen
         const classes = [
             "module-row",
             moduleRecord.is_active ? "is-active" : "",
             moduleRecord.is_crisis ? "is-crisis" : "",
         ].filter(Boolean).join(" ");
 
+        // Formular-Zeile anlegen und klassisches Absenden per Enter verhindern
         const row = createEl("form", classes);
         row.onsubmit = () => false;
 
@@ -367,6 +429,7 @@
             { id: "canteen-events", name: "Kachel 2 (oben rechts)" },
             { id: "local-messages", name: "Kachel 3 (unten links)" },
             { id: "fake-news", name: "Kachel 4 (unten rechts)" },
+            { id: "banner", name: "Banner (Ticker unten)" },
         ];
         const currentSlot = moduleRecord.target_slot || "it-security-news";
         for (const optDef of slotOptions) {
@@ -380,22 +443,6 @@
         slotField.appendChild(slotLabel);
         slotField.appendChild(slotSelect);
         row.appendChild(slotField);
-
-        // Intervall (Sekunden, DB-Standard: 3600)
-        const pollId = `mod-poll-${moduleRecord.module_name}`;
-        const pollField = createEl("div", "inline-field");
-        const pollLabel = createEl("label", "", "Intervall (Sek.)");
-        pollLabel.setAttribute("for", pollId);
-        const pollInput = createEl("input");
-        pollInput.id = pollId;
-        pollInput.type = "number";
-        pollInput.min = "10";
-        pollInput.placeholder = "3600";
-        pollInput.required = true;
-        pollInput.value = String(moduleRecord.poll_interval_sec || 3600);
-        pollField.appendChild(pollLabel);
-        pollField.appendChild(pollInput);
-        row.appendChild(pollField);
 
         // Aktiv Checkbox
         const activeLabel = createEl("label", "checkbox-field");
@@ -431,24 +478,23 @@
         indicator.title = "Automatisch gespeichert";
         row.appendChild(indicator);
 
-        // Auto-Save Handler
+        // Auto-Save Handler: Speichert Moduländerungen automatisch nach Validierung
         let autoSaveTimer = null;
         async function saveModuleAuto() {
+            // Eingabewerte aus den Feldern auslesen
             const displayTitle = titleInput.value.trim();
             const displayOrder = Number.parseInt(prioInput.value, 10);
             const targetSlot = slotSelect.value;
-            const pollInterval = Number.parseInt(pollInput.value, 10);
 
+            // Ungültige oder leere Eingaben nicht speichern
             if (!displayTitle) {
                 return;
             }
             if (!Number.isInteger(displayOrder) || displayOrder < 0 || displayOrder > 32767) {
                 return;
             }
-            if (!Number.isInteger(pollInterval) || pollInterval < 10) {
-                return;
-            }
 
+            // Änderungen per PATCH an das Backend senden und Status-Häkchen kurz einblenden
             try {
                 const encodedName = encodeURIComponent(moduleRecord.module_name);
                 const updated = await apiRequest(`/api/admin/modules/${encodedName}`, {
@@ -458,7 +504,6 @@
                         is_active: activeCheckbox.checked,
                         display_order: displayOrder,
                         target_slot: targetSlot,
-                        poll_interval_sec: pollInterval,
                         push_on_event: pushCheckbox.checked,
                         is_crisis: crisisCheckbox.checked,
                     }),
@@ -476,6 +521,7 @@
             }
         }
 
+        // Event-Listener für Texteingaben (entprellt) sowie sofortiges Speichern bei Auswahländerungen
         titleInput.addEventListener("input", () => {
             if (autoSaveTimer !== null) {
                 window.clearTimeout(autoSaveTimer);
@@ -493,8 +539,6 @@
         prioInput.addEventListener("blur", saveModuleAuto);
 
         slotSelect.addEventListener("change", saveModuleAuto);
-        pollInput.addEventListener("change", saveModuleAuto);
-        pollInput.addEventListener("blur", saveModuleAuto);
         activeCheckbox.addEventListener("change", saveModuleAuto);
         pushCheckbox.addEventListener("change", saveModuleAuto);
         crisisCheckbox.addEventListener("change", saveModuleAuto);
@@ -577,6 +621,7 @@
         const validUntil = entryValidUntilInput.value.trim();
         const isActive = entryIsActiveInput.checked;
 
+        // Pflichtfelder und Datumsreihenfolge vor dem Speichern prüfen
         if (!title || !content) {
             return;
         }
@@ -586,6 +631,7 @@
             return;
         }
 
+        // Prüfen, ob ein zuvor gesetztes Enddatum geleert wurde
         const shouldClearValidUntil = editingOriginalValidUntil !== null && validUntil === "";
         const payload = {
             category,
@@ -631,6 +677,7 @@
         if (!staticListContainer) {
             return;
         }
+        // Einträge anhand des aktuell gewählten Kategoriefilters einschränken
         const filtered = activeCategoryFilter === "all"
             ? allStaticEntries
             : allStaticEntries.filter((item) => item.category === activeCategoryFilter);
@@ -642,6 +689,7 @@
             return;
         }
 
+        // Für jeden gefilterten Eintrag eine Karte mit Badges, Text und Aktionsbuttons bauen
         const fragment = document.createDocumentFragment();
         for (const entry of filtered) {
             const classes = [
@@ -762,7 +810,9 @@
         }
     }
 
+    // Verknüpft alle Felder des Eintrags-Formulars mit dem Auto-Save im Bearbeitungsmodus
     function bindStaticEntryAutoSave() {
+        // Entprellter Auslöser für automatisches Speichern bei aktiver Eintrags-ID
         const triggerAutoSave = () => {
             if (entryIdInput.value.trim()) {
                 if (staticAutoSaveDebounce !== null) {
@@ -790,10 +840,26 @@
        5. INITIALISIERUNG
        ========================================================================== */
 
+    // Registriert alle Event-Listener für Formulare, Buttons und Kategoriefilter
     function bindEvents() {
         bindCrisisEvents();
         bindTileConfigsEvents();
         bindStaticEntryAutoSave();
+
+        if (rotationIntervalInput) {
+            rotationIntervalInput.addEventListener("input", () => {
+                const parsed = Number.parseInt(rotationIntervalInput.value, 10);
+                if (Number.isInteger(parsed) && parsed >= 8) {
+                    updateRotationOffsetHint(parsed);
+                }
+                if (rotationDebounce !== null) {
+                    window.clearTimeout(rotationDebounce);
+                }
+                rotationDebounce = window.setTimeout(saveRotationConfigAuto, 600);
+            });
+            rotationIntervalInput.addEventListener("change", saveRotationConfigAuto);
+            rotationIntervalInput.addEventListener("blur", saveRotationConfigAuto);
+        }
 
         if (entryForm) {
             entryForm.addEventListener("submit", handleEntryFormSubmit);
@@ -804,6 +870,7 @@
         if (reloadModulesButton) {
             reloadModulesButton.addEventListener("click", () => loadModules());
         }
+        // Kategoriefilter-Buttons umschalten und Liste neu rendern
         for (const button of filterButtons) {
             button.addEventListener("click", () => {
                 activeCategoryFilter = button.dataset.category || "all";
@@ -815,13 +882,16 @@
         }
     }
 
+    // Initialisiert das Admin-Dashboard und lädt alle Daten vom Backend
     function bootstrap() {
         bindEvents();
         loadCrisisConfig();
         loadTileConfigs();
+        loadRotationConfig();
         loadModules();
         loadStaticEntries();
     }
 
+    // Startpunkt beim Laden der Seite
     bootstrap();
 })();

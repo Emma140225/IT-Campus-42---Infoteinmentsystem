@@ -2,6 +2,7 @@
    NEXUSLIVE – IT-Campus 42 Info-Terminal Stylesheet
    Dark Theme als Standard, Light Theme über [data-theme="light"] oder ?theme=light. */
 
+/* Farb- und Layout-Variablen für das Standard-Dark-Theme */
 :root {
   --bg-canvas: #121417;
   --bg-header: rgba(24, 27, 32, 0.80);
@@ -34,6 +35,7 @@
   --gap-grid: clamp(0.85rem, 1.25vw, 1.45rem);
 }
 
+/* Überschriebene Farbvariablen für das optionale Light-Theme */
 :root[data-theme="light"] {
   --bg-canvas: #EEF1F6;
   --bg-header: rgba(255, 255, 255, 0.82);
@@ -63,6 +65,7 @@
   --shadow-tile: 0 8px 24px rgba(18, 24, 38, 0.07);
 }
 
+/* Basis-Reset für einheitliche Abstände und Box-Berechnung */
 *,
 *::before,
 *::after {
@@ -71,6 +74,7 @@
   padding: 0;
 }
 
+/* Vollbild-Seitenbasis ohne Scrollbalken für den Kiosk-Monitor */
 html,
 body {
   width: 100vw;
@@ -132,6 +136,7 @@ body {
   box-shadow: var(--shadow-tile);
 }
 
+/* Logo-Bereich links in der Kopfzeile */
 .brand {
   display: flex;
   align-items: center;
@@ -148,6 +153,7 @@ body {
   filter: drop-shadow(0 1px 2px rgba(18, 24, 38, 0.45));
 }
 
+/* Rechter Kopfbereich: Theme-Umschalter, Verbindungsstatus und Uhr */
 .header-right {
   display: flex;
   align-items: center;
@@ -178,6 +184,7 @@ body {
   outline: none;
 }
 
+/* Live-Verbindungsstatus (LIVE / RECONNECT / FEHLER) */
 .status-pill {
   display: flex;
   align-items: center;
@@ -207,6 +214,7 @@ body {
   background: var(--accent-critical);
 }
 
+/* Digitale Uhrzeit und Datum */
 .clock-box {
   text-align: right;
   line-height: 1.12;
@@ -237,6 +245,7 @@ body {
   overflow: hidden;
 }
 
+/* Einzelne Themen-Kachel im Glasmorphismus-Look */
 .tile {
   position: relative;
   display: flex;
@@ -257,6 +266,7 @@ body {
   border-color: var(--brand-red-border);
 }
 
+/* Kachel-Kopfzeile mit Titel, Datenquelle und Seitenanzeige */
 .tile-header {
   position: relative;
   z-index: 2;
@@ -339,6 +349,7 @@ body {
   gap: calc(clamp(0.28rem, 0.48vh, 0.48rem) * var(--tile-font-scale));
 }
 
+/* Einzelner Listeneintrag mit Status-Farbstreifen */
 .tile-item {
   display: flex;
   justify-content: space-between;
@@ -420,6 +431,7 @@ body {
   line-height: 1.2;
 }
 
+/* Rechtsbündiges Info- oder Zeit-Badge in Listen */
 .item-badge {
   flex-shrink: 0;
   background: rgba(142, 155, 174, 0.16);
@@ -688,17 +700,17 @@ body {
   animation-play-state: paused;
 }
 
-/* Stufe 2: Ernste Meldung -> durchsichtiges Rot im Laufbereich */
+/* Stufe 2: Ernste Meldung -> deutlicher Farbwechsel auf Bernstein/Orange */
 .ticker-footer.severity-severe {
-  background: rgba(185, 28, 38, 0.72);
-  border-color: rgba(248, 113, 113, 0.75);
-  box-shadow: 0 0 26px rgba(220, 38, 38, 0.42), var(--shadow-tile);
+  background: rgba(217, 119, 6, 0.8);
+  border-color: rgba(251, 191, 36, 0.85);
+  box-shadow: 0 0 26px rgba(245, 158, 11, 0.45), var(--shadow-tile);
 }
 
 .ticker-footer.severity-severe .ticker-label {
-  background: rgba(127, 17, 24, 0.92);
-  color: #FFFFFF;
-  border-right-color: rgba(254, 202, 202, 0.55);
+  background: rgba(146, 64, 14, 0.95);
+  color: #FEF3C7;
+  border-right-color: rgba(253, 230, 138, 0.6);
 }
 
 .ticker-footer.severity-severe .ticker-content {
@@ -707,11 +719,11 @@ body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
-/* Stufe 3: Katastrophe / Akute Gefahr -> durchsichtiges Rot + organisches Wabern */
+/* Stufe 3: Katastrophe / Akute Gefahr -> intensives Tiefrot, stärkeres Wabern & größere Typo */
 .ticker-footer.severity-extreme {
-  background: rgba(180, 20, 32, 0.78);
-  border: 2px solid rgba(254, 202, 202, 0.88);
-  animation: banner-wabern 3.2s ease-in-out infinite;
+  background: rgba(180, 20, 32, 0.86);
+  border: 2px solid #FCA5A5;
+  animation: banner-wabern 2.1s ease-in-out infinite;
 }
 
 .ticker-footer.severity-extreme::before {
@@ -722,28 +734,30 @@ body {
   pointer-events: none;
   background: radial-gradient(
     ellipse at 50% 50%,
-    rgba(255, 115, 115, 0.48) 0%,
-    rgba(220, 38, 38, 0.24) 45%,
+    rgba(255, 115, 115, 0.56) 0%,
+    rgba(220, 38, 38, 0.3) 45%,
     transparent 75%
   );
-  animation: banner-liquid-wave 4.2s ease-in-out infinite alternate;
+  animation: banner-liquid-wave 2.8s ease-in-out infinite alternate;
 }
 
 .ticker-footer.severity-extreme .ticker-label {
   background: #FFFFFF;
   color: #991B1B;
-  border-right-color: rgba(254, 202, 202, 0.8);
+  border-right-color: rgba(254, 202, 202, 0.85);
   font-weight: 900;
-  animation: badge-pulse-urgent 1.4s ease-in-out infinite;
+  animation: badge-pulse-urgent 0.95s ease-in-out infinite;
 }
 
 .ticker-footer.severity-extreme .ticker-content {
   color: #FFFFFF;
+  font-size: clamp(1rem, 1.25vw, 1.42rem);
   font-weight: 800;
-  letter-spacing: 0.015em;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
 }
 
+/* Animationen für das Laufband und die Katastrophen-Warnstufe */
 @keyframes news-ticker-marquee {
   0% {
     transform: translateX(0%);

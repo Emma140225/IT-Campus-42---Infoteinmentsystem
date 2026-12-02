@@ -3,9 +3,11 @@
  * Kapselt alle Kachel-Layout-Renderer (list, metric, key_value, alert)
  * inklusive Wetter-Hintergrundbildern und sicherer Icon-Einbindung.
  */
+// Kapselt die Kachel-Renderer in einer IIFE und exportiert sie über window.NexusTileRenderers
 (function (global) {
     "use strict";
 
+    // Hilfsfunktion zur sicheren DOM-Erstellung aus ui_common.js importieren
     const { createEl } = global.NexusUI;
 
     /** Erzeugt eine passende Wetter-Hintergrundgrafik (Data-URI SVG) passend zum Wetterzustand. */
@@ -258,6 +260,7 @@
         return list;
     }
 
+    // Zuordnungstabelle von Layout-Typen zu den jeweiligen Render-Funktionen
     const LAYOUT_RENDERERS = {
         list: (payload, accentClass) => renderListLayout(payload, accentClass),
         metric: (payload) => renderMetricLayout(payload),
@@ -274,6 +277,7 @@
         return renderer(slide.payload, slide.accentClass || "");
     }
 
+    // Öffentliche Renderer-Schnittstelle global bereitstellen
     global.NexusTileRenderers = {
         renderSlideNode,
     };

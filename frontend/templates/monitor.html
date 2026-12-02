@@ -1,6 +1,7 @@
 <!-- monitor.html | @SvSe -->
 <!DOCTYPE html>
 <html lang="de">
+<!-- Kopfbereich mit Metadaten und Haupt-Stylesheet -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,16 +9,20 @@
   <link rel="stylesheet" href="/static/css/styles.css" />
 </head>
 <body>
+  <!-- Hintergrund-Wasserzeichen einbinden -->
   {% include "partials/campus_watermark.html" %}
 
+  <!-- Äußerer Kiosk-Rahmen für Header, Kachel-Raster und Ticker -->
   <div class="kiosk-shell">
+    <!-- Kopfzeile mit Logo, Theme-Umschalter, Verbindungsstatus und Live-Uhr -->
     <header class="kiosk-header">
       <div class="brand" aria-label="NEXUSLIVE">
         {% include "partials/nexus_logo.html" %}
       </div>
 
+      <!-- Rechte Status- und Steuerleiste im Header -->
       <div class="header-right">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">Hell</button>
+   <!-- <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Zum hellen Design wechseln">Hell</button> -->
         <div id="connection-status" class="status-pill status-stale" title="Datenverbindung">
           <span class="status-indicator"></span>
           <span id="status-label">VERBINDE</span>
@@ -29,16 +34,19 @@
       </div>
     </header>
 
+    <!-- Hauptbereich: Dynamisches 2x2-Raster für die Dashboard-Kacheln -->
     <main id="dashboard-grid" class="dashboard-grid" aria-live="polite"></main>
 
+    <!-- Fußzeile: Laufband-Ticker für Infos, News und Krisen-Eilmeldungen -->
     <footer id="escalation-banner" class="ticker-footer severity-normal" role="status" aria-live="polite">
-      <div id="ticker-label" class="ticker-label">INFO &amp; NEWS</div>
+      <div id="ticker-label" class="ticker-label">Alternative Fakten</div>
       <div class="ticker-track">
         <div id="ticker-content" class="ticker-content">Lade aktuelle Meldungen …</div>
       </div>
     </footer>
   </div>
 
+  <!-- JavaScript-Module für UI-Helfer, Kachel-Renderer, SSE-Client und Monitor-Logik -->
   <script src="/static/js/ui_common.js" defer></script>
   <script src="/static/js/tile_renderers.js" defer></script>
   <script src="/static/js/sse_client.js" defer></script>

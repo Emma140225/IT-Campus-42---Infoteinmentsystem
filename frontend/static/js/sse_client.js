@@ -3,7 +3,9 @@
  * Verwaltet die Server-Sent-Events-Verbindung (/events) für den Flur-Monitor
  * mit kontrolliertem Backoff-Reconnect und fehlertolerantem JSON-Parsing.
  */
+// Klasse zur Verwaltung der Echtzeit-Verbindung über Server-Sent Events (SSE)
 class TerminalSSEClient {
+    // Initialisiert Endpunkt, Callback-Funktionen und Backoff-Parameter für Reconnects
     constructor(endpoint = "/events", callbacks = {}) {
         this.endpoint = endpoint;
         this.callbacks = {
@@ -29,15 +31,18 @@ class TerminalSSEClient {
             this.eventSource = null;
         }
 
+        // Neue EventSource-Instanz für den SSE-Stream anlegen
         const source = new EventSource(this.endpoint);
         this.eventSource = source;
 
+        // Event-Handler bei erfolgreicher Verbindungsaufnahme: Backoff zurücksetzen
         source.onopen = () => {
             this._clearReconnectTimer();
             this.reconnectDelayMs = 2000;
             this.callbacks.onConnectionChange(true);
         };
 
+        // Event-Handler für aktualisierte Modul-Daten
         source.addEventListener("data_updated", (event) => {
             const payload = this._parseEventData(event, "data_updated");
             if (payload !== null) {
@@ -45,6 +50,7 @@ class TerminalSSEClient {
             }
         });
 
+        // Event-Handler für geänderte Kachel- oder Modul-Konfigurationen
         source.addEventListener("config_updated", (event) => {
             const payload = this._parseEventData(event, "config_updated");
             if (payload !== null) {
@@ -52,6 +58,7 @@ class TerminalSSEClient {
             }
         });
 
+        // Event-Handler für Änderungen an statischen Hinweisen oder Geburtstagen
         source.addEventListener("static_updated", (event) => {
             const payload = this._parseEventData(event, "static_updated");
             if (payload !== null) {
@@ -59,6 +66,7 @@ class TerminalSSEClient {
             }
         });
 
+        // Event-Handler bei Verbindungsabbruch: Verbindung schließen und Reconnect planen
         source.onerror = () => {
             this.callbacks.onConnectionChange(false);
             if (this.eventSource) {
@@ -114,6 +122,7 @@ class TerminalSSEClient {
     }
 }
 
+// Klasse global im Browser-Window-Objekt bereitstellen
 window.TerminalSSEClient = TerminalSSEClient;
 
 window.addEventListener('pagehide', () => {
