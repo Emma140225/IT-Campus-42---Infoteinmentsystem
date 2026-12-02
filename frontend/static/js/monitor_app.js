@@ -609,7 +609,7 @@
 
         const tickerText = currentNormalHeadlines.length > 0
             ? currentNormalHeadlines.join("   +++   ")
-            : "IT-Campus 42 Info-Terminal – Keine aktuellen Meldungen.";
+            : "NEXUS LIVE – Keine aktuellen Meldungen.";
 
         applyTickerContent("severity-normal", TICKER_NORMAL_LABEL, tickerText, 0.16);
     }
