@@ -1,7 +1,7 @@
 /**
  * admin_app.js | @SvSe
  * Steuert das Admin-Dashboard (/admin): Lädt und speichert Modul-Konfigurationen,
- * Kachel-Überschriften, Krisen-Konfiguration (N24-Ticker) sowie statische Hinweise
+ * Kachel-Überschriften, Krisen-Konfiguration (Krisen-Ticker) sowie statische Hinweise
  * über /api/admin/* mit vollständigem Auto-Save (ohne Speichern-Buttons).
  */
 // Kapselt den gesamten Code in einer sofort ausgeführten Funktion (IIFE), um globale Variablen zu vermeiden
@@ -20,8 +20,9 @@
 
     // Krisen-Konfiguration
     const crisisIsActiveInput = document.getElementById("crisis-is-active");
+    const crisisActiveLabel = document.getElementById("crisis-active-label");
     const crisisCustomMessageInput = document.getElementById("crisis-custom-message");
-    const crisisPushOnEventInput = document.getElementById("crisis-push-on-event");
+    const crisisSendButton = document.getElementById("crisis-send-btn");
     const crisisSaveStatus = document.getElementById("crisis-save-status");
 
     // Kachel-Überschriften & Wechsel-Intervall
@@ -169,24 +170,31 @@
     // Timer für verzögertes Auto-Save der Krisen-Konfiguration
     let crisisDebounceTimer = null;
 
+    /** Aktualisiert das Status-Label der Krisen-Checkbox (Aktiv / Deaktiviert). */
+    function updateCrisisActiveLabel() {
+        if (crisisActiveLabel && crisisIsActiveInput) {
+            crisisActiveLabel.textContent = crisisIsActiveInput.checked ? "Aktiv" : "Deaktiviert";
+        }
+    }
+
     /** Lädt die aktuelle Krisen-Konfiguration. */
     async function loadCrisisConfig() {
-        if (!crisisIsActiveInput || !crisisCustomMessageInput || !crisisPushOnEventInput) {
+        if (!crisisIsActiveInput || !crisisCustomMessageInput) {
             return;
         }
         try {
             const config = await apiRequest("/api/admin/crisis-config");
             crisisIsActiveInput.checked = Boolean(config.is_active);
+            updateCrisisActiveLabel();
             crisisCustomMessageInput.value = config.custom_message || "";
-            crisisPushOnEventInput.checked = Boolean(config.push_on_event);
         } catch (error) {
             console.warn("[Admin] Konnte Krisen-Konfiguration nicht laden:", error);
         }
     }
 
-    /** Speichert die Krisen-Konfiguration automatisch per PATCH. */
-    async function saveCrisisConfigAuto() {
-        if (!crisisIsActiveInput || !crisisCustomMessageInput || !crisisPushOnEventInput) {
+    /** Speichert die Krisen-Konfiguration per PATCH und pusht Änderungen an die Monitore. */
+    async function saveCrisisConfig(showSuccessToast = false) {
+        if (!crisisIsActiveInput || !crisisCustomMessageInput) {
             return;
         }
         if (crisisSaveStatus) {
@@ -199,12 +207,15 @@
                 body: JSON.stringify({
                     is_active: crisisIsActiveInput.checked,
                     custom_message: crisisCustomMessageInput.value.trim(),
-                    push_on_event: crisisPushOnEventInput.checked,
+                    push_on_event: true,
                 }),
             });
             if (crisisSaveStatus) {
-                crisisSaveStatus.textContent = "Automatisch gespeichert";
+                crisisSaveStatus.textContent = "Gespeichert";
                 crisisSaveStatus.classList.remove("is-saving");
+            }
+            if (showSuccessToast) {
+                showFeedback("Eilmeldung wurde an alle Monitore übermittelt.", "success");
             }
         } catch (error) {
             if (crisisSaveStatus) {
@@ -215,23 +226,24 @@
         }
     }
 
-    // Event-Handler für die Eingabefelder der Krisen-Konfiguration registrieren
+    // Event-Handler für Aktiv-Schalter und Übermitteln-Button der Krisen-Konfiguration registrieren
     function bindCrisisEvents() {
         if (crisisIsActiveInput) {
-            crisisIsActiveInput.addEventListener("change", saveCrisisConfigAuto);
+            crisisIsActiveInput.addEventListener("change", () => {
+                updateCrisisActiveLabel();
+                saveCrisisConfig(false);
+            });
         }
-        if (crisisPushOnEventInput) {
-            crisisPushOnEventInput.addEventListener("change", saveCrisisConfigAuto);
+        if (crisisSendButton) {
+            crisisSendButton.addEventListener("click", () => saveCrisisConfig(true));
         }
         if (crisisCustomMessageInput) {
-            // Texteingabe entprellen (500 ms warten), beim Verlassen sofort speichern
-            crisisCustomMessageInput.addEventListener("input", () => {
-                if (crisisDebounceTimer !== null) {
-                    window.clearTimeout(crisisDebounceTimer);
+            crisisCustomMessageInput.addEventListener("keydown", (event) => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    saveCrisisConfig(true);
                 }
-                crisisDebounceTimer = window.setTimeout(saveCrisisConfigAuto, 500);
             });
-            crisisCustomMessageInput.addEventListener("blur", saveCrisisConfigAuto);
         }
     }
 
@@ -399,23 +411,6 @@
         titleField.appendChild(titleInput);
         row.appendChild(titleField);
 
-        // Sortierung / Priorität (kleiner = weiter vorn, DB-Standard: 100)
-        const prioId = `mod-prio-${moduleRecord.module_name}`;
-        const prioField = createEl("div", "inline-field");
-        const prioLabel = createEl("label", "", "Sortierung");
-        prioLabel.setAttribute("for", prioId);
-        const prioInput = createEl("input");
-        prioInput.id = prioId;
-        prioInput.type = "number";
-        prioInput.min = "0";
-        prioInput.max = "32767";
-        prioInput.placeholder = "100";
-        prioInput.required = true;
-        prioInput.value = String(moduleRecord.display_order ?? 100);
-        prioField.appendChild(prioLabel);
-        prioField.appendChild(prioInput);
-        row.appendChild(prioField);
-
         // Kachel-Auswahl Pulldown-Menü
         const slotId = `mod-slot-${moduleRecord.module_name}`;
         const slotField = createEl("div", "inline-field");
@@ -444,6 +439,9 @@
         slotField.appendChild(slotSelect);
         row.appendChild(slotField);
 
+        // Kompakte Checkbox-Gruppe für Aktiv, Push und Krise
+        const togglesGroup = createEl("div", "module-toggles");
+
         // Aktiv Checkbox
         const activeLabel = createEl("label", "checkbox-field");
         const activeCheckbox = createEl("input");
@@ -451,7 +449,7 @@
         activeCheckbox.checked = Boolean(moduleRecord.is_active);
         activeLabel.appendChild(activeCheckbox);
         activeLabel.appendChild(createEl("span", "", "Aktiv"));
-        row.appendChild(activeLabel);
+        togglesGroup.appendChild(activeLabel);
 
         // Push bei Meldung Checkbox
         const pushLabel = createEl("label", "checkbox-field");
@@ -461,7 +459,7 @@
         pushLabel.appendChild(pushCheckbox);
         pushLabel.appendChild(createEl("span", "", "Push"));
         pushLabel.title = "Wenn Meldung da ist, sofort per SSE an den Monitor pushen";
-        row.appendChild(pushLabel);
+        togglesGroup.appendChild(pushLabel);
 
         // Krisenmeldung Checkbox
         const crisisLabel = createEl("label", "checkbox-field checkbox-crisis");
@@ -470,8 +468,10 @@
         crisisCheckbox.checked = Boolean(moduleRecord.is_crisis);
         crisisLabel.appendChild(crisisCheckbox);
         crisisLabel.appendChild(createEl("span", "", "Krise"));
-        crisisLabel.title = "Meldungen dieses Moduls als Eilmeldung im N24-Ticker anzeigen";
-        row.appendChild(crisisLabel);
+        crisisLabel.title = "Meldungen dieses Moduls als Eilmeldung im Krisen-Ticker anzeigen";
+        togglesGroup.appendChild(crisisLabel);
+
+        row.appendChild(togglesGroup);
 
         // Auto-Save Statusanzeige
         const indicator = createEl("div", "row-save-indicator", "✓");
@@ -483,14 +483,10 @@
         async function saveModuleAuto() {
             // Eingabewerte aus den Feldern auslesen
             const displayTitle = titleInput.value.trim();
-            const displayOrder = Number.parseInt(prioInput.value, 10);
             const targetSlot = slotSelect.value;
 
             // Ungültige oder leere Eingaben nicht speichern
             if (!displayTitle) {
-                return;
-            }
-            if (!Number.isInteger(displayOrder) || displayOrder < 0 || displayOrder > 32767) {
                 return;
             }
 
@@ -502,7 +498,6 @@
                     body: JSON.stringify({
                         display_title: displayTitle,
                         is_active: activeCheckbox.checked,
-                        display_order: displayOrder,
                         target_slot: targetSlot,
                         push_on_event: pushCheckbox.checked,
                         is_crisis: crisisCheckbox.checked,
@@ -529,14 +524,6 @@
             autoSaveTimer = window.setTimeout(saveModuleAuto, 600);
         });
         titleInput.addEventListener("blur", saveModuleAuto);
-
-        prioInput.addEventListener("input", () => {
-            if (autoSaveTimer !== null) {
-                window.clearTimeout(autoSaveTimer);
-            }
-            autoSaveTimer = window.setTimeout(saveModuleAuto, 600);
-        });
-        prioInput.addEventListener("blur", saveModuleAuto);
 
         slotSelect.addEventListener("change", saveModuleAuto);
         activeCheckbox.addEventListener("change", saveModuleAuto);

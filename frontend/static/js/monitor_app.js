@@ -356,8 +356,9 @@
     }
 
     /**
-     * Passt die Schriftgröße einer Kachel automatisch nach unten an (--tile-font-scale),
-     * sobald der Inhalt höher ist als die verfügbare Kachelfläche, damit nichts abgeschnitten wird.
+     * Passt die Schriftgröße einer Kachel dynamisch an (--tile-font-scale):
+     * Bei einer einzelnen Meldung wird bis zur maximalen Kachelgröße hochskaliert,
+     * bei Überlauf schrittweise verkleinert, damit nichts abgeschnitten wird.
      */
     function fitTileTypography(bodyEl) {
         if (!bodyEl) {
@@ -365,13 +366,33 @@
         }
         bodyEl.style.setProperty("--tile-font-scale", "1");
 
-        // Im nächsten Frame prüfen, ob der Inhalt überläuft, und Schrift schrittweise verkleinern
+        // Im nächsten Frame verfügbaren Platz prüfen und Schrift optimal einpassen
         window.requestAnimationFrame(() => {
             if (!bodyEl.isConnected || bodyEl.clientHeight <= 0) {
                 return;
             }
+            const listEl = bodyEl.querySelector(".tile-list");
+            const isSingleItem = Boolean(listEl && listEl.children.length === 1);
+            const overflows = () =>
+                bodyEl.scrollHeight > bodyEl.clientHeight + 2 ||
+                bodyEl.scrollWidth > bodyEl.clientWidth + 2 ||
+                Boolean(listEl && listEl.scrollHeight > listEl.clientHeight + 2);
+
             let scale = 1.0;
-            while (bodyEl.scrollHeight > bodyEl.clientHeight + 2 && scale > 0.62) {
+
+            if (isSingleItem && !overflows()) {
+                while (scale < 1.45) {
+                    const nextScale = Math.round((scale + 0.05) * 100) / 100;
+                    bodyEl.style.setProperty("--tile-font-scale", String(nextScale));
+                    if (overflows()) {
+                        bodyEl.style.setProperty("--tile-font-scale", String(scale));
+                        break;
+                    }
+                    scale = nextScale;
+                }
+            }
+
+            while (overflows() && scale > 0.62) {
                 scale = Math.round((scale - 0.04) * 100) / 100;
                 bodyEl.style.setProperty("--tile-font-scale", String(scale));
             }
@@ -566,7 +587,7 @@
             return;
         }
 
-        // Eskalationsstufe 1 (Normal): Eingepflegte Witze + Module mit Ziel "banner" im N24-Stil
+        // Eskalationsstufe 1 (Normal): Eingepflegte Witze + Module mit Ziel "banner" im Ticker-Format
         const normalHeadlines = [];
         for (const entry of staticEntries) {
             const headline = String(entry.title || "").trim().toUpperCase();
