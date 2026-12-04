@@ -7,3 +7,5 @@ __pycache__/
 -DS_Store
 nginx/certs/
 nginx/.htpasswd
+tests/
+backend/test_media/
